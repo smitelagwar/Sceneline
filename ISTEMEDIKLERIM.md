@@ -46,6 +46,20 @@
 5. **Altyazı Kartlarında Yer İmi ("Kaydet") İkonu ve Replik Zıplamasını Engelleyen Dokunma Davranışı (`T-25`):**
    - Videonun altında üst üste dizilen altyazı (transkript) kartlarının sağ tarafında **yer imi (`Bookmark`) ikonu ASLA bulunmayacak**.
    - Bu altyazı kartlarının herhangi bir yerine (İngilizce metin, Türkçe metin veya kart gövdesi) tek dokunulduğunda oynatım **doğrudan o repliğin söylendiği zamana (`cue.startMs`) atlayıp oynayacak**; kart içindeki İngilizce metin kelime sözlüğüyle tek dokunuşu yutup sahneye zıplamayı **ASLA engellemeyecek** (kelime sözlüğü video içi altyazı üzerinden açılmaya devam eder).
+6. **"Bugün" (`Today`) Sekmesi (`T-30`):**
+   - Kullanıcının anlamsız bularak sildirdiği **"Bugün"** alt sekmesi ve `TodayScreen` bir daha uygulamaya **ASLA geri getirilmeyecek**; yerine **"Kalıplar"** (Aynı Kelimeyi/Kalıbı Farklı Sahnelerde Duy) sekmesi yerleşmiştir.
+7. **Kalıplar Ekranında Kaynak/Film Adı, "2. Video Şununla İlgili" Açıklamaları ve Sıradan Kalabalık Tasarım (`T-31`):**
+   - `Kalıplar` ekranında videonun hangi kanaldan/filmden geldiği, `"2. video şundan"`, `"5 video · 8 sahne"`, CEFR rozetleri veya kullanıcıyı yoran gereksiz açıklama satırları **ASLA gösterilmeyecek**. Kullanıcı doğrudan aşağı-yukarı kaydırmalı (Reels tarzı) saf, şık ve akışkan sinema deneyimi görecek.
+8. **Aynı Kalıp İçinde Aynı Kanaldan/Filmden Tekrarlı Klipler (`T-31`):**
+   - Bir kalıbın (ör. `actually`, `of course`) 5 kesitlik akışında aynı yaratıcıdan/kanaldan/filmden (ör. üst üste 2 TED-Ed veya 2 Nina Paley) klipler **ASLA yan yana veya aynı seri içinde gelmeyecek**; her kesit farklı film, animasyon, YouTuber, oyun, konuşma veya belgeselden gelecek (`sourceFamilyOf` kısıtı).
+9. **Sağdan Soldan Kopya Sıradan İkonlar (`T-31`):**
+   - Uygulamanın ana gezinme çubuğunda ve `Kalıplar` akışında sıradan stok simgeler yerine SceneLine'a özgü, temiz çizgili, dokunma tepkili özgün SVG vektör ikonları (`ic_nav_*.xml`, `ic_scene_*.xml`) kullanılacak.
+10. **Video Üstünde Durduk Yere Çıkan Orta Duraklat (`||`) İkonu (`T-33`):**
+    - Video oynarken, başlarken veya kaydırma sırasında YouTube Mobile'ın kendi orta duraklat (`||`) katmanı ya da gereksiz duraklatma simgesi **ASLA ekrana fırlamayacak** (`HardenedWebViewHost` Android dokunma/odak yalıtımı + `YouTubeIFrameHtmlBuilder` reveal gecikmesi & duraklatma perdesi koruması). Yalnızca kullanıcı gerçekten videoyu duraklattığında temiz bir Oynat (`▶`) simgesi görünecek.
+11. **Yatay Modda / Tam Ekranda Sol Gezinme Çubuğu (`NavigationRail`), Beyaz Durum Çubuğu ve Video Kırpılması (`T-33`):**
+    - `Kalıplar` ekranı telefon veya tablette yataya çevrildiğinde ya da Tam Ekran açıldığında sol tarafta beyaz `Akış / Kalıplar / Keşfet / Kütüphane / İlerleme` çubuğu (`NavigationRail`), üstte beyaz durum çubuğu, kırpılmış video veya alttan sızan bir sonraki sayfa **ASLA görünmeyecek**. Hem telefonlarda hem tabletlerde tam ekran YouTube × Reels × Story sinema deneyimi (otomatik gizlenen şeffaf üst HUD, temiz altyazı, 2D kaydırma ve tek dokunuşla Tam Ekrandan Çık) sağlanacak; dikey modda da üst durum çubuğu beyaz şerit bırakmadan obsidyen arka planla bütünleşecek.
+12. **Ekrana Saçılmış Çok Fazla Ayrı Tuş (`T-33`):**
+    - `Kalıplar` ekranında gereksiz çok sayıda dağınık düğme tutulmayacak; tüm ikincil seçenekler (Hız `0.5×–2.0×`, Altyazı, Sıralı/Karışık düzen, Oto Geçiş, Döngü, Ses, Sonraki Kalıp) tek bir sade kontrol panelinde toplanacak, ekranda yalnızca temel tuşlar (`Tekrarla`, `Tam Ekran`, `Ayarlar`) kalacak ve basılı tutarak TikTok tarzı **`2× Hızlı`** oynatma sunulacak.
 
 ---
 

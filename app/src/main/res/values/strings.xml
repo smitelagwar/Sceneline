@@ -3,7 +3,7 @@
 
     <!-- Bottom navigation -->
     <string name="nav_feed">Akış</string>
-    <string name="nav_today">Bugün</string>
+    <string name="nav_patterns">Kalıplar</string>
     <string name="nav_discover">Keşfet</string>
     <string name="nav_library">Kütüphane</string>
     <string name="nav_progress">İlerleme</string>
@@ -36,6 +36,7 @@
     <string name="discover_empty_title">Eşleşen sahne bulunamadı</string>
     <string name="discover_empty_body">Arama metnini temizleyin veya başka bir seviye filtresi seçin.</string>
     <string name="discover_clear_filter">Filtreyi Temizle</string>
+    <string name="discover_preclip_action">Sahne öncesi kelimeler</string>
 
     <!-- Library screen -->
     <string name="library_title">Kütüphane</string>
@@ -53,7 +54,7 @@
     <string name="progress_skill_production">Üretim ve Konuşma</string>
     <string name="progress_skill_unmeasured">Ölçülmedi (Sonraki aşama)</string>
     <string name="progress_recent_history">Son İzlenen Sahneler</string>
-    <string name="progress_no_history">Henüz bir sahne çalıştırmadınız. İlk sahneyi Bugün sekmesinden açabilirsiniz.</string>
+    <string name="progress_no_history">Henüz bir sahne çalıştırmadınız. İlk sahneyi Akış veya Keşfet sekmesinden açabilirsiniz.</string>
 
     <!-- Player screen -->
     <string name="player_back_cd">Geri dön</string>
@@ -111,6 +112,7 @@
     <string name="lexicon_saved_label">Kaydedildi</string>
     <string name="lexicon_replay_scene">Repliği Dinle</string>
     <string name="lexicon_inspect_single_word">Yalnız bu kelimeyi incele</string>
+    <string name="lexicon_hear_in_other_scenes">Diğer sahnelerde duy (%1$d sahne)</string>
     <string name="review_quick_title">Hızlı Tekrar</string>
     <string name="review_reveal_cta">Anlamı Göster</string>
     <string name="review_needs_repeat">Tekrar Et</string>
@@ -339,4 +341,28 @@
     <string name="feed_focus_vocab_tap_hint">Sözlükte aç</string>
     <string name="close_cd">Kapat</string>
     <string name="launch_intro_cd">SceneLine açılıyor</string>
+
+    <!-- Kalıplar (Reels-style Context Chain) -->
+    <string name="patterns_title">Kalıplar</string>
+    <string name="patterns_search_placeholder">Kelime veya kalıp ara…</string>
+    <string name="patterns_searching_label">Aranıyor…</string>
+    <string name="patterns_search_no_match">Eşleşen sahne bulunamadı.</string>
+    <string name="patterns_picker_open_cd">Kalıp seç veya ara</string>
+    <string name="patterns_back_to_stream">Akış</string>
+    <string name="patterns_replay_cd">Sahneyi tekrarla</string>
+    <string name="patterns_next_pattern_cd">Sonraki kalıba geç</string>
+    <string name="patterns_shuffle_cd">Sıralı veya karışık akış</string>
+    <string name="patterns_controls_cd">Oynatma ve altyazı ayarları</string>
+    <string name="patterns_swipe_hint_cd">Sonraki kalıp için yukarı kaydır</string>
+    <string name="patterns_story_bar_cd">Sahne ilerleme çubuğu</string>
+    <string name="patterns_speed_boost_badge">2× Hızlı</string>
+    <string name="patterns_fullscreen_cd">Tam ekrana geç</string>
+    <string name="patterns_exit_fullscreen_cd">Tam ekrandan çık</string>
+    <string name="patterns_play_cd">Oynat</string>
+    <string name="patterns_pause_cd">Duraklat</string>
+    <string name="patterns_speed_hold_hint">Ekrana basılı tut: 2× hızlı</string>
+    <string name="patterns_order_section">Akış Düzeni</string>
+    <string name="patterns_order_sequential">Sıralı</string>
+    <string name="patterns_order_shuffled">Karışık</string>
+    <string name="patterns_next_pattern_action">Sonraki Kalıba Geç</string>
 </resources>

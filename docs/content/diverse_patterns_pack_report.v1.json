@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-15T13:37:44Z",
+  "addedClips": 14,
+  "totalClips": 491,
+  "distinctVideos": 200,
+  "distinctChannels": 23,
+  "cefrDistribution": {
+    "A1": 155,
+    "A2": 141,
+    "B1": 161,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  },
+  "addedBySource": {
+    "wiki_ward": 1,
+    "aoe4_multiplayer": 1,
+    "tedx_happiness": 1,
+    "the_bat_1959": 5,
+    "sintel_4k": 1,
+    "aarhus_uni": 2,
+    "fidias_celeb": 1,
+    "mrklay_096": 1,
+    "wiki_impact": 1
+  },
+  "patternDiversityMatrix": {
+    "actually": {
+      "meaningTr": "Aslında",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "age_of_empires",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "tedx",
+        "wikipedia"
+      ]
+    },
+    "of course": {
+      "meaningTr": "Tabii ki",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_R6MlUcmOul8",
+        "cult cinema classics",
+        "fidias",
+        "mrklay",
+        "nina_paley",
+        "ted_ed",
+        "tedx"
+      ]
+    },
+    "you know": {
+      "meaningTr": "Bilirsin · Yani",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_R6MlUcmOul8",
+        "blender_Y-rmzh0PI3c",
+        "blender_eRsGyueVLvQ",
+        "nina_paley",
+        "ted_ed",
+        "tedx",
+        "wikipedia"
+      ]
+    },
+    "kind of": {
+      "meaningTr": "Bir nevi · Gibi",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_Y-rmzh0PI3c",
+        "classic cinema (public domain)",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "tedx"
+      ]
+    },
+    "come on": {
+      "meaningTr": "Hadi · Yapma",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_R6MlUcmOul8",
+        "blender_Y-rmzh0PI3c",
+        "blender_eRsGyueVLvQ",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed"
+      ]
+    },
+    "I mean": {
+      "meaningTr": "Yani · Demek istediğim",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_TLkA0RELQ1g",
+        "blender_Y-rmzh0PI3c",
+        "classic cinema (public domain)",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed"
+      ]
+    },
+    "have to": {
+      "meaningTr": "Zorunda olmak",
+      "distinctSourceFamilies": 8,
+      "sampleFamilies": [
+        "blender_R6MlUcmOul8",
+        "blender_TLkA0RELQ1g",
+        "blender__cMxraX_5RE",
+        "classic cinema (public domain)",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "wikipedia"
+      ]
+    },
+    "so much": {
+      "meaningTr": "Çok fazla",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_Y-rmzh0PI3c",
+        "blender__cMxraX_5RE",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "tedx"
+      ]
+    },
+    "want to": {
+      "meaningTr": "İstemek",
+      "distinctSourceFamilies": 8,
+      "sampleFamilies": [
+        "blender_R6MlUcmOul8",
+        "blender_TLkA0RELQ1g",
+        "blender__cMxraX_5RE",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "tedx",
+        "wikipedia"
+      ]
+    },
+    "right now": {
+      "meaningTr": "Şu an · Hemen",
+      "distinctSourceFamilies": 5,
+      "sampleFamilies": [
+        "age_of_empires",
+        "cult cinema classics",
+        "fidias",
+        "ted_ed",
+        "wikipedia"
+      ]
+    },
+    "going to": {
+      "meaningTr": "Yapacak · -ecek",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "age_of_empires",
+        "classic cinema (public domain)",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "tedx",
+        "wikipedia"
+      ]
+    },
+    "really": {
+      "meaningTr": "Gerçekten",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "blender_TLkA0RELQ1g",
+        "blender__cMxraX_5RE",
+        "cult cinema classics",
+        "fidias",
+        "nina_paley",
+        "ted_ed",
+        "tedx"
+      ]
+    },
+    "at least": {
+      "meaningTr": "En azından",
+      "distinctSourceFamilies": 3,
+      "sampleFamilies": [
+        "fidias",
+        "ted_ed",
+        "wikipedia"
+      ]
+    },
+    "in fact": {
+      "meaningTr": "Aslında · Hatta",
+      "distinctSourceFamilies": 3,
+      "sampleFamilies": [
+        "aarhus universitet",
+        "ted_ed",
+        "wikipedia"
+      ]
+    },
+    "make sure": {
+      "meaningTr": "Emin olmak",
+      "distinctSourceFamilies": 3,
+      "sampleFamilies": [
+        "aarhus universitet",
+        "age_of_empires",
+        "nina_paley"
+      ]
+    },
+    "I think": {
+      "meaningTr": "Bence · Sanırım",
+      "distinctSourceFamilies": 7,
+      "sampleFamilies": [
+        "classic cinema (public domain)",
+        "cult cinema classics",
+        "fidias",
+        "mrklay",
+        "nina_paley",
+        "tedx",
+        "wikipedia"
+      ]
+    }
+  }
+}

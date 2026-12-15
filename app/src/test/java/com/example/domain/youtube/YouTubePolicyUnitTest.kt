@@ -109,14 +109,25 @@ class YouTubePolicyUnitTest {
         assertTrue(html.contains("visibility: visible;"))
         assertFalse(html.contains("will-change: opacity"))
         assertTrue(html.contains("contain: strict;"))
-        assertTrue(html.contains("COLD_REVEAL_DELAY_MS = 185"))
-        assertTrue(html.contains("HOT_REVEAL_DELAY_MS = 95"))
+        assertTrue(html.contains("COLD_REVEAL_DELAY_MS = 520"))
+        assertTrue(html.contains("HOT_REVEAL_DELAY_MS = 380"))
+        assertTrue(html.contains("hideSlotReveal(activeSlot())"))
+        assertTrue(html.contains("state === 2 || state === 0"))
+        assertTrue(html.contains("pState === 1 && t >= segStartSec + 0.60"))
         assertTrue(html.contains("transition: opacity 95ms"))
         assertTrue(html.contains("lastReportedSec"))
         assertTrue(html.contains("window.sceneLineSetPreloadWindow"))
         assertTrue(html.contains("window.sceneLinePauseAll"))
         assertTrue(html.contains("startSilentWarm"))
         assertTrue(html.contains("rel=\"preconnect\" href=\"https://www.youtube.com\""))
+
+        val fastHtml = YouTubeIFrameHtmlBuilder.build(
+            videoId = "_cMxraX_5RE",
+            startSeconds = 16,
+            endSeconds = 26,
+            initialSpeed = 2.0f,
+        )
+        assertTrue(fastHtml.contains("var targetSpeed = 2.0;"))
 
         // Safe single-slot fallback mode (emulators, low-RAM devices, post-crash recovery) keeps clean framing
         val safeHtml = YouTubeIFrameHtmlBuilder.build(

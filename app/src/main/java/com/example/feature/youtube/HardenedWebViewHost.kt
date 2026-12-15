@@ -1,6 +1,7 @@
 package com.example.feature.youtube
 
 import android.content.Context
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
@@ -13,7 +14,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 /**
  * Container-isolated [WebView] host for Jetpack Compose.
  *
- * Prevents two common Android Chromium WebView crash triggers inside Compose:
+ * Prevents three common Android Chromium WebView issues inside Compose:
  * 1. Wraps [WebView] inside a dedicated [FrameLayout] so frequent Compose recompositions and
  *    [androidx.compose.runtime.movableContentOf] reparenting (Portrait <-> Fullscreen) never
  *    desynchronize WebView's native layout bounds.
@@ -21,6 +22,9 @@ import androidx.compose.ui.viewinterop.AndroidView
  *    [WebView] is genuinely attached to the Activity Window (`onViewAttachedToWindow` + `post`),
  *    avoiding Chromium renderer crashes (`aw_browser_terminator code -1`) triggered by booting a
  *    player on a detached 0x0 view.
+ * 3. When [blockTouchInput] is true (default), blocks native Android touch/focus dispatch from
+ *    leaking into the YouTube iframe so YouTube Mobile's built-in center pause (`||`) overlay
+ *    never flashes unexpectedly during Compose swipes or taps.
  */
 internal class WebViewHostContainer(
     context: Context,
@@ -28,6 +32,7 @@ internal class WebViewHostContainer(
     private val onDetachWebView: (WebView) -> Unit,
     webViewFactory: ((Context) -> WebView)? = null,
     private val onReleaseWebView: ((WebView) -> Unit)? = null,
+    private val blockTouchInput: Boolean = true,
 ) : FrameLayout(context) {
 
     val webView: WebView = (webViewFactory?.invoke(context) ?: WebView(context)).apply {
@@ -36,6 +41,12 @@ internal class WebViewHostContainer(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT,
         )
+        if (blockTouchInput) {
+            isClickable = false
+            isLongClickable = false
+            isFocusable = false
+            isFocusableInTouchMode = false
+        }
     }
 
     private var attachRequested = false
@@ -59,12 +70,23 @@ internal class WebViewHostContainer(
         )
         clipChildren = true
         clipToPadding = true
+        if (blockTouchInput) {
+            isClickable = false
+            isFocusable = false
+            descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        }
         addView(webView)
         webView.addOnAttachStateChangeListener(attachListener)
         if (webView.isAttachedToWindow) {
             scheduleAttachIfReady()
         }
     }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent?): Boolean =
+        if (blockTouchInput) true else super.onInterceptTouchEvent(ev)
+
+    override fun dispatchTouchEvent(ev: MotionEvent?): Boolean =
+        if (blockTouchInput) false else super.dispatchTouchEvent(ev)
 
     private fun scheduleAttachIfReady() {
         if (attachRequested || released) return
@@ -95,6 +117,7 @@ internal fun HardenedWebViewHost(
     modifier: Modifier = Modifier,
     webViewFactory: ((Context) -> WebView)? = null,
     onReleaseWebView: ((WebView) -> Unit)? = null,
+    blockTouchInput: Boolean = true,
 ) {
     AndroidView(
         modifier = modifier.fillMaxSize(),
@@ -105,6 +128,7 @@ internal fun HardenedWebViewHost(
                 onDetachWebView = onDetachWebView,
                 webViewFactory = webViewFactory,
                 onReleaseWebView = onReleaseWebView,
+                blockTouchInput = blockTouchInput,
             )
         },
         onRelease = { container ->

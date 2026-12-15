@@ -80,7 +80,7 @@ import com.example.domain.analytics.PersonalCoverageAnalyzer
 import com.example.domain.timing.CueTimelineIndex
 import com.example.feature.main.DiscoverYouTubeUiState
 import com.example.feature.main.MainAppUiState
-import com.example.feature.today.CompactSceneRow
+import com.example.core.design.components.CompactSceneRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch

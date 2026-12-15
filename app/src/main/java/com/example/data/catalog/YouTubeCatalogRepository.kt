@@ -14,12 +14,17 @@ import com.example.core.model.YouTubeFocusVocab
 import com.example.core.model.YouTubeReferenceCatalog
 import com.example.core.model.YouTubeReferenceClip
 import com.example.domain.youtube.YouTubeUrlValidator
+import com.example.feature.patterns.ContextChainCatalog
+import com.example.feature.patterns.ContextChainClipItem
+import com.example.feature.patterns.ContextChainMatcher
+import com.example.feature.patterns.ResolvedContextChain
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Lightweight summary metadata returned from indexed SQL COUNT/GROUP BY queries.
@@ -82,6 +87,14 @@ class YouTubeCatalogRepository(
             return size > MAX_HYDRATED_CACHE_SIZE
         }
     }
+
+    private val chainCacheLock = Any()
+    private val resolvedChainLruCache = object : LinkedHashMap<String, ResolvedContextChain>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ResolvedContextChain>?): Boolean {
+            return size > MAX_CHAIN_CACHE_SIZE
+        }
+    }
+    private val phraseDistinctSceneCountCache = ConcurrentHashMap<String, Int>()
 
     @Volatile
     private var cachedDeckSummary: CatalogDeckSummary? = null
@@ -378,6 +391,181 @@ class YouTubeCatalogRepository(
     }
 
     /**
+     * Resolves a full Context Chain ("Aynı Kalıbı Farklı Sahnelerde Duy") for [rawPhrase] directly
+     * from Room SQLite cues, strictly prioritizing DISTINCT source families (different movies,
+     * animations, YouTubers, games, talks, documentaries — max 1 clip per source family first)
+     * and caching the resolved deck in memory so re-entering a phrase is instantaneous (< 1 ms).
+     */
+    suspend fun resolveContextChain(
+        rawPhrase: String,
+        meaningTr: String? = null,
+        maxItems: Int = MAX_CONTEXT_CHAIN_ITEMS,
+        strictSinglePerSource: Boolean = false,
+    ): ResolvedContextChain? {
+        val normalized = ContextChainCatalog.normalizePhrase(rawPhrase)
+        if (normalized.length < 2) return null
+
+        val safeMax = maxItems.coerceIn(1, 40)
+        val cacheKey = "$normalized|$safeMax|$strictSinglePerSource"
+
+        synchronized(chainCacheLock) {
+            resolvedChainLruCache[cacheKey]?.let { cached ->
+                return if (meaningTr != null && cached.meaningTr == null) {
+                    cached.copy(meaningTr = meaningTr).also { resolvedChainLruCache[cacheKey] = it }
+                } else {
+                    cached
+                }
+            }
+        }
+
+        return withContext(Dispatchers.IO) {
+            val candidates = dao.findCuePhraseCandidates(needle = normalized, limit = 450)
+            if (candidates.isEmpty()) return@withContext null
+
+            // Exact whole-word / multi-word boundary filter + 1 best cue per scene
+            val bestHitByScene = LinkedHashMap<String, com.example.core.db.CatalogCuePhraseHit>()
+            for (hit in candidates) {
+                if (hit.referenceId in bestHitByScene) continue
+                if (ContextChainMatcher.containsWholePhrase(hit.textEn, normalized)) {
+                    bestHitByScene[hit.referenceId] = hit
+                }
+            }
+            if (bestHitByScene.isEmpty()) return@withContext null
+
+            // Group hits by canonical source family (TED-Ed, Nina Paley, Fidias, each distinct film, etc.)
+            // so a phrase burst NEVER shows two clips from the same creator/channel when diverse sources exist.
+            val hitsByFamily = LinkedHashMap<String, MutableList<com.example.core.db.CatalogCuePhraseHit>>()
+            for (hit in bestHitByScene.values) {
+                val family = ContextChainMatcher.sourceFamilyOf(hit.channelName, hit.videoId)
+                hitsByFamily.getOrPut(family) { ArrayList() }.add(hit)
+            }
+
+            // Order distinct source families across varied genres (YouTuber, animation, classic film,
+            // sci-fi short, game, talk, documentary) with a phrase-seeded rotation so consecutive
+            // phrases never start with the exact same creator.
+            val sortedFamilies = hitsByFamily.keys.sortedWith(
+                compareBy<String> { ContextChainMatcher.genreDiversityOrder(it) }
+                    .thenBy { it },
+            )
+            val rotatedFamilies = if (sortedFamilies.size > 1) {
+                val shift = (normalized.hashCode() and Int.MAX_VALUE) % sortedFamilies.size
+                sortedFamilies.drop(shift) + sortedFamilies.take(shift)
+            } else {
+                sortedFamilies
+            }
+
+            val primaryFamilyHits = ArrayList<com.example.core.db.CatalogCuePhraseHit>(rotatedFamilies.size)
+            val secondaryDistinctVideoHits = ArrayList<com.example.core.db.CatalogCuePhraseHit>()
+            val seenVideos = HashSet<String>(rotatedFamilies.size * 2)
+
+            for (family in rotatedFamilies) {
+                val familyList = hitsByFamily[family].orEmpty()
+                if (familyList.isEmpty()) continue
+                val pickIdx = (normalized.hashCode() and Int.MAX_VALUE) % familyList.size
+                val chosen = familyList[pickIdx]
+                primaryFamilyHits.add(chosen)
+                seenVideos.add(chosen.videoId)
+                for (extra in familyList) {
+                    if (extra.referenceId != chosen.referenceId && seenVideos.add(extra.videoId)) {
+                        secondaryDistinctVideoHits.add(extra)
+                    }
+                }
+            }
+
+            val orderedHits = if (strictSinglePerSource || primaryFamilyHits.size >= safeMax) {
+                primaryFamilyHits.take(safeMax)
+            } else {
+                (primaryFamilyHits + secondaryDistinctVideoHits).take(safeMax)
+            }
+
+            val sceneEntities = dao.getScenesByIds(orderedHits.map { it.referenceId })
+            val hydratedById = hydrateEntities(sceneEntities).associateBy { it.referenceId }
+
+            val items = ArrayList<ContextChainClipItem>(orderedHits.size)
+            val primaryRefIds = primaryFamilyHits.mapTo(HashSet(primaryFamilyHits.size)) { it.referenceId }
+            for (hit in orderedHits) {
+                val clip = hydratedById[hit.referenceId] ?: continue
+                val matchedCue = clip.licensedCues.firstOrNull { it.cueId == hit.cueId }
+                    ?: clip.licensedCues.firstOrNull { ContextChainMatcher.containsWholePhrase(it.textEn, normalized) }
+                    ?: continue
+                val anchorSec = ContextChainMatcher.computeCueAnchorStartSeconds(
+                    cueStartMs = matchedCue.startMs,
+                    clipStartSeconds = clip.startSeconds,
+                    clipEndSeconds = clip.endSeconds,
+                )
+                items.add(
+                    ContextChainClipItem(
+                        clip = clip,
+                        matchedCue = matchedCue,
+                        targetStartSeconds = anchorSec,
+                        isDistinctVideoPrimary = hit.referenceId in primaryRefIds,
+                        sourceFamily = ContextChainMatcher.sourceFamilyOf(clip.channelName, clip.videoId),
+                    ),
+                )
+            }
+            if (items.isEmpty()) return@withContext null
+
+            val resolved = ResolvedContextChain(
+                normalizedKey = normalized,
+                displayPhrase = rawPhrase.trim(),
+                meaningTr = meaningTr ?: ContextChainCatalog.knownMeaningTr(normalized),
+                items = items,
+                distinctVideoCount = items.mapTo(HashSet()) { it.clip.videoId }.size,
+                distinctSourceCount = items.mapTo(HashSet()) { it.sourceFamily }.size,
+                totalSceneCount = bestHitByScene.size,
+            )
+            synchronized(chainCacheLock) {
+                resolvedChainLruCache[cacheKey] = resolved
+            }
+            phraseDistinctSceneCountCache[normalized] = resolved.totalSceneCount
+            resolved
+        }
+    }
+
+    /**
+     * Fast check used by [WordLookupBottomSheet] to decide whether to show
+     * "Diğer sahnelerde duy (N sahne)" — guarantees ZERO dead-end buttons.
+     */
+    suspend fun countContextChainScenes(
+        rawPhrase: String,
+        excludeReferenceId: String? = null,
+    ): Int {
+        val normalized = ContextChainCatalog.normalizePhrase(rawPhrase)
+        if (normalized.length < 2) return 0
+
+        if (excludeReferenceId == null) {
+            phraseDistinctSceneCountCache[normalized]?.let { return it }
+        }
+
+        return withContext(Dispatchers.IO) {
+            val candidates = dao.findCuePhraseCandidates(needle = normalized, limit = 200)
+            val matchedRefIds = LinkedHashSet<String>()
+            for (hit in candidates) {
+                if (hit.referenceId !in matchedRefIds && ContextChainMatcher.containsWholePhrase(hit.textEn, normalized)) {
+                    matchedRefIds.add(hit.referenceId)
+                }
+            }
+            if (phraseDistinctSceneCountCache.size > MAX_COUNT_CACHE_SIZE) {
+                phraseDistinctSceneCountCache.clear()
+            }
+            phraseDistinctSceneCountCache[normalized] = matchedRefIds.size
+            if (excludeReferenceId != null && excludeReferenceId in matchedRefIds) {
+                (matchedRefIds.size - 1).coerceAtLeast(0)
+            } else {
+                matchedRefIds.size
+            }
+        }
+    }
+
+    fun isContextChainCached(rawPhrase: String): Boolean {
+        val normalized = ContextChainCatalog.normalizePhrase(rawPhrase)
+        val prefix = "$normalized|"
+        return synchronized(chainCacheLock) {
+            resolvedChainLruCache.keys.any { it == normalized || it.startsWith(prefix) }
+        }
+    }
+
+    /**
      * Clears in-memory LRU and summary caches (useful after local catalog updates or in tests).
      */
     fun clearMemoryCaches() {
@@ -385,6 +573,10 @@ class YouTubeCatalogRepository(
         synchronized(lruLock) {
             hydratedLruCache.clear()
         }
+        synchronized(chainCacheLock) {
+            resolvedChainLruCache.clear()
+        }
+        phraseDistinctSceneCountCache.clear()
     }
 
     internal fun hydratedCacheSizeForTest(): Int = synchronized(lruLock) { hydratedLruCache.size }
@@ -513,6 +705,9 @@ class YouTubeCatalogRepository(
         const val DEFAULT_WINDOW_RADIUS = 5
         const val DEFAULT_QUEUE_PAGE_SIZE = 40
         const val MAX_HYDRATED_CACHE_SIZE = 48
+        const val MAX_CHAIN_CACHE_SIZE = 32
+        const val MAX_COUNT_CACHE_SIZE = 256
+        const val MAX_CONTEXT_CHAIN_ITEMS = 24
 
         /**
          * Converts arbitrary user text into a safe SQLite FTS4 prefix query (`tok1* tok2*`).

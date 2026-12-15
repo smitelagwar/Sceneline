@@ -103,6 +103,8 @@ fun YouTubeFeedScreen(
     onFullscreenChange: (Boolean) -> Unit = {},
     canMountWebView: Boolean = true,
     externalWebViewSlot: (@Composable () -> Unit)? = null,
+    onCountWordInOtherScenes: (suspend (phrase: String, excludeReferenceId: String?) -> Int)? = null,
+    onOpenPhraseChain: ((phrase: String, meaningTr: String?, excludeReferenceId: String?) -> Unit)? = null,
 ) {
     val uiState by viewModel.chromeUiState.collectAsStateWithLifecycle()
     val webViewEpoch by viewModel.webViewEpoch.collectAsStateWithLifecycle()
@@ -227,6 +229,18 @@ fun YouTubeFeedScreen(
 
     val activeLookup = uiState.activeLookup
     if (activeLookup != null) {
+        var otherScenesCount by remember(activeLookup.result.lemma, uiState.currentScene?.referenceId) {
+            mutableIntStateOf(0)
+        }
+        val lookupLemma = activeLookup.result.lemma
+        val currentRefId = uiState.currentScene?.referenceId
+        LaunchedEffect(lookupLemma, currentRefId, onCountWordInOtherScenes) {
+            otherScenesCount = if (onCountWordInOtherScenes != null) {
+                onCountWordInOtherScenes(lookupLemma, currentRefId)
+            } else {
+                0
+            }
+        }
         WordLookupBottomSheet(
             result = activeLookup.result,
             isSaved = uiState.savedLexiconKeys.contains(activeLookup.result.targetKey),
@@ -237,6 +251,16 @@ fun YouTubeFeedScreen(
                 {
                     viewModel.dismissWordLookup(resumeIfWasPlaying = false)
                     viewModel.seekToCue(activeLookup.cue)
+                }
+            } else {
+                null
+            },
+            hearInOtherScenesCount = otherScenesCount,
+            onHearInOtherScenes = if (otherScenesCount >= 1 && onOpenPhraseChain != null) {
+                {
+                    viewModel.dismissWordLookup(resumeIfWasPlaying = false)
+                    isFullscreen = false
+                    onOpenPhraseChain(lookupLemma, activeLookup.result.tr, currentRefId)
                 }
             } else {
                 null

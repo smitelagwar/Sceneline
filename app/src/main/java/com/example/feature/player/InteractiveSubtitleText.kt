@@ -21,6 +21,7 @@ import com.example.core.design.SceneTheme
 import com.example.core.model.AnalyzedSentence
 import com.example.domain.lexicon.PhraseChunkAnalyzer
 import com.example.domain.lexicon.TurkishAlignmentEngine
+import com.example.feature.patterns.ContextChainMatcher
 
 /**
  * Renders an English subtitle line with tap-to-lookup support on every word and
@@ -37,6 +38,7 @@ fun InteractiveEnglishSubtitleText(
     onWordTap: ((wordIndex: Int) -> Unit)? = null,
     modifier: Modifier = Modifier,
     activeWordOrdinal: Int? = null,
+    highlightedPhrase: String? = null,
 ) {
     val sentence = remember(textEn, analyzed) {
         analyzed ?: AnalyzedSentence(
@@ -49,16 +51,25 @@ fun InteractiveEnglishSubtitleText(
     val chunkWordIndices = remember(sentence) {
         sentence.chunks.flatMap { it.wordIndices }.toSet()
     }
+    val phraseWordIndices = remember(sentence, highlightedPhrase) {
+        if (highlightedPhrase.isNullOrBlank()) {
+            emptySet()
+        } else {
+            ContextChainMatcher.findHighlightedWordIndices(sentence.tokens, highlightedPhrase)
+        }
+    }
 
     val accentColor = SceneTheme.colors.activeCueAccent
     val selectedBg = accentColor.copy(alpha = 0.24f)
     val spokenWordBg = accentColor.copy(alpha = 0.16f)
+    val phraseBg = accentColor.copy(alpha = 0.22f)
 
-    val annotated = remember(sentence, selectedWordIndices, activeWordOrdinal, color, accentColor) {
+    val annotated = remember(sentence, selectedWordIndices, activeWordOrdinal, phraseWordIndices, color, accentColor) {
         buildAnnotatedString {
             for (token in sentence.tokens) {
                 val isSelected = token.isWord && token.wordIndex in selectedWordIndices
                 val isActivelySpoken = token.isWord && activeWordOrdinal != null && token.wordIndex == activeWordOrdinal
+                val isPhraseHit = token.isWord && token.wordIndex in phraseWordIndices
                 val isInChunk = token.isWord && token.wordIndex in chunkWordIndices
 
                 when {
@@ -69,6 +80,18 @@ fun InteractiveEnglishSubtitleText(
                                 background = selectedBg,
                                 fontWeight = FontWeight.SemiBold,
                                 textDecoration = if (isInChunk) TextDecoration.Underline else TextDecoration.None,
+                            ),
+                        ) {
+                            append(token.text)
+                        }
+                    }
+
+                    isPhraseHit -> {
+                        withStyle(
+                            SpanStyle(
+                                color = accentColor,
+                                background = phraseBg,
+                                fontWeight = FontWeight.Bold,
                             ),
                         ) {
                             append(token.text)

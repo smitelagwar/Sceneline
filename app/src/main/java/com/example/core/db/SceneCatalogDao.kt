@@ -44,6 +44,28 @@ data class CatalogCefrCountRow(
     val sceneCount: Int,
 )
 
+/**
+ * Lightweight cue-level projection for instant Context Chain ("Aynı Kalıbı Farklı Sahnelerde Duy") lookup.
+ */
+@Immutable
+data class CatalogCuePhraseHit(
+    val referenceId: String,
+    val cueId: String,
+    val ordinal: Int,
+    val startMs: Long,
+    val endMs: Long,
+    val textEn: String,
+    val textTr: String,
+    val videoId: String,
+    val title: String,
+    val channelName: String,
+    val cefrEstimate: String,
+    val cefrRank: Int,
+    val sortOrder: Int,
+    val startSeconds: Int,
+    val endSeconds: Int,
+)
+
 @Dao
 interface SceneCatalogDao {
 
@@ -68,6 +90,23 @@ interface SceneCatalogDao {
 
     @Query("SELECT * FROM catalog_scenes WHERE referenceId = :referenceId LIMIT 1")
     suspend fun getSceneById(referenceId: String): CatalogSceneEntity?
+
+    @Query("SELECT * FROM catalog_scenes WHERE referenceId IN (:referenceIds)")
+    suspend fun getScenesByIds(referenceIds: List<String>): List<CatalogSceneEntity>
+
+    @Query(
+        """
+        SELECT c.referenceId, c.cueId, c.ordinal, c.startMs, c.endMs, c.textEn, c.textTr,
+               s.videoId, s.title, s.channelName, s.cefrEstimate, s.cefrRank, s.sortOrder,
+               s.startSeconds, s.endSeconds
+        FROM catalog_licensed_cues c
+        INNER JOIN catalog_scenes s ON s.referenceId = c.referenceId
+        WHERE LOWER(c.textEn) LIKE '%' || LOWER(:needle) || '%'
+        ORDER BY s.cefrRank ASC, s.sortOrder ASC, c.ordinal ASC
+        LIMIT :limit
+        """,
+    )
+    suspend fun findCuePhraseCandidates(needle: String, limit: Int = 240): List<CatalogCuePhraseHit>
 
     @Query("SELECT COUNT(*) FROM catalog_scenes WHERE sortOrder < :sortOrder")
     suspend fun getOffsetInAll(sortOrder: Int): Int

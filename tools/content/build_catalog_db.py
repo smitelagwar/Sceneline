@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_JSON = ROOT / "app/src/main/assets/seed/youtube_references.v1.json"
 DEFAULT_SCHEMA_JSON = ROOT / "app/schemas/com.example.core.db.SceneCatalogDatabase/1.json"
-DEFAULT_OUT_DB = ROOT / "app/src/main/assets/catalog/sceneline_catalog.v5.db"
+DEFAULT_OUT_DB = ROOT / "app/src/main/assets/catalog/sceneline_catalog.v6.db"
 DEFAULT_OUT_MANIFEST = ROOT / "app/src/main/assets/catalog/catalog_manifest.v1.json"
 
 CEFR_ORDER = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 4, "C2": 5}

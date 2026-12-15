@@ -244,7 +244,7 @@ class YouTubeScenePlayer(
         require(source is SceneMediaSource.YouTubeReference) {
             "YouTubeScenePlayer only supports SceneMediaSource.YouTubeReference."
         }
-        val clampedSpeed = initialSpeed.coerceIn(0.5f, 1.5f)
+        val clampedSpeed = initialSpeed.coerceIn(0.5f, 2.0f)
         val previousVideoId = currentSource?.videoId
         currentSource = source
         pendingSpeed = clampedSpeed
@@ -371,7 +371,7 @@ class YouTubeScenePlayer(
     }
 
     override fun setSpeed(speed: Float) {
-        val safe = speed.coerceIn(0.5f, 1.5f)
+        val safe = speed.coerceIn(0.5f, 2.0f)
         pendingSpeed = safe
         runOnMain {
             evaluateJs("window.sceneLineSetSpeed && window.sceneLineSetSpeed($safe);")
@@ -976,7 +976,7 @@ class YouTubeScenePlayer(
             offlineCapable = false,
             exactClipLoop = false,
             wordTimingAvailable = false,
-            supportedSpeeds = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f),
+            supportedSpeeds = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f),
             externalTranscriptAvailable = hasLicensedTranscript,
         )
     }

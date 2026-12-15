@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,8 @@ fun WordLookupBottomSheet(
     onInspectSingleWord: (() -> Unit)?,
     onReplaySceneCue: (() -> Unit)?,
     onDismiss: () -> Unit,
+    hearInOtherScenesCount: Int = 0,
+    onHearInOtherScenes: (() -> Unit)? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val cutoutPadding = WindowInsets.displayCutout
@@ -165,6 +168,29 @@ fun WordLookupBottomSheet(
                             Text(text = stringResource(R.string.lexicon_inspect_single_word))
                         }
                     }
+                }
+            }
+
+            // Context Chain ("Aynı Kelimeyi Farklı Sahnelerde Duy") quick launch — only shown when real matches exist
+            if (hearInOtherScenesCount >= 1 && onHearInOtherScenes != null) {
+                FilledTonalButton(
+                    onClick = onHearInOtherScenes,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("word_lookup_hear_in_other_scenes"),
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_nav_patterns_filled),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.size(8.dp))
+                    Text(
+                        text = stringResource(
+                            R.string.lexicon_hear_in_other_scenes,
+                            hearInOtherScenesCount,
+                        ),
+                    )
                 }
             }
 

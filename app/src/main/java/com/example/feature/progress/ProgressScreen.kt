@@ -32,7 +32,7 @@ import com.example.core.design.TimecodeTextStyle
 import com.example.core.design.components.EmptyStatePanel
 import com.example.domain.timing.CueTimelineIndex
 import com.example.feature.main.MainAppUiState
-import com.example.feature.today.CompactSceneRow
+import com.example.core.design.components.CompactSceneRow
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.height

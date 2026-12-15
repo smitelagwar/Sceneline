@@ -869,3 +869,94 @@
   - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`104/104` test yeşil, `20` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
   - `compile_applet` → **Build succeeded - the applet is compiled**.
 
+---
+
+## [2026-12-15 05:15 UTC] — "Bugün" Sekmesinin Silinmesi ve "Kalıplar" (Aynı Kelimeyi / Kalıbı Farklı Sahnelerde Duy — Context Chain) Altyapısı (`T-30`)
+- **Değiştirilen, Oluşturulan ve Silinen Dosyalar:**
+  - **Silindi:** `app/src/main/java/com/example/feature/today/TodayScreen.kt` ("Bugün" sekmesi kalıcı olarak kaldırıldı).
+  - **Yeni Modül (`feature/patterns/`):**
+    - `ContextChainModels.kt` (veri-odaklı 10 küratörlü kalıp — her biri `4–9` benzersiz YouTube videosunda gerçek EN+TR altyazıyla doğrulanmış — + tam-kelime sınır ve kehribar vurgu motoru `ContextChainMatcher`).
+    - `ContextChainViewModel.kt` (aktivite kapsamlı ViewModel: tek sıcak `YouTubeScenePlayer` WebView önbelleği, 32-zincir + konuşmacı indeksi + NLP + poster önbelleği, 150 ms debounced canlı arama, `±5` komşu konuşmacı tam replik başlangıç saniyesiyle ön-yükleme, 10 Hz / 20 Hz izole akışlar).
+    - `ContextChainHubScreen.kt` (sade 2 sütunlu uyarlanabilir Hub + canlı arama kutusu + önbellek hazır göstergesi).
+    - `ContextChainPlayerScreen.kt` (birleşik `SceneCinemaViewport`, yatay konuşmacı geçiş şeridi, 3 sn iptal edilebilir Sıradaki Konuşmacı, tam ekran, kehribar kalıp vurgulu ve yer imisiz tıklanabilir altyazı kartları).
+  - **Paylaşılan Bileşen & Altyapı:**
+    - `app/src/main/java/com/example/core/design/components/CompactSceneRow.kt` (yeni: `DiscoverScreen` ve `ProgressScreen` için taşınan ortak çevrimdışı sahne satırı).
+    - `app/src/main/java/com/example/core/db/SceneCatalogDao.kt` (`CatalogCuePhraseHit`, `getScenesByIds`, `findCuePhraseCandidates`).
+    - `app/src/main/java/com/example/data/catalog/YouTubeCatalogRepository.kt` (`resolveContextChain`, `countContextChainScenes`, `isContextChainCached`, 32-kayıtlı LRU).
+    - `app/src/main/java/com/example/feature/player/InteractiveSubtitleText.kt` & `app/src/main/java/com/example/feature/youtube/YouTubeCinemaViewport.kt` (`highlightedPhrase` kehribar kalıp vurgusu).
+    - `app/src/main/java/com/example/feature/player/WordLookupBottomSheet.kt` (`Diğer sahnelerde duy (N sahne)` düğmesi — yalnızca gerçek eşleşme varsa gösterilir).
+    - `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt`, `YouTubeFeedScreen.kt`, `YouTubeStudyScreen.kt`, `PlayerScreen.kt`, `DiscoverScreen.kt`, `ProgressScreen.kt`, `app/src/main/res/values/strings.xml`.
+  - **Test & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt` (3 yeni Robolectric testi).
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `USER_PREFERENCES_AND_MINDSET.md`, `GOALS_AND_ROADMAP.md` (7 gelecek fikir havuzuyla), `WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`.
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-15 05:50 UTC] — "Kalıplar" Instagram Reels Tarzı Dikey Kaydırma Yeniden Tasarımı, Çok-Kaynaklı Çeşitlilik (`sceneline_catalog.v6.db`) ve 19 Özgün SVG İkon (`T-31`)
+- **Değiştirilen, Oluşturulan ve Silinen Dosyalar:**
+  - **Çok-Türlü Katalog (`sceneline_catalog.v6.db`):**
+    - `tools/content/build_diverse_patterns_pack.py`, `tools/content/build_catalog_db.py`, `docs/content/diverse_patterns_pack_report.v1.json`
+    - `app/src/main/assets/seed/youtube_references.v1.json` (`448 → 491` sahne, `200` benzersiz video, `23` kanal, `1.382` gerçek senkron EN+TR replik, `0` altyazısız sahne)
+    - `app/src/main/assets/catalog/sceneline_catalog.v6.db` (`1,789,952 B`, eski `v5.db` silindi) + `catalog_manifest.v1.json`
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt`, `app/src/main/res/xml/backup_rules.xml`, `app/src/main/res/xml/data_extraction_rules.xml`
+  - **19 Özgün SceneLine SVG Vektör İkonu (`app/src/main/res/drawable/`):**
+    - Alt gezinme (10): `ic_nav_feed_{outline,filled}.xml`, `ic_nav_patterns_{outline,filled}.xml`, `ic_nav_discover_{outline,filled}.xml`, `ic_nav_library_{outline,filled}.xml`, `ic_nav_progress_{outline,filled}.xml`
+    - Reels aksiyon & arayüz (9): `ic_scene_replay.xml`, `ic_scene_next_pattern.xml`, `ic_scene_shuffle.xml`, `ic_scene_sliders.xml`, `ic_scene_search.xml`, `ic_scene_play.xml`, `ic_scene_pause.xml`, `ic_scene_chevron_down.xml`, `ic_scene_swipe_up.xml`
+  - **Kalıplar Reels Motoru & Arayüzü:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (13 doğrulanmış kalıp, `sourceFamilyOf`, `genreDiversityOrder`, `PatternReelEntry`, `ReelOrderMode`)
+    - `app/src/main/java/com/example/data/catalog/YouTubeCatalogRepository.kt` (sıkı kaynak-ailesi tekilleştirmesi ve çok-türlü harmanlama)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (65-Reel kesintisiz akış, kalıp sınırını aşan `±5` ön-yükleme, `skipToNextPattern`, `toggleOrderMode`, özel kelime odak akışı)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt` (obsidyen tam ekran `VerticalPager` Reels sahnesi, çizim fazlı 5 parçalı canlı ilerleme çubuğu, cam kalıp kapsülü, sol altta kehribar vurgulu EN+TR altyazı, sağ altta 4 animasyonlu SVG tuşu)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainHubScreen.kt` (`PatternPickerBottomSheet` + `ReelsControlsBottomSheet`)
+    - `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt`, `app/src/main/java/com/example/feature/player/WordLookupBottomSheet.kt`, `app/src/main/res/values/strings.xml`
+  - **Testler & İkinci Beyin:**
+    - `ContextChainRobolectricTest.kt`, `SceneCatalogRoomRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-15 06:31 UTC] — "Kalıplar" Eş Zamanlı 2 Boyutlu Instagram Story (Yatay) × Instagram Reels (Dikey) Mimarisi (`T-32`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **2D Story × Reels Motoru:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (`PatternStoryDeck`, `clipKeyAt`, 13 kalıp × 5 benzersiz kaynaklı klip)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (2D konum/hafıza `clipIndexByDeckKey`, geri-besleme döngüsüz `onUserSettledPattern`/`onUserSettledClip`, Instagram Story `stepNextStoryClip`/`stepPreviousStoryClip`/`jumpToStorySegment` + `5/5` dikey devri, 2D öncelikli `push2DPreloadWindow` + `prewarm2DNeighbors`)
+  - **2D Story × Reels Arayüzü & Modüler HUD:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt` (dış `VerticalPager` × iç `HorizontalPager` + `graphicsLayer` derinlik ölçekleme, tek sıcak `HardenedWebViewHost` yalnızca yerleşmiş `(pattern, clip)` hücresinde, `0 ms` gecikmeli Story sol/sağ kenar dokunuşu + orta Oynat/Duraklat + basılı tut `1.5×` hızlandırma)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt` (yeni: dokunulabilir 5 parçalı canlı `StorySegmentedProgressBar`, `FloatingPhrasePill`, 180 ms `StoryEdgeGlowOverlay`, `StageCenterFeedbackBadge`, 4 özgün animasyonlu SVG `ReelsRightActionRail`, `ReelPosterCurtain`, `FirstSwipeWhisperHint`)
+    - `app/src/main/res/values/strings.xml` (`patterns_story_bar_cd`)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt` (`13×5` 2D matris, 2D öncelikli ön-yükleme, Story/Reels geçiş + hatırlama + `0` recomposition `10 Hz` tik testleri)
+    - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-15 06:52 UTC] — YouTube Orta `||` İkonunun Kökten Temizlenmesi, Telefon + Tablet Yatay/Tam Ekran Sinema, Tek Çatı Kontroller ve TikTok `2×` Hız (`T-33`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **YouTube `||` Yalıtımı & `2.0×` Hız Motoru:**
+    - `app/src/main/java/com/example/feature/youtube/HardenedWebViewHost.kt` (`blockTouchInput = true`: `dispatchTouchEvent = false`, `onInterceptTouchEvent = true`, non-clickable/non-focusable `WebView`, `FOCUS_BLOCK_DESCENDANTS`)
+    - `app/src/main/java/com/example/core/media/YouTubeIFrameHtmlBuilder.kt` (`COLD_REVEAL_DELAY_MS = 520`, `HOT_REVEAL_DELAY_MS = 380`, `pState === 1 && t >= segStartSec + 0.60`, `state === 2 || state === 0` ve `sceneLinePause` `hideSlotReveal`, `safeSpeed` üst sınırı `2.0f`)
+    - `app/src/main/java/com/example/core/media/YouTubeScenePlayer.kt` (`0.5f..2.0f` hız desteği ve `supportedSpeeds` içine `2.0f`)
+  - **Tam Ekran / Yatay Sinema (Telefon & Tablet), Obsidyen Dikey Üst Şerit & Tek Çatı Arayüz:**
+    - `app/src/main/res/drawable/ic_scene_fullscreen.xml`, `ic_scene_exit_fullscreen.xml` (2 yeni özgün SceneLine SVG ikonu → toplam 21 özgün SVG)
+    - `app/src/main/java/com/example/feature/youtube/FullscreenCinemaEnhancements.kt` (`FullscreenSystemBarsEffect(lockLandscapeOrientation)` + `DarkStatusBarIconsEffect`)
+    - `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt` (`ContextChainRoute` edge-to-edge obsidyen kabuk + sıfır beyaz üst şerit + tam ekranda `NavigationRail`/`NavigationBar` gizleme)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (`2.0f` hız + TikTok `2.0f` basılı tutma hızlandırması)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainHubScreen.kt` (kaydırılabilir tek çatı `ReelsControlsBottomSheet`: `0.5×–2.0×` Hız + basılı tut ipucu, Altyazı, Sıralı/Karışık, Oto Geçiş, Döngü, Ses, Sonraki Kalıp)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt` (3 sade tuşlu dikey ray, otomatik gizlenen `LandscapeCinemaControlRow`, temiz `PausedCenterPlayOverlay`, `SpeedBoost2xPill`)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt` (telefon/tablet otomatik yatay sinema + manuel Tam Ekran + kaçış kapısı, `clipToBounds()` + matematiksel `16:9` aspect-fit, `3 sn` oto-gizlenen yatay HUD, `horizontalCutoutSafePadding` ortalanmış altyazı)
+    - `app/src/main/res/values/strings.xml` (`2× Hızlı`, tam ekran, düzen ve kontrol metinleri)
+  - **Testler & İkinci Beyin:**
+    - `YouTubeIntegrationRobolectricTest.kt`, `YouTubePolicyUnitTest.kt`, `ContextChainRobolectricTest.kt`
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/MISTAKES_AND_GUARDRAILS.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.

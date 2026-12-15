@@ -102,7 +102,7 @@ class YouTubeIntegrationRobolectricTest {
         runBlocking {
             val catalog = youtubeCatalogRepository.loadCatalog()
             assertTrue("Expected >= 440 fully subtitled EN+TR YouTube scenes, got ${catalog.clips.size}", catalog.clips.size >= 440)
-            assertEquals("Expected exact 448 verified 100%-subtitled scenes", 448, catalog.clips.size)
+            assertEquals("Expected exact 491 verified 100%-subtitled scenes", 491, catalog.clips.size)
 
             val licensedClips = catalog.clips.filter { it.transcriptLicenseState == TranscriptLicenseState.VERIFIED_OPEN_LICENSE }
             val referenceClips = catalog.clips.filter { it.transcriptLicenseState == TranscriptLicenseState.REFERENCE_ONLY_NO_TRANSCRIPT }
@@ -863,6 +863,19 @@ class YouTubeIntegrationRobolectricTest {
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
         assertEquals(1, attachCount)
         assertEquals(0, detachCount)
+
+        // Touch & focus isolation: prevents YouTube Mobile's center (||) pause overlay from firing on Compose gestures
+        val tapEvent = android.view.MotionEvent.obtain(0L, 0L, android.view.MotionEvent.ACTION_DOWN, 50f, 50f, 0)
+        try {
+            assertFalse("WebViewHostContainer must block touch dispatch into WebView", container.dispatchTouchEvent(tapEvent))
+            assertTrue("WebViewHostContainer must intercept touch events", container.onInterceptTouchEvent(tapEvent))
+        } finally {
+            tapEvent.recycle()
+        }
+        assertFalse(container.webView.isClickable)
+        assertFalse(container.webView.isLongClickable)
+        assertFalse(container.webView.isFocusable)
+        assertEquals(android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS, container.descendantFocusability)
 
         // Release tears down container & invokes detach exactly once
         container.releaseHost()

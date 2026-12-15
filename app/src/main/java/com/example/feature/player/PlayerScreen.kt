@@ -91,6 +91,8 @@ fun PlayerScreen(
     onStartLesson: (() -> Unit)? = null,
     onStartShadowing: ((cueId: String?) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onCountWordInOtherScenes: (suspend (phrase: String, excludeReferenceId: String?) -> Int)? = null,
+    onOpenPhraseChain: ((phrase: String, meaningTr: String?, excludeReferenceId: String?) -> Unit)? = null,
 ) {
     val uiState by viewModel.chromeUiState.collectAsStateWithLifecycle()
     var showSubtitlesSheet by remember { mutableStateOf(false) }
@@ -138,6 +140,17 @@ fun PlayerScreen(
 
     val activeLookup = uiState.activeLookup
     if (activeLookup != null) {
+        var otherScenesCount by remember(activeLookup.result.lemma) {
+            mutableIntStateOf(0)
+        }
+        val lookupLemma = activeLookup.result.lemma
+        LaunchedEffect(lookupLemma, onCountWordInOtherScenes) {
+            otherScenesCount = if (onCountWordInOtherScenes != null) {
+                onCountWordInOtherScenes(lookupLemma, null)
+            } else {
+                0
+            }
+        }
         WordLookupBottomSheet(
             result = activeLookup.result,
             isSaved = uiState.savedLexiconKeys.contains(activeLookup.result.targetKey),
@@ -145,6 +158,16 @@ fun PlayerScreen(
             onToggleSave = viewModel::toggleSaveActiveLookup,
             onInspectSingleWord = viewModel::inspectSingleWordFromActiveLookup,
             onReplaySceneCue = viewModel::replayCueFromLookup,
+            hearInOtherScenesCount = otherScenesCount,
+            onHearInOtherScenes = if (otherScenesCount >= 1 && onOpenPhraseChain != null) {
+                {
+                    viewModel.dismissWordLookup(resumeIfWasPlaying = false)
+                    isFullscreen = false
+                    onOpenPhraseChain(lookupLemma, activeLookup.result.tr, null)
+                }
+            } else {
+                null
+            },
             onDismiss = { viewModel.dismissWordLookup(resumeIfWasPlaying = true) },
         )
     }

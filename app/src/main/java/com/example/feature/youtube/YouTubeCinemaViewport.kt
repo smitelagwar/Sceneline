@@ -178,6 +178,7 @@ data class CinemaViewportState(
     val sceneTransitionDirection: Int = 0,
     val posterVideoId: String? = null,
     val viewportTestTag: String = "feed_youtube_viewport",
+    val highlightedPhrase: String? = null,
 ) {
     val segmentDurationMs: Long
         get() = (segmentEndMs - segmentStartMs).coerceAtLeast(1_000L)
@@ -831,6 +832,7 @@ fun SceneCinemaViewport(
                     subtitleTextScale = state.subtitleTextScale,
                     subtitleBackdropStyle = state.subtitleBackdropStyle,
                     isFullscreen = isFullscreen,
+                    highlightedPhrase = state.highlightedPhrase,
                     onWordTapped = { wordIdx ->
                         if (!isScreenLocked) {
                             interactionTick += 1
@@ -1918,6 +1920,7 @@ private fun InVideoCinemaSubtitles(
     isFullscreen: Boolean,
     onWordTapped: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    highlightedPhrase: String? = null,
 ) {
     val selectedEnIndices = matchedLookup?.result?.selectedEnglishWordIndices.orEmpty()
     val alignedTrIndices = matchedLookup?.result?.alignedTurkishWordIndices.orEmpty()
@@ -1997,6 +2000,7 @@ private fun InVideoCinemaSubtitles(
                 style = enStyle,
                 color = Color.White,
                 onWordTap = onWordTapped,
+                highlightedPhrase = highlightedPhrase,
             )
 
             if (subtitleMode == SubtitleMode.EN_TR) {

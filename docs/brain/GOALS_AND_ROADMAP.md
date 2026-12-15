@@ -26,14 +26,30 @@
   - **R8 DEX Layout Optimization (`baselineProfiles/startup-prof.txt`):** Birincil `classes.dex` yalnızca **155 KB** soğuk başlangıç sıcak koduna paketlendi (`classes2.dex = 4.5 MB` ikincil kod).
   - **Compose Compiler Metrics & Draw-Fazı Mükemmelleştirmesi:** 0 `Modifier.composed` (`windowInsetsPadding`), `Modifier.drawWithCache` (ışık darbesi, geri sayım halkası, parlaklık/ses çubuğu), 0-recomposition `ScenePosterCurtain`, sabit HUD scrim/kenarlıklar, ilkel `selectedTabIndex: Int` alt bar, 7-öğeli `Row(horizontalScroll)` CEFR şeridi, `SnappyPressScaleNode` (`ModifierNodeElement`), genişletilmiş `compose_compiler_config.conf` ve 3 SQLite veritabanında `SqliteTurboPragmas`.
   - **WebView & Poster Hızlandırması:** `<link rel="preload" href="https://www.youtube.com/iframe_api" as="script" crossorigin />`, `youtubei.googleapis.com` `preconnect`, `contain: strict` (Kural #8 gereği sıfır `will-change: opacity`), hızlandırılmış bekleme ön-ısıtma/gösterim zamanlamaları (`700/500/185/95 ms`), `BufferedInputStream` + `BitmapFactory.decodeStream` akışlı poster çözümü ve `Log.i` release temizliği.
+- [x] **"Kalıplar" (Aynı Kelimeyi / Kalıbı Farklı Sahnelerde Duy — Context Chain) & "Bugün" Sekmesinin Kaldırılması (`T-30` — 107/107 Test, 0 Uyarı):**
+  - "Bugün" (`Today`) sekmesi tamamen kaldırıldı; alt gezinmeye ölçeklenebilir **`Kalıplar`** (`ContextChainRoute`) sekmesi eklendi.
+  - Her biri `4–9` farklı doğrulanmış YouTube videosunda geçen **10 gündelik İngilizce kalıp** + 448 sahnenin tamamında anlık canlı arama; tam replik saniyesine atlama, altyazıda yumuşak kehribar kalıp vurgusu, `±5` komşu konuşmacı ön-yüklemesi, çıkıp geri girildiğinde anında açılan zincir/indeks/poster/NLP + sıcak WebView önbelleği ve tüm oynatıcılardaki sözlük alt sayfasından **`Diğer sahnelerde duy (N sahne)`** tek dokunuş bağlantısı.
 
 ---
 
-## 2. Sıradaki Aşamalar (Kullanıcı Talimatıyla Başlatılacak)
+## 2. Sıradaki Aşamalar ve Kaydedilen Özgün Ürün Fikirleri Havuzu (Kullanıcı Talimatıyla Başlatılacak)
 
+### Aktif Sonraki Adımlar
 1. **Fiziksel Cihazda Canlı Doğrulama & İnce Ayar:**
-   - Güncel APK'nın telefona kurulup `sceneline_catalog.v5.db` yükseltmesiyle 448 sahnenin (özellikle 100 yeni A1, 100 yeni A2 ve 100 yeni B1 kesitinin) tamamında EN+TR altyazı senkronu, karışık Keşfet akışı, altyazı kartı zıplaması ve `155 KB` startup DEX hızlandırmalarının canlı doğrulanması.
-2. **İsteğe Bağlı Yeni %100 EN+TR Altyazılı Sahne Ekleme (B2/C1/C2):**
-   - Yalnızca gerçek, doğrulanmış EN+TR zaman kodlu altyazısı olan açık/izinli yeni kaynaklardan (`tools/content/build_a1_curated_100.py` + `build_a2_curated_100.py` + `build_b1_curated_100.py` + `build_catalog_db.py` boru hattıyla) ileri seviyeleri de aynı kalitede genişletmek.
+   - Güncel APK'nın telefona kurulup `Kalıplar` sekmesinin video geçiş/önbellek hızı, `sceneline_catalog.v5.db` 448 sahnesinde EN+TR altyazı senkronu, karışık Keşfet akışı, altyazı kartı zıplaması ve `155 KB` startup DEX hızlandırmalarının canlı doğrulanması.
+2. **Kalıplar Kataloğunu Büyütme (Kullanıcı İstediğinde):**
+   - `ContextChainCatalog.featuredPatterns` veri yapısını ve `sceneline_catalog` içindeki %100 EN+TR altyazılı sahne havuzunu `50 → 500+` gündelik İngilizce kalıba genişletmek (arayüz değişikliği gerekmeden).
+3. **İsteğe Bağlı Yeni %100 EN+TR Altyazılı Sahne Ekleme (B2/C1/C2):**
+   - Yalnızca gerçek, doğrulanmış EN+TR zaman kodlu altyazısı olan açık/izinli yeni kaynaklardan (`tools/content/build_a1_curated_100.py` + `build_a2_curated_100.py` + `build_b1_curated_100.py` + `build_catalog_db.py` boru hattıyla) ileri seviyeleri genişletmek.
+
+### Gelecek Özgün Öğrenme Fikirleri Havuzu (`T-30` Beyin Fırtınasından Kaydedilen 7 Fikir)
+1. **Önce Kulakla Dinle (Kör Dinleme Modu):** Sahne ilk açıldığında altyazı 3 saniye gizli/bulanık başlar; kullanıcı alttaki tek `Anladım` veya `Kaçırdım → 0.80× Tekrar` seçimiyle pasif izlemekten aktif kulak eğitimine geçer (gerçek kör-anlama oranıyla).
+2. **Sokak Kısaltmaları & Yutmalar X-Ray'i ("Kitapta Böyle, Gerçekte Böyle"):** Gerçek konuşmalardaki `going to → gonna`, `want to → wanna`, `kind of → kinda`, `did you → didja`, `get out of here` gibi ses yutmalarını ve deyimsel fiilleri otomatik işaretleyip tek dokunuşta *"neden böyle duyuldu?"* mini kartını gösterir.
+3. **Video Hafızalı FSRS Tekrar Kartı:** Tekrar sekmesinde düz metin kartları yerine kelimenin ilk öğrenildiği gerçek sahnenin karesi + o 4 saniyelik repliği otomatik çalan görsel/işitsel hafıza kartları.
+4. **Tek Cümle "Hız Merdiveni" (`0.75× → 0.90× → 1.0×`):** Bir repliğe uzun basıldığında veya tek tuşla o cümleyi sırayla yavaş, orta ve doğal hızda 3 tur otomatik döndüren kulak açma modu.
+5. **4 Saniyelik "Eksik Kelimeyi Yakala" (Mikro Dinleme Diktesi):** Sahne bitiminde anahtar cümlenin tek kritik kelimesini gizleyip 3 saniyede duyulanı seçtiren veya yazdıran hızlı mini meydan okuma.
+6. **"Aktör vs. Ben" Yan Yana Ses Karşılaştırması (Sahte Puansız):** Mevcut Gölgeleme Stüdyosunda tek tuşla 3 sn aktörün orijinal cümlesi + hemen ardından kullanıcının kendi ses kaydını sırayla çalarak vurgu/ritim farkını kulağa doğrudan duyurmak.
+7. **Kişisel Zayıf Nokta Hafızası & "2 Dakikalık Hazır Paket" Akışları:** Kullanıcının en sık geri sardığı veya kaçırdığı kalıp/aksan/konuşma hızı bölgelerinden otomatik oluşturulan 2 dakikalık tematik mini akışlar (ör. *Günlük Tepkiler*, *Hızlı Bağlaçlar*, *Bilim & Hikâye*).
+
 
 

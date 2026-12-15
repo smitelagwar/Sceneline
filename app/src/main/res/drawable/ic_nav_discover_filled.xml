@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Solid orbital disc with carved angled prism needle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2.8A9.2,9.2 0 1,0 12,21.2A9.2,9.2 0 1,0 12,2.8ZM15.85,8.15L13.75,13.75L8.15,15.85L10.25,10.25Z" />
+</vector>

@@ -89,6 +89,8 @@ fun YouTubeStudyScreen(
     onBack: () -> Unit,
     onOpenOfflineClip: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onCountWordInOtherScenes: (suspend (phrase: String, excludeReferenceId: String?) -> Int)? = null,
+    onOpenPhraseChain: ((phrase: String, meaningTr: String?, excludeReferenceId: String?) -> Unit)? = null,
 ) {
     val uiState by viewModel.chromeUiState.collectAsStateWithLifecycle()
     val webViewEpoch by viewModel.webViewEpoch.collectAsStateWithLifecycle()
@@ -160,6 +162,18 @@ fun YouTubeStudyScreen(
 
     val activeLookup = uiState.activeLookup
     if (activeLookup != null) {
+        var otherScenesCount by remember(activeLookup.result.lemma, ref?.referenceId) {
+            mutableIntStateOf(0)
+        }
+        val lookupLemma = activeLookup.result.lemma
+        val currentRefId = ref?.referenceId
+        LaunchedEffect(lookupLemma, currentRefId, onCountWordInOtherScenes) {
+            otherScenesCount = if (onCountWordInOtherScenes != null) {
+                onCountWordInOtherScenes(lookupLemma, currentRefId)
+            } else {
+                0
+            }
+        }
         WordLookupBottomSheet(
             result = activeLookup.result,
             isSaved = uiState.savedLexiconKeys.contains(activeLookup.result.targetKey),
@@ -170,6 +184,16 @@ fun YouTubeStudyScreen(
                 {
                     viewModel.dismissWordLookup(resumeIfWasPlaying = false)
                     viewModel.seekToCue(activeLookup.cue)
+                }
+            } else {
+                null
+            },
+            hearInOtherScenesCount = otherScenesCount,
+            onHearInOtherScenes = if (otherScenesCount >= 1 && onOpenPhraseChain != null) {
+                {
+                    viewModel.dismissWordLookup(resumeIfWasPlaying = false)
+                    isFullscreen = false
+                    onOpenPhraseChain(lookupLemma, activeLookup.result.tr, currentRefId)
                 }
             } else {
                 null

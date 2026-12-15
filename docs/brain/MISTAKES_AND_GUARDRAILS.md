@@ -138,5 +138,17 @@ Bu dosya, proje boyunca gerçekten yaşanan ve kullanıcıyı etkileyen hatalar�
   - **Temiz Room Asset Yükseltmesi:** Önceden paketlenmiş salt-okunur katalog içeriği değiştiğinde asset/DB sürüm adı artırılır (`sceneline_catalog.v2.db` / `sceneline_catalog_v2.db`) ve `SceneCatalogDatabase.create()` eski salt-okunur sürüm dosyasını (`sceneline_catalog_v1.db`) açılışta otomatik siler (`fallbackToDestructiveMigration` asla kullanılmaz).
   - **R8 Startup Profile & Compose Hijyeni:** `app/src/main/baselineProfiles/startup-prof.txt` daima kesin sınıf/metot kurallarıyla korunur; yeni Modifier'larda `Modifier.composed` yerine `Modifier.Node` / yerel `windowInsetsPadding` / `drawWithCache` kullanılır; `.yt-slot` üzerinde `contain: strict` korunurken `will-change: opacity` asla geri eklenmez.
 
+---
+
+## 13. KRİTİK HATA #13: WebView Dokunma Sızıntısı / Erken Reveal Nedeniyle YouTube Orta `||` İkonu & Yatayda `NavigationRail` / Kırpılmış Video (`T-33`)
+
+- **Ne Oldu?** Gerçek telefonda çekilen 2 ekran görüntüsünde (`T-33`):
+  1. Video oynarken/başlarken ortada YouTube Mobile'ın yarı şeffaf `||` duraklatma katmanı beliriyordu (`WebViewHostContainer` Android `MotionEvent` akışını kesmediği için Compose dokunmaları Chromium'a sızıyor ve `COLD_REVEAL_DELAY_MS = 185` / `HOT_REVEAL_DELAY_MS = 95` YouTube'un ilk açılış bezel'i sönmeden iframe'i açıyordu; duraklatmada da iframe görünür kalıyordu).
+  2. Dikeyde `Scaffold(WindowInsets.safeDrawing)` obsidyen `Kalıplar` üstünde parlak beyaz durum çubuğu bırakıyordu; yataya çevrilince `ContextChainScreen` `onFullscreenChange(false)` sabitlediği için solda parlak beyaz `NavigationRail` görünüyor ve `padding(bottom = 44.dp)` + `aspectRatio(16/9)` videoyu kırpıp alt sayfayı sızdırıyordu.
+- **Kalıcı Çözüm & Yasak:**
+  - `WebViewHostContainer` (`HardenedWebViewHost.kt`) varsayılan `blockTouchInput = true` ile `dispatchTouchEvent = false`, `onInterceptTouchEvent = true`, `isClickable/isLongClickable/isFocusable = false` ve `FOCUS_BLOCK_DESCENDANTS` uygular (`YouTubeIntegrationRobolectricTest` ile kilitli).
+  - `YouTubeIFrameHtmlBuilder` özel kontrol modunda `COLD_REVEAL_DELAY_MS = 520` / `HOT_REVEAL_DELAY_MS = 380` + polling sigortası `pState === 1 && t >= segStartSec + 0.60` ve duraklatma/bitişte `hideSlotReveal` uygular (`YouTubePolicyUnitTest` ile kilitli).
+  - `ContextChainScreen` hem doğal yatay çevirmede (telefon & tablet) hem manuel Tam Ekran tuşunda `onFullscreenChange(true)` ile `NavigationRail`/sistem çubuklarını gizler, `clipToBounds()` + matematiksel `16:9` aspect-fit kullanır ve dikeyde `WindowInsets(0)` + `DarkStatusBarIconsEffect` ile sıfır beyaz şerit garanti eder.
+
 
 

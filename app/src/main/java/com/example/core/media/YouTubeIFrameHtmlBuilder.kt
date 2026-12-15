@@ -47,7 +47,7 @@ object YouTubeIFrameHtmlBuilder {
         }
         val safeStart = startSeconds.coerceAtLeast(0)
         val safeEnd = if (endSeconds > safeStart) endSeconds else 0
-        val safeSpeed = initialSpeed.coerceIn(0.5f, 1.5f)
+        val safeSpeed = initialSpeed.coerceIn(0.5f, 2.0f)
         val safePoolSlots = maxPoolSlots.coerceIn(1, DEFAULT_MAX_POOL_SLOTS)
         val safeHotStandby = maxHotStandby.coerceIn(0, (safePoolSlots - 1).coerceAtLeast(0))
         val endParamLine = if (safeEnd > 0) "end: $safeEnd," else ""
@@ -159,8 +159,8 @@ object YouTubeIFrameHtmlBuilder {
                   var INITIAL_PRELOAD_DELAY_MS = 700;
                   var STANDBY_STEP_DELAY_MS = 500;
                   var WARM_TIMEOUT_MS = 2800;
-                  var COLD_REVEAL_DELAY_MS = 185;
-                  var HOT_REVEAL_DELAY_MS = 95;
+                  var COLD_REVEAL_DELAY_MS = 520;
+                  var HOT_REVEAL_DELAY_MS = 380;
                   var CLEAN_REVEAL_DELAY_MS = COLD_REVEAL_DELAY_MS;
                   var SHOW_NATIVE_CONTROLS = ${if (showNativeControls) "true" else "false"};
 
@@ -298,7 +298,8 @@ object YouTubeIFrameHtmlBuilder {
                       var t = Number(ytPlayer.getCurrentTime()) || 0;
                       var d = Number(ytPlayer.getDuration()) || 0;
                       var curSlot = activeSlot();
-                      if (curSlot && curSlot.el && !curSlot.el.classList.contains('revealed') && t >= segStartSec + 0.25) {
+                      var pState = (typeof ytPlayer.getPlayerState === 'function') ? Number(ytPlayer.getPlayerState()) : -1;
+                      if (curSlot && curSlot.el && !curSlot.el.classList.contains('revealed') && pState === 1 && t >= segStartSec + 0.60) {
                         revealSlotNow(curSlot);
                       }
                       if (Math.abs(t - lastReportedSec) >= 0.04 || Math.abs(d - lastReportedDur) >= 0.5) {
@@ -527,6 +528,9 @@ object YouTubeIFrameHtmlBuilder {
                       schedulePreloadStep(isFirstActivePlay ? INITIAL_PRELOAD_DELAY_MS : STANDBY_STEP_DELAY_MS);
                     } else {
                       stopPolling();
+                      if (!SHOW_NATIVE_CONTROLS && (state === 2 || state === 0)) {
+                        hideSlotReveal(slot);
+                      }
                     }
                     var b = bridge();
                     if (b) b.onStateChange(state);
@@ -699,7 +703,7 @@ object YouTubeIFrameHtmlBuilder {
                               }
                               if (initialAutoPlay && typeof event.target.playVideo === 'function') {
                                 event.target.playVideo();
-                              } else {
+                              } else if (SHOW_NATIVE_CONTROLS) {
                                 revealSlotNow(slot0);
                               }
                             } catch (_) {}
@@ -774,6 +778,9 @@ object YouTubeIFrameHtmlBuilder {
                     }
                   };
                   window.sceneLinePause = function() {
+                    if (!SHOW_NATIVE_CONTROLS) {
+                      hideSlotReveal(activeSlot());
+                    }
                     if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
                   };
                   window.sceneLinePauseAll = function() {
@@ -946,7 +953,7 @@ object YouTubeIFrameHtmlBuilder {
                           startPolling();
                         } else if (!autoPlay && typeof ytPlayer.pauseVideo === 'function') {
                           ytPlayer.pauseVideo();
-                          revealSlotNow(exactSlot);
+                          if (SHOW_NATIVE_CONTROLS) revealSlotNow(exactSlot);
                         }
                         var bHot = bridge();
                         if (bHot) {
@@ -973,7 +980,7 @@ object YouTubeIFrameHtmlBuilder {
                           startPolling();
                         } else if (!autoPlay && typeof ytPlayer.pauseVideo === 'function') {
                           ytPlayer.pauseVideo();
-                          if (targetSlot) revealSlotNow(targetSlot);
+                          if (SHOW_NATIVE_CONTROLS && targetSlot) revealSlotNow(targetSlot);
                         }
                         var bFast = bridge();
                         if (bFast) {
@@ -1001,7 +1008,7 @@ object YouTubeIFrameHtmlBuilder {
                         ytPlayer.loadVideoById(payload);
                       } else if (typeof ytPlayer.cueVideoById === 'function') {
                         ytPlayer.cueVideoById(payload);
-                        if (targetSlot) revealSlotNow(targetSlot);
+                        if (SHOW_NATIVE_CONTROLS && targetSlot) revealSlotNow(targetSlot);
                       }
                       var b = bridge();
                       if (b) b.onTimeUpdate(s, Math.max(1, e > s ? (e - s) : 1));

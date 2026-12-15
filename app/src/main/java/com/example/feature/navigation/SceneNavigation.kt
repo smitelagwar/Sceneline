@@ -14,17 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmarks
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.Insights
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.SmartDisplay
-import androidx.compose.material.icons.rounded.Bookmarks
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.SmartDisplay
+import androidx.annotation.DrawableRes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -43,9 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,7 +67,8 @@ import com.example.feature.review.FsrsReviewViewModel
 import com.example.feature.settings.SettingsSheet
 import com.example.feature.shadowing.ShadowingScreen
 import com.example.feature.shadowing.ShadowingViewModel
-import com.example.feature.today.TodayScreen
+import com.example.feature.patterns.ContextChainScreen
+import com.example.feature.patterns.ContextChainViewModel
 import com.example.feature.youtube.YouTubeFeedScreen
 import com.example.feature.youtube.YouTubeFeedViewModel
 import com.example.feature.youtube.YouTubeStudyScreen
@@ -85,7 +76,7 @@ import com.example.feature.youtube.YouTubeStudyViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable data object FeedRoute
-@Serializable data object TodayRoute
+@Serializable data object ContextChainRoute
 @Serializable data object DiscoverRoute
 @Serializable data object LibraryRoute
 @Serializable data object ProgressRoute
@@ -98,8 +89,8 @@ import kotlinx.serialization.Serializable
 private data class TopDestination(
     val route: Any,
     val labelRes: Int,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector,
+    @DrawableRes val selectedIconRes: Int,
+    @DrawableRes val unselectedIconRes: Int,
     val testTag: String,
 )
 
@@ -107,36 +98,36 @@ private val TopDestinations = listOf(
     TopDestination(
         route = FeedRoute,
         labelRes = R.string.nav_feed,
-        selectedIcon = Icons.Rounded.SmartDisplay,
-        unselectedIcon = Icons.Outlined.SmartDisplay,
+        selectedIconRes = R.drawable.ic_nav_feed_filled,
+        unselectedIconRes = R.drawable.ic_nav_feed_outline,
         testTag = "nav_feed",
     ),
     TopDestination(
-        route = TodayRoute,
-        labelRes = R.string.nav_today,
-        selectedIcon = Icons.Rounded.PlayCircle,
-        unselectedIcon = Icons.Outlined.PlayCircle,
-        testTag = "nav_today",
+        route = ContextChainRoute,
+        labelRes = R.string.nav_patterns,
+        selectedIconRes = R.drawable.ic_nav_patterns_filled,
+        unselectedIconRes = R.drawable.ic_nav_patterns_outline,
+        testTag = "nav_patterns",
     ),
     TopDestination(
         route = DiscoverRoute,
         labelRes = R.string.nav_discover,
-        selectedIcon = Icons.Rounded.Explore,
-        unselectedIcon = Icons.Outlined.Explore,
+        selectedIconRes = R.drawable.ic_nav_discover_filled,
+        unselectedIconRes = R.drawable.ic_nav_discover_outline,
         testTag = "nav_discover",
     ),
     TopDestination(
         route = LibraryRoute,
         labelRes = R.string.nav_library,
-        selectedIcon = Icons.Rounded.Bookmarks,
-        unselectedIcon = Icons.Outlined.Bookmarks,
+        selectedIconRes = R.drawable.ic_nav_library_filled,
+        unselectedIconRes = R.drawable.ic_nav_library_outline,
         testTag = "nav_library",
     ),
     TopDestination(
         route = ProgressRoute,
         labelRes = R.string.nav_progress,
-        selectedIcon = Icons.Rounded.Insights,
-        unselectedIcon = Icons.Outlined.Insights,
+        selectedIconRes = R.drawable.ic_nav_progress_filled,
+        unselectedIconRes = R.drawable.ic_nav_progress_outline,
         testTag = "nav_progress",
     ),
 )
@@ -144,7 +135,7 @@ private val TopDestinations = listOf(
 private fun NavDestination?.topTabIndex(): Int = when {
     this == null -> -1
     hasRoute<FeedRoute>() -> 0
-    hasRoute<TodayRoute>() -> 1
+    hasRoute<ContextChainRoute>() -> 1
     hasRoute<DiscoverRoute>() -> 2
     hasRoute<LibraryRoute>() -> 3
     hasRoute<ProgressRoute>() -> 4
@@ -168,11 +159,26 @@ fun SceneLineApp(
         currentDestination?.hasRoute<ShadowingRoute>() == true ||
         currentDestination?.hasRoute<ReviewRoute>() == true
     var isFeedFullscreen by remember { mutableStateOf(false) }
-    val hideChrome = isInPlayer || (isFeedFullscreen && currentDestination?.hasRoute<FeedRoute>() == true)
+    var isPatternsFullscreen by remember { mutableStateOf(false) }
+    val hideChrome = isInPlayer ||
+        (isFeedFullscreen && currentDestination?.hasRoute<FeedRoute>() == true) ||
+        (isPatternsFullscreen && currentDestination?.hasRoute<ContextChainRoute>() == true)
     var showSettings by remember { mutableStateOf(false) }
 
     val motion = SceneTheme.motion
     val appContext = LocalContext.current.applicationContext
+
+    val openHttpsExternal: (String) -> Unit = remember(appContext) {
+        { url ->
+            val parsed = runCatching { Uri.parse(url) }.getOrNull()
+            if (parsed != null && parsed.scheme.equals("https", ignoreCase = true)) {
+                val intent = Intent(Intent.ACTION_VIEW, parsed).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                runCatching { appContext.startActivity(intent) }
+            }
+        }
+    }
 
     // Hoisted to Activity scope so Room catalog load + HD poster prefetch begin at t=0ms
     // behind the launch veil AND the retained WebView stays warm across all tab switches (<2ms return).
@@ -183,16 +189,20 @@ fun SceneLineApp(
             preferencesRepository = container.preferencesRepository,
             wordLookupService = container.wordLookupService,
             savedLexiconRepository = container.savedLexiconRepository,
-            onOpenExternalUrl = { url ->
-                val parsed = runCatching { Uri.parse(url) }.getOrNull()
-                if (parsed != null && parsed.scheme.equals("https", ignoreCase = true)) {
-                    val intent = Intent(Intent.ACTION_VIEW, parsed).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    runCatching { appContext.startActivity(intent) }
-                }
-            },
+            onOpenExternalUrl = openHttpsExternal,
             initialAutoPlayAllowed = canAutoPlayFeed,
+        ),
+    )
+    // Hoisted to Activity scope so "Kalıplar" keeps resolved chains, posters, and retained WebView warm
+    // across Hub ↔ Player and across tab switches, AND supports instant deep-links from WordLookupBottomSheet.
+    val contextChainViewModel: ContextChainViewModel = viewModel(
+        factory = ContextChainViewModel.factory(
+            youtubeCatalogRepository = container.youtubeCatalogRepository,
+            networkStatusProvider = container.networkStatusProvider,
+            preferencesRepository = container.preferencesRepository,
+            wordLookupService = container.wordLookupService,
+            savedLexiconRepository = container.savedLexiconRepository,
+            onOpenExternalUrl = openHttpsExternal,
         ),
     )
     LaunchedEffect(canAutoPlayFeed) {
@@ -287,14 +297,46 @@ fun SceneLineApp(
         }
     }
 
+    val countWordInOtherScenes: suspend (String, String?) -> Int = remember(container) {
+        { phrase, excludeRefId ->
+            container.youtubeCatalogRepository.countContextChainScenes(
+                rawPhrase = phrase,
+                excludeReferenceId = excludeRefId,
+            )
+        }
+    }
+
+    val openPhraseChainFromAnywhere: (String, String?, String?) -> Unit =
+        remember(contextChainViewModel, selectTopTab) {
+            { phrase, meaningTr, excludeRefId ->
+                isFeedFullscreen = false
+                contextChainViewModel.openPhraseChain(
+                    rawPhrase = phrase,
+                    meaningTr = meaningTr,
+                    preferExcludeReferenceId = excludeRefId,
+                    autoPlay = true,
+                )
+                selectTopTab(ContextChainRoute)
+            }
+        }
+
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavRail = maxWidth >= 600.dp
         val selectedTabIndex = currentDestination.topTabIndex()
+        val isPatternsEdgeToEdge = currentDestination?.hasRoute<ContextChainRoute>() == true
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            containerColor = MaterialTheme.colorScheme.background,
-            contentWindowInsets = if (hideChrome) WindowInsets(0, 0, 0, 0) else WindowInsets.safeDrawing,
+            containerColor = if (isPatternsEdgeToEdge) {
+                androidx.compose.ui.graphics.Color(0xFF06080D)
+            } else {
+                MaterialTheme.colorScheme.background
+            },
+            contentWindowInsets = if (hideChrome || isPatternsEdgeToEdge) {
+                WindowInsets(0, 0, 0, 0)
+            } else {
+                WindowInsets.safeDrawing
+            },
             bottomBar = {
                 if (!hideChrome && !useNavRail) {
                     SceneBottomNavBar(
@@ -407,7 +449,7 @@ fun SceneLineApp(
                         val onSwitchToOffline = remember(selectTopTab) {
                             {
                                 isFeedFullscreen = false
-                                selectTopTab(TodayRoute)
+                                selectTopTab(DiscoverRoute)
                             }
                         }
                         val onOpenOfflineFromFeed: (String) -> Unit = remember(openClip) {
@@ -426,25 +468,20 @@ fun SceneLineApp(
                             onOpenOfflineClip = onOpenOfflineFromFeed,
                             onFullscreenChange = onFullscreenToggle,
                             canMountWebView = canMountWebView,
+                            onCountWordInOtherScenes = countWordInOtherScenes,
+                            onOpenPhraseChain = openPhraseChainFromAnywhere,
                         )
                     }
 
-                    composable<TodayRoute> {
-                        val todayState by mainViewModel.uiState.collectAsStateWithLifecycle()
-                        LaunchedEffect(Unit) {
-                            mainViewModel.ensureOfflineCoverageLoaded()
+                    composable<ContextChainRoute> {
+                        val onPatternsFullscreenToggle: (Boolean) -> Unit = remember {
+                            { fullscreen -> isPatternsFullscreen = fullscreen }
                         }
-                        TodayScreen(
-                            uiState = todayState,
-                            onOpenClip = openClip,
-                            onStartLesson = openLesson,
-                            onOpenFsrsReview = openFsrsReview,
-                            onOpenPreClipDeck = mainViewModel::openPreClipDeck,
-                            onOpenSettings = {
-                                mainViewModel.refreshRecordingStats()
-                                showSettings = true
-                            },
-                            onRetryCatalog = mainViewModel::loadCatalog,
+                        ContextChainScreen(
+                            viewModel = contextChainViewModel,
+                            onCountWordInOtherScenes = countWordInOtherScenes,
+                            onFullscreenChange = onPatternsFullscreenToggle,
+                            canMountWebView = canMountWebView,
                         )
                     }
 
@@ -520,6 +557,8 @@ fun SceneLineApp(
                             onBack = { navController.popBackStack() },
                             onStartLesson = { openLesson(args.clipId) },
                             onStartShadowing = { cueId -> openShadowing(args.clipId, cueId) },
+                            onCountWordInOtherScenes = countWordInOtherScenes,
+                            onOpenPhraseChain = openPhraseChainFromAnywhere,
                         )
                     }
 
@@ -607,6 +646,8 @@ fun SceneLineApp(
                             viewModel = ytViewModel,
                             onBack = { navController.popBackStack() },
                             onOpenOfflineClip = { offlineClipId -> openClip(offlineClipId, null) },
+                            onCountWordInOtherScenes = countWordInOtherScenes,
+                            onOpenPhraseChain = openPhraseChainFromAnywhere,
                         )
                     }
                 }
@@ -638,7 +679,9 @@ private fun SceneBottomNavBar(
                 onClick = { onSelectTab(dest.route) },
                 icon = {
                     Icon(
-                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                        painter = painterResource(
+                            id = if (selected) dest.selectedIconRes else dest.unselectedIconRes,
+                        ),
                         contentDescription = stringResource(dest.labelRes),
                         modifier = Modifier.graphicsLayer {
                             scaleX = iconScale
@@ -686,7 +729,9 @@ private fun SceneNavRail(
                 onClick = { onSelectTab(dest.route) },
                 icon = {
                     Icon(
-                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                        painter = painterResource(
+                            id = if (selected) dest.selectedIconRes else dest.unselectedIconRes,
+                        ),
                         contentDescription = stringResource(dest.labelRes),
                         modifier = Modifier.graphicsLayer {
                             scaleX = iconScale

@@ -85,7 +85,7 @@ class PerformanceGuardrailRobolectricTest {
                 val lexiconCount = lexiconDb.lexiconDao().countEntries()
                 val savedCount = userDb.sceneDao().observeSavedCues().first().size
 
-                assertEquals(448, catalogCount)
+                assertEquals(491, catalogCount)
                 assertTrue("Lexicon should contain bundled entries", lexiconCount >= 9_000)
                 assertTrue(savedCount >= 0)
 
@@ -254,7 +254,7 @@ class PerformanceGuardrailRobolectricTest {
                 )
 
                 val firstState = withTimeout(5_000L) {
-                    vm.uiState.first { !it.isLoading && it.currentScene != null && it.totalSceneCount == 448 }
+                    vm.uiState.first { !it.isLoading && it.currentScene != null && it.totalSceneCount == 491 }
                 }
                 val firstId = firstState.currentScene!!.referenceId
                 val visited = mutableListOf(firstId)

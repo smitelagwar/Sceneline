@@ -96,9 +96,9 @@ class SceneCatalogRoomRobolectricTest {
 
                 // 1) Deck summary via indexed GROUP BY (zero full-table hydration)
                 val summary = repo.getDeckSummary()
-                assertEquals(448, summary.totalCount)
+                assertEquals(491, summary.totalCount)
                 assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), summary.orderedCefrLevels)
-                assertEquals(448, summary.cefrCounts.values.sum())
+                assertEquals(491, summary.cefrCounts.values.sum())
                 assertTrue("Expected >= 117 curated A1 scenes, got ${summary.cefrCounts["A1"]}", (summary.cefrCounts["A1"] ?: 0) >= 117)
                 assertTrue("Expected >= 136 curated A2 scenes, got ${summary.cefrCounts["A2"]}", (summary.cefrCounts["A2"] ?: 0) >= 136)
                 assertTrue("Expected >= 161 curated B1 scenes, got ${summary.cefrCounts["B1"]}", (summary.cefrCounts["B1"] ?: 0) >= 161)
@@ -109,7 +109,7 @@ class SceneCatalogRoomRobolectricTest {
                 val unsubtitledCount = readable.query(
                     "SELECT COUNT(*) FROM catalog_scenes WHERE hasLicensedTranscript != 1 OR cueCount < 1 OR transcriptLicenseState != 'VERIFIED_OPEN_LICENSE'",
                 ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else -1 }
-                assertEquals("ZERO unsubtitled scenes may exist in sceneline_catalog.v5.db", 0, unsubtitledCount)
+                assertEquals("ZERO unsubtitled scenes may exist in sceneline_catalog.v6.db", 0, unsubtitledCount)
 
                 val blankCueCount = readable.query(
                     "SELECT COUNT(*) FROM catalog_licensed_cues WHERE TRIM(textEn) = '' OR TRIM(textTr) = '' OR endMs <= startMs",
@@ -123,7 +123,7 @@ class SceneCatalogRoomRobolectricTest {
 
                 // 2) Sliding window hydrates ONLY <= 11 scenes
                 val midWindow = repo.getSceneWindow(cefr = null, centerOffset = 120, radius = 5)
-                assertEquals(448, midWindow.totalCount)
+                assertEquals(491, midWindow.totalCount)
                 assertEquals(11, midWindow.scenesByOffset.size)
                 assertNotNull(midWindow.activeScene)
                 assertTrue("LRU cache stays strictly bounded", repo.hydratedCacheSizeForTest() <= 11)
@@ -133,7 +133,7 @@ class SceneCatalogRoomRobolectricTest {
                 val page1 = repo.getQueuePage(cefr = null, query = "", limit = 40, offset = 40)
                 assertEquals(40, page0.items.size)
                 assertEquals(40, page1.items.size)
-                assertEquals(448, page0.totalMatchingCount)
+                assertEquals(491, page0.totalMatchingCount)
                 assertTrue(page0.hasMore)
                 assertTrue(page1.hasMore)
                 val overlap = page0.items.map { it.referenceId }.intersect(page1.items.map { it.referenceId }.toSet())
@@ -177,8 +177,8 @@ class SceneCatalogRoomRobolectricTest {
                     if (!page.hasMore) break
                     offset += page.items.size
                 }
-                assertEquals("All 448 scenes must be visited across seeded-random pages", 448, shuffledAll.size)
-                assertEquals("Seeded-random pagination must have 0 duplicates across pages", 448, shuffledAll.toSet().size)
+                assertEquals("All 491 scenes must be visited across seeded-random pages", 491, shuffledAll.size)
+                assertEquals("Seeded-random pagination must have 0 duplicates across pages", 491, shuffledAll.toSet().size)
                 assertTrue("Page 0 of random Discover should mix multiple CEFR levels, got $firstPageCefrs", firstPageCefrs.size >= 3)
 
                 val altPage0 = repo.getQueuePage(cefr = null, query = "", limit = 40, offset = 0, shuffleSeed = seed2)

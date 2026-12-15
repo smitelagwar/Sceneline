@@ -14,4 +14,5 @@
     <exclude domain="database" path="sceneline_catalog_v3.db" />
     <exclude domain="database" path="sceneline_catalog_v4.db" />
     <exclude domain="database" path="sceneline_catalog_v5.db" />
+    <exclude domain="database" path="sceneline_catalog_v6.db" />
 </full-backup-content>

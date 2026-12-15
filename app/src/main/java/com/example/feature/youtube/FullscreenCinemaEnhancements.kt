@@ -107,9 +107,39 @@ fun KeepScreenOnEffect(keepAwake: Boolean) {
 }
 
 /**
+ * Forces light-on-dark system status bar icons (clock, Wi-Fi, battery) while on dark edge-to-edge
+ * cinema screens such as Kalıplar in portrait mode, restoring the previous polarity on dispose.
+ */
+@Composable
+fun DarkStatusBarIconsEffect(enabled: Boolean) {
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivityOrNull() }
+    DisposableEffect(activity, enabled) {
+        var previousLightStatusBars: Boolean? = null
+        if (activity != null && enabled) {
+            val window = activity.window
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            previousLightStatusBars = controller.isAppearanceLightStatusBars
+            controller.isAppearanceLightStatusBars = false
+        }
+        onDispose {
+            val prev = previousLightStatusBars
+            if (activity != null && prev != null) {
+                val window = activity.window
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
+                controller.isAppearanceLightStatusBars = prev
+            }
+        }
+    }
+}
+
+/**
  * Manages native landscape orientation, edge-to-edge display cutout rendering, screen-lock aware
  * Back navigation, window brightness restoration, and immersive system-bar re-assertion after
  * modal sheets or window focus changes.
+ *
+ * When [lockLandscapeOrientation] is `false`, hides system bars and extends into display cutouts
+ * cleanly for natural landscape rotation (phones & tablets) without overriding device sensor orientation.
  */
 @Composable
 fun FullscreenSystemBarsEffect(
@@ -118,6 +148,7 @@ fun FullscreenSystemBarsEffect(
     isScreenLocked: Boolean = false,
     reassertImmersiveTrigger: Boolean = false,
     onBackBlockedByLock: () -> Unit = {},
+    lockLandscapeOrientation: Boolean = true,
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivityOrNull() }
@@ -144,13 +175,17 @@ fun FullscreenSystemBarsEffect(
         }
     }
 
-    DisposableEffect(activity, isFullscreen) {
+    DisposableEffect(activity, isFullscreen, lockLandscapeOrientation) {
         var previousCutoutMode: Int? = null
         if (activity != null) {
             val window = activity.window
             val controller = WindowCompat.getInsetsController(window, window.decorView)
             if (isFullscreen) {
-                activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                if (lockLandscapeOrientation) {
+                    activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                } else {
+                    activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                }
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 if (Build.VERSION.SDK_INT in Build.VERSION_CODES.P..Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                     val attrs = window.attributes

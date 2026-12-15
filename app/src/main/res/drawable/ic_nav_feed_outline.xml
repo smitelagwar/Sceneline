@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Cinema letterbox aperture frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M3.2,6.8C3.2,5.14 4.54,3.8 6.2,3.8H17.8C19.46,3.8 20.8,5.14 20.8,6.8V17.2C20.8,18.86 19.46,20.2 17.8,20.2H6.2C4.54,20.2 3.2,18.86 3.2,17.2Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Sculpted play prism -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M10.1,9.05L15.45,12L10.1,14.95Z"
+        android:strokeWidth="1.75"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Subtle subtitle cue tick at bottom edge -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8.5,17.5H15.5"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>

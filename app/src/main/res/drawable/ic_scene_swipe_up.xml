@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Dual ascending whisper chevrons for first-time swipe-up hint -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7.5,15.8L12,11.3L16.5,15.8M7.5,10.6L12,6.1L16.5,10.6"
+        android:strokeWidth="1.85"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
