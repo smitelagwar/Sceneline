@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <title>SceneLine Master Logo Mark</title>
+  <!-- Safe-zone verified: bounding box [30..78] x [34..74], max corner radius 31.24dp inside 33dp adaptive circle -->
+  <path id="cue_upper" d="M34,34 H66 C68.2,34 70,35.8 70,38 V39 L59,50 H34 C31.8,50 30,48.2 30,46 V38 C30,35.8 31.8,34 34,34 Z" fill="#38C6B8"/>
+  <path id="cue_spark" d="M66,50 L78,38 V46 C78,48.2 76.2,50 74,50 Z" fill="#F0B44C"/>
+  <path id="cue_lower" d="M41,58 H74 C76.2,58 78,59.8 78,62 V70 C78,72.2 76.2,74 74,74 H34 C31.8,74 30,72.2 30,70 V69 L41,58 Z" fill="#F4EFE6"/>
+</svg>

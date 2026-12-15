@@ -1,0 +1,38 @@
+# SceneLine ART Startup Profile (Strict non-wildcard R8 ART Profile format)
+# Consumed directly by AGP mergeReleaseStartupProfile + R8 DEX Layout Optimization
+# to colocate cold-start classes into primary classes.dex for faster cold launch.
+
+Lcom/example/SceneLineApplication;
+HSPLcom/example/SceneLineApplication;->onCreate()V
+Lcom/example/SceneLineContainer;
+Lcom/example/MainActivity;
+HSPLcom/example/MainActivity;->onCreate(Landroid/os/Bundle;)V
+Lcom/example/core/design/CinematicLaunchOverlayKt;
+Lcom/example/core/design/LaunchIntroPhase;
+Lcom/example/core/design/SceneLineThemeKt;
+Lcom/example/core/design/SceneTheme;
+Lcom/example/core/design/ColorKt;
+Lcom/example/core/design/TypeKt;
+Lcom/example/core/design/MotionKt;
+Lcom/example/core/network/StartupWarmup;
+Lcom/example/core/network/YouTubePosterCache;
+Lcom/example/core/network/AndroidNetworkConnectivityMonitor;
+Lcom/example/core/db/SceneCatalogDatabase;
+Lcom/example/core/db/SceneCatalogDatabase$Companion;
+Lcom/example/core/db/SceneCatalogDatabase_Impl;
+Lcom/example/core/db/SceneCatalogDao_Impl;
+Lcom/example/core/prefs/UserPreferencesRepository;
+Lcom/example/data/catalog/YouTubeCatalogRepository;
+Lcom/example/feature/main/MainAppViewModel;
+Lcom/example/feature/navigation/SceneNavigationKt;
+Lcom/example/feature/navigation/SceneTab;
+Lcom/example/feature/youtube/YouTubeFeedViewModel;
+Lcom/example/feature/youtube/YouTubeFeedScreenKt;
+Lcom/example/feature/youtube/YouTubeCinemaViewportKt;
+Lcom/example/feature/youtube/FullscreenCinemaEnhancementsKt;
+Lcom/example/feature/youtube/CinemaViewportState;
+Lcom/example/feature/youtube/YouTubeFeedUiState;
+Lcom/example/core/media/YouTubeIFrameHtmlBuilder;
+Lcom/example/core/media/YouTubeScenePlayer;
+Lcom/example/core/media/PlayerState;
+Lcom/example/core/media/PlaybackPhase;

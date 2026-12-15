@@ -1,0 +1,523 @@
+{
+  "generatedAtUtc": "2026-12-15T11:20:53.526025+00:00",
+  "newB1ClipsAdded": 100,
+  "totalCatalogScenes": 448,
+  "totalSyncedCues": 1315,
+  "distinctVideosInNewB1": 59,
+  "brandNewVideosAdded": 56,
+  "distinctVideosTotal": 198,
+  "cefrCounts": {
+    "A1": 117,
+    "A2": 136,
+    "B1": 161,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  },
+  "newB1Topics": {
+    "YouTuber & Girişim": 2,
+    "TEDx & Psikoloji": 2,
+    "Klasik Film & Gizem": 2,
+    "YouTuber & Meydan Okuma": 2,
+    "Oyun & Sinematik": 2,
+    "YouTuber & Vlog": 2,
+    "Belgesel & Doğa": 2,
+    "Belgesel & Eğitim": 4,
+    "Belgesel & Teknoloji": 1,
+    "YouTuber & Bilim": 2,
+    "Belgesel & Uzay": 2,
+    "TEDx & Konuşma": 2,
+    "TED-Ed & Mini Belgesel": 75
+  },
+  "newB1Channels": {
+    "Fidias": 6,
+    "TEDx Talks": 4,
+    "Cult Cinema Classics": 2,
+    "Age of Empires": 2,
+    "Aarhus Universitet": 2,
+    "Wikipedia": 4,
+    "The Tor Project": 1,
+    "engineerguy": 2,
+    "ESO": 2,
+    "TED-Ed": 75
+  },
+  "durationStatsSeconds": {
+    "min": 6,
+    "avg": 10.17,
+    "max": 14
+  },
+  "sources": [
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "92ZB43XbNmM",
+      "title": "Fidias: Dünyanın En Ünlü 100 İsmine Sarılmak",
+      "channel": "Fidias",
+      "topic": "YouTuber & Vlog",
+      "picked": 4
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "dl8KEgTZZZk",
+      "title": "Fidias: Gerçek Hayatta Açlık Oyunları",
+      "channel": "Fidias",
+      "topic": "YouTuber & Meydan Okuma",
+      "picked": 4
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "a1zBYWzScrA",
+      "title": "Fidias: Elon Musk'a Fikir Sunmak",
+      "channel": "Fidias",
+      "topic": "YouTuber & Girişim",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "xnLoToJVQH4",
+      "title": "TEDx: Mutluluk Zihninizde Başlar",
+      "channel": "TEDx Talks",
+      "topic": "TEDx & Psikoloji",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "td3OM8jbBJQ",
+      "title": "The Bat (1959) — Klasik Gizem Filmi",
+      "channel": "Cult Cinema Classics",
+      "topic": "Klasik Film & Gizem",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "JWII85UlzKw",
+      "title": "İnternette Gizlilik Nasıl Korunur?",
+      "channel": "The Tor Project",
+      "topic": "Belgesel & Teknoloji",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "wtp0QIqhD7s",
+      "title": "Age of Empires IV: Sezon İki Fragmanı",
+      "channel": "Age of Empires",
+      "topic": "Oyun & Sinematik",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "WxCjD5Yu308",
+      "title": "Eğitimde Wikipedia: Akademisyenler Anlatıyor",
+      "channel": "Wikipedia",
+      "topic": "Belgesel & Eğitim",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "PfymS0fjejU",
+      "title": "İlk Wikipedia Makaleniz Neydi?",
+      "channel": "Wikipedia",
+      "topic": "Belgesel & Eğitim",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "_eMkwTwzTFI",
+      "title": "Çevre Bilimi: Topraktaki Nano Etki",
+      "channel": "Aarhus Universitet",
+      "topic": "Belgesel & Doğa",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "ZQXWR8-CPoA",
+      "title": "Chris Anderson: Yaymaya Değer Dersler",
+      "channel": "TEDx Talks",
+      "topic": "TEDx & Konuşma",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "0MwMkBET_5I",
+      "title": "Fiber Optik Kablo Nasıl Çalışır?",
+      "channel": "engineerguy",
+      "topic": "YouTuber & Bilim",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "VZObUQTUnvs",
+      "title": "ESOcast: Dev Teleskop Belgeseli",
+      "channel": "ESO",
+      "topic": "Belgesel & Uzay",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "WuyPuH9ojCE",
+      "title": "TED-Ed: How stress affects your brain",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "dItUGF8GdTw",
+      "title": "TED-Ed: 5 tips to improve your critical thinking",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "l_NYrWqUR40",
+      "title": "TED-Ed: 3 tips to boost your confidence",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "q-Y-z6HmRgI",
+      "title": "TED-Ed: How to choose your news",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wkPR4Rcf4ww",
+      "title": "TED-Ed: What makes something \"Kafkaesque\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "OxeTFB84e2k",
+      "title": "TED-Ed: How one of the most profitable companies in history rose to power",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "YeB-1F-UKO0",
+      "title": "TED-Ed: A brief history of chess",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "x0tcRqf7ciY",
+      "title": "TED-Ed: How one design flaw almost toppled a skyscraper",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ZY5PtopO-LI",
+      "title": "TED-Ed: Why is this painting of a black square famous?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "0v86Yk14rf8",
+      "title": "TED-Ed: The real story behind Archimedes' Eureka!",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "v5FL9VTBZzQ",
+      "title": "TED-Ed: The power of creative constraints",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3drtbPZF9yc",
+      "title": "TED-Ed: The science of symmetry",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "STOJftffOqs",
+      "title": "TED-Ed: A brief history of goths",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "8_KWmzLObQ4",
+      "title": "TED-Ed: A brief history of dogs",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "169N81xAffQ",
+      "title": "TED-Ed: The science of attraction",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "R03DjtCPkGE",
+      "title": "TED-Ed: The surprising way we can cool the planet",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "OxPlCkTKhzY",
+      "title": "TED-Ed: The science of skin",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "KB43fM_ozKQ",
+      "title": "TED-Ed: Why is ketchup so hard to pour?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "qAXh9DHOm48",
+      "title": "TED-Ed: A brief history of Spanish",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "K6r2ikSjnUo",
+      "title": "TED-Ed: How to write comedy",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "_gwJHuEa9Jc",
+      "title": "TED-Ed: A brief history of plural word...s",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "xmNzUEmFZMg",
+      "title": "TED-Ed: The science of milk",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "iKYHf22qVdM",
+      "title": "TED-Ed: What happens if you don't put your phone in airplane mode?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "FsMWbVrjucg",
+      "title": "TED-Ed: Why do we, like, hesitate when we, um, speak?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Y8ZXOfWUbms",
+      "title": "TED-Ed: How does your body know what time it is?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Owf5Uq4oFps",
+      "title": "TED-Ed: How the Normans changed the history of Europe",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "A542ixwyBhc",
+      "title": "TED-Ed: Why is Herodotus called “The Father of History”?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "_Z_FOtfKyfo",
+      "title": "TED-Ed: What makes a language... a language?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "FwGH4gulLX4",
+      "title": "TED-Ed: The science of snowflakes",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "puWumt39nak",
+      "title": "TED-Ed: The history of the world according to rats",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "K93fMnFKwfI",
+      "title": "TED-Ed: The science of stage fright (and how to overcome it)",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wd18yfQqa8A",
+      "title": "TED-Ed: Why do we have hair in such random places?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ZFNstNKgEDI",
+      "title": "TED-Ed: Why do airlines sell too many tickets?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "p7HKvqRI_Bo",
+      "title": "TED-Ed: How does the stock market work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "KXzONBPcPIk",
+      "title": "TED-Ed: Why do hospitals have particle accelerators?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "p4VHMsIuPmk",
+      "title": "TED-Ed: How do airplanes actually fly?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "xy9nj94xvKA",
+      "title": "TED-Ed: How do wind turbines work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wxzc_2c6GMg",
+      "title": "TED-Ed: How do carbohydrates impact your health?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5j9Syov0AAw",
+      "title": "TED-Ed: How do animals experience pain?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "qD0_yWgifDM",
+      "title": "TED-Ed: The science of spiciness",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "PRg5RNU_JLk",
+      "title": "TED-Ed: How do self-driving cars \"see\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "z3Y-gsBKChc",
+      "title": "TED-Ed: Why are AI data centers using so much electricity?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "8diYLhl8bWU",
+      "title": "TED-Ed: Why do some people go bald?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "awhOrqGb-TU",
+      "title": "TED-Ed: How to make your stress work for you",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "f_OPjYQovAE",
+      "title": "TED-Ed: The science of falling in love",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5-J1t0rAlOU",
+      "title": "TED-Ed: Why are scientists shooting mushrooms into space?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "packId": "sceneline_open_pilot_v1",
+  "packVersion": "1.1.0",
+  "title": "Açık Lisanslı Pilot Paketi (12 Sahne)",
+  "descriptionTr": "Blender Studio Sprite Fright (CC BY 4.0, EN-GB) ve Blender Foundation Tears of Steel (CC BY 3.0, EN-US) açık filmlerinden doğrulanmış 12 çevrimdışı öğrenme sahnesi.",
+  "generatedAt": "2026-12-11T10:54:55Z",
+  "clipCount": 12,
+  "totalBytes": 13927783,
+  "catalogRelativePath": "seed/pilot_catalog.v1.json",
+  "revokedSourceIds": [],
+  "revokedClipIds": [],
+  "attributions": [
+    {
+      "sourceId": "blender_sprite_fright_2021",
+      "sourceTitle": "Sprite Fright — Blender Open Movie",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Blender Studio — Sprite Fright (CC BY 4.0). Kaynak: Wikimedia Commons.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+      "checkedAt": "2026-12-11T02:20:00Z",
+      "state": "APPROVED"
+    },
+    {
+      "sourceId": "blender_tears_of_steel_2012",
+      "sourceTitle": "Tears of Steel — Blender Open Movie",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "(CC) Blender Foundation | mango.blender.org — Tears of Steel (CC BY 3.0). Kaynak: Wikimedia Commons.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "evidenceUrl": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "checkedAt": "2026-12-11T02:20:00Z",
+      "state": "APPROVED"
+    }
+  ],
+  "clips": [
+    {
+      "clipId": "sf_scene_01_snail",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Hello, Mr. Snail!",
+      "cefrEstimate": "A2",
+      "accent": "EN-GB",
+      "durationMs": 9000,
+      "mediaRelativePath": "seed/media/sf_scene_01_snail.mp4",
+      "mediaSha256": "801e09d5a26f397dd15a01dc9ed614005e4ad4c0a5172edbf25759c7e29d5fe3",
+      "mediaBytes": 837190,
+      "thumbRelativePath": "seed/thumbs/sf_scene_01_snail.jpg",
+      "thumbSha256": "889ac73172bcc322bc84334b44aa5d3a985d33fc17eb5969ea0eb2cfd53dfcbc",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_02_forest_project",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Fungis in a Forest",
+      "cefrEstimate": "B1",
+      "accent": "EN-GB",
+      "durationMs": 14334,
+      "mediaRelativePath": "seed/media/sf_scene_02_forest_project.mp4",
+      "mediaSha256": "4790b87e626c76eb298ec82f1281a478f9dc06d022216dd771ebb98b30571190",
+      "mediaBytes": 2139896,
+      "thumbRelativePath": "seed/thumbs/sf_scene_02_forest_project.jpg",
+      "thumbSha256": "3a6d2e05dd9700548c380bf7684d751e3b59a482058d1f43e5c2570ca7449aae",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_03_wagtail",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Look at Her Go!",
+      "cefrEstimate": "A2",
+      "accent": "EN-GB",
+      "durationMs": 14417,
+      "mediaRelativePath": "seed/media/sf_scene_03_wagtail.mp4",
+      "mediaSha256": "6d99bd59311c667667001aa0c8a5e352103e288a9cfd1bac989fc9740465d3d4",
+      "mediaBytes": 1732925,
+      "thumbRelativePath": "seed/thumbs/sf_scene_03_wagtail.jpg",
+      "thumbSha256": "f2370f4cc007eb1bf12ee0c4eba1b1548d0f83ee5ff1efc000fa1c087681cccb",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_04_campsite_rules",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Studying Nature, Not Wrecking It",
+      "cefrEstimate": "B1",
+      "accent": "EN-GB",
+      "durationMs": 5000,
+      "mediaRelativePath": "seed/media/sf_scene_04_campsite_rules.mp4",
+      "mediaSha256": "81f4bcc67bd3fb4a86f60bd364cfefa2b5a8ae95c39794916b1f6cab228ccb89",
+      "mediaBytes": 497992,
+      "thumbRelativePath": "seed/thumbs/sf_scene_04_campsite_rules.jpg",
+      "thumbSha256": "ff9300c0bf0f3ea75f8267ac2e00f3f76ffc183b3c57b7112ff9120803c62012",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_05_sausages",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "How Those Sausages Coming?",
+      "cefrEstimate": "A2",
+      "accent": "EN-GB",
+      "durationMs": 6209,
+      "mediaRelativePath": "seed/media/sf_scene_05_sausages.mp4",
+      "mediaSha256": "4c5339051986d93ae44a793f29ee3dc7ff3543c771a2da47703021a144a0fb88",
+      "mediaBytes": 467556,
+      "thumbRelativePath": "seed/thumbs/sf_scene_05_sausages.jpg",
+      "thumbSha256": "3db6521355ac277182c65bfb49a4b6ff24872baf01a453d8675fc54bf21885f8",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_06_habitat",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Welcome, Friends",
+      "cefrEstimate": "B1",
+      "accent": "EN-GB",
+      "durationMs": 11917,
+      "mediaRelativePath": "seed/media/sf_scene_06_habitat.mp4",
+      "mediaSha256": "50b0d1af7fa3cc3a2a039478677d634ac30b41eac189c248c9f20f4320f9451a",
+      "mediaBytes": 992413,
+      "thumbRelativePath": "seed/thumbs/sf_scene_06_habitat.jpg",
+      "thumbSha256": "7379c491936b613774ea54e5d3e3514e580e3b74c6d9a5487b952213c6d77ee2",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_07_peppermint_tea",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Peppermint Tea & Forest Balance",
+      "cefrEstimate": "B1",
+      "accent": "EN-GB",
+      "durationMs": 14209,
+      "mediaRelativePath": "seed/media/sf_scene_07_peppermint_tea.mp4",
+      "mediaSha256": "4e07eb3b74bee96609422bd51ff05b8b1f9fe3a39137ce7f6c80afaa822f5ed6",
+      "mediaBytes": 1019962,
+      "thumbRelativePath": "seed/thumbs/sf_scene_07_peppermint_tea.jpg",
+      "thumbSha256": "778ed6de9f07a2d493e45c6aef6c2f4e9fb056d5b09255047588608957df85d1",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "sf_scene_08_friend_of_forest",
+      "sourceId": "blender_sprite_fright_2021",
+      "title": "Cool With Us Camping Here?",
+      "cefrEstimate": "B1",
+      "accent": "EN-GB",
+      "durationMs": 10625,
+      "mediaRelativePath": "seed/media/sf_scene_08_friend_of_forest.mp4",
+      "mediaSha256": "4f7c2343cc21ab78c6aa42d69149aa4341292ecb1935f6529ff02051601c4e5b",
+      "mediaBytes": 772420,
+      "thumbRelativePath": "seed/thumbs/sf_scene_08_friend_of_forest.jpg",
+      "thumbSha256": "f3a7f8f3d67f87d4e0e473818a279bb78efc5aff02fb4d707f31acb50c90ce09",
+      "license": "CC BY 4.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "tos_scene_01_follow_passions",
+      "sourceId": "blender_tears_of_steel_2012",
+      "title": "Follow Our Passions",
+      "cefrEstimate": "B1",
+      "accent": "EN-US",
+      "durationMs": 9834,
+      "mediaRelativePath": "seed/media/tos_scene_01_follow_passions.mp4",
+      "mediaSha256": "a0022910eca733ab3561733ed896a23d4919cb32cf7cacf1edb0f3be91531f2f",
+      "mediaBytes": 884761,
+      "thumbRelativePath": "seed/thumbs/tos_scene_01_follow_passions.jpg",
+      "thumbSha256": "b37352807ab59f334b68f4500a94a86139f8e08b647366b3f726a41b5a7a3102",
+      "license": "CC BY 3.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "tos_scene_02_ready_rockstar",
+      "sourceId": "blender_tears_of_steel_2012",
+      "title": "You're a Rockstar",
+      "cefrEstimate": "A2",
+      "accent": "EN-US",
+      "durationMs": 12834,
+      "mediaRelativePath": "seed/media/tos_scene_02_ready_rockstar.mp4",
+      "mediaSha256": "f8466f9e70eaedccf31e357113ae557e396a52af5aacc185bdc9bc6a0db7c87a",
+      "mediaBytes": 1305798,
+      "thumbRelativePath": "seed/thumbs/tos_scene_02_ready_rockstar.jpg",
+      "thumbSha256": "0d9bf175aa4f4ec637967dd40800c3caadc71c74a8687954639e4e5a0dec4c5c",
+      "license": "CC BY 3.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "tos_scene_03_be_honest",
+      "sourceId": "blender_tears_of_steel_2012",
+      "title": "Be Honest, Be Tender",
+      "cefrEstimate": "A2",
+      "accent": "EN-US",
+      "durationMs": 13834,
+      "mediaRelativePath": "seed/media/tos_scene_03_be_honest.mp4",
+      "mediaSha256": "3d73d57c1451a73f24fc62ba823f5a56b180afbe95ed87ac9040a191cd120b2c",
+      "mediaBytes": 1622281,
+      "thumbRelativePath": "seed/thumbs/tos_scene_03_be_honest.jpg",
+      "thumbSha256": "66f0d6557eb9bdad805917b5bf8ae5e136d8fea322b1e8101db3e2c1b1437561",
+      "license": "CC BY 3.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    },
+    {
+      "clipId": "tos_scene_04_lesson_learned",
+      "sourceId": "blender_tears_of_steel_2012",
+      "title": "Could'a Gone Worse",
+      "cefrEstimate": "B1",
+      "accent": "EN-US",
+      "durationMs": 9334,
+      "mediaRelativePath": "seed/media/tos_scene_04_lesson_learned.mp4",
+      "mediaSha256": "527c6ae4131f4116e812162ed41a7d68cc4026dc422a9015f5f10273d8952ecd",
+      "mediaBytes": 940462,
+      "thumbRelativePath": "seed/thumbs/tos_scene_04_lesson_learned.jpg",
+      "thumbSha256": "713421998413dd8cfd5cdf45a251b6d5d7ef6f28c92cecd437fe828373570952",
+      "license": "CC BY 3.0",
+      "rightsState": "APPROVED",
+      "qualityState": "READY"
+    }
+  ],
+  "files": [
+    {
+      "relativePath": "seed/pilot_catalog.v1.json",
+      "sha256": "271d0bd821baedd5f792bd5ca6f7184e122fad417968d4daeeacf0d166895ca8",
+      "bytes": 31201,
+      "kind": "CATALOG_JSON"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_01_snail.mp4",
+      "sha256": "801e09d5a26f397dd15a01dc9ed614005e4ad4c0a5172edbf25759c7e29d5fe3",
+      "bytes": 837190,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_01_snail.jpg",
+      "sha256": "889ac73172bcc322bc84334b44aa5d3a985d33fc17eb5969ea0eb2cfd53dfcbc",
+      "bytes": 46800,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_02_forest_project.mp4",
+      "sha256": "4790b87e626c76eb298ec82f1281a478f9dc06d022216dd771ebb98b30571190",
+      "bytes": 2139896,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_02_forest_project.jpg",
+      "sha256": "3a6d2e05dd9700548c380bf7684d751e3b59a482058d1f43e5c2570ca7449aae",
+      "bytes": 83875,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_03_wagtail.mp4",
+      "sha256": "6d99bd59311c667667001aa0c8a5e352103e288a9cfd1bac989fc9740465d3d4",
+      "bytes": 1732925,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_03_wagtail.jpg",
+      "sha256": "f2370f4cc007eb1bf12ee0c4eba1b1548d0f83ee5ff1efc000fa1c087681cccb",
+      "bytes": 55867,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_04_campsite_rules.mp4",
+      "sha256": "81f4bcc67bd3fb4a86f60bd364cfefa2b5a8ae95c39794916b1f6cab228ccb89",
+      "bytes": 497992,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_04_campsite_rules.jpg",
+      "sha256": "ff9300c0bf0f3ea75f8267ac2e00f3f76ffc183b3c57b7112ff9120803c62012",
+      "bytes": 39830,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_05_sausages.mp4",
+      "sha256": "4c5339051986d93ae44a793f29ee3dc7ff3543c771a2da47703021a144a0fb88",
+      "bytes": 467556,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_05_sausages.jpg",
+      "sha256": "3db6521355ac277182c65bfb49a4b6ff24872baf01a453d8675fc54bf21885f8",
+      "bytes": 59935,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_06_habitat.mp4",
+      "sha256": "50b0d1af7fa3cc3a2a039478677d634ac30b41eac189c248c9f20f4320f9451a",
+      "bytes": 992413,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_06_habitat.jpg",
+      "sha256": "7379c491936b613774ea54e5d3e3514e580e3b74c6d9a5487b952213c6d77ee2",
+      "bytes": 70799,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_07_peppermint_tea.mp4",
+      "sha256": "4e07eb3b74bee96609422bd51ff05b8b1f9fe3a39137ce7f6c80afaa822f5ed6",
+      "bytes": 1019962,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_07_peppermint_tea.jpg",
+      "sha256": "778ed6de9f07a2d493e45c6aef6c2f4e9fb056d5b09255047588608957df85d1",
+      "bytes": 73777,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/sf_scene_08_friend_of_forest.mp4",
+      "sha256": "4f7c2343cc21ab78c6aa42d69149aa4341292ecb1935f6529ff02051601c4e5b",
+      "bytes": 772420,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/sf_scene_08_friend_of_forest.jpg",
+      "sha256": "f3a7f8f3d67f87d4e0e473818a279bb78efc5aff02fb4d707f31acb50c90ce09",
+      "bytes": 45560,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/tos_scene_01_follow_passions.mp4",
+      "sha256": "a0022910eca733ab3561733ed896a23d4919cb32cf7cacf1edb0f3be91531f2f",
+      "bytes": 884761,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/tos_scene_01_follow_passions.jpg",
+      "sha256": "b37352807ab59f334b68f4500a94a86139f8e08b647366b3f726a41b5a7a3102",
+      "bytes": 61469,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/tos_scene_02_ready_rockstar.mp4",
+      "sha256": "f8466f9e70eaedccf31e357113ae557e396a52af5aacc185bdc9bc6a0db7c87a",
+      "bytes": 1305798,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/tos_scene_02_ready_rockstar.jpg",
+      "sha256": "0d9bf175aa4f4ec637967dd40800c3caadc71c74a8687954639e4e5a0dec4c5c",
+      "bytes": 47827,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/tos_scene_03_be_honest.mp4",
+      "sha256": "3d73d57c1451a73f24fc62ba823f5a56b180afbe95ed87ac9040a191cd120b2c",
+      "bytes": 1622281,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/tos_scene_03_be_honest.jpg",
+      "sha256": "66f0d6557eb9bdad805917b5bf8ae5e136d8fea322b1e8101db3e2c1b1437561",
+      "bytes": 55584,
+      "kind": "THUMB_JPG"
+    },
+    {
+      "relativePath": "seed/media/tos_scene_04_lesson_learned.mp4",
+      "sha256": "527c6ae4131f4116e812162ed41a7d68cc4026dc422a9015f5f10273d8952ecd",
+      "bytes": 940462,
+      "kind": "MEDIA_MP4"
+    },
+    {
+      "relativePath": "seed/thumbs/tos_scene_04_lesson_learned.jpg",
+      "sha256": "713421998413dd8cfd5cdf45a251b6d5d7ef6f28c92cecd437fe828373570952",
+      "bytes": 41603,
+      "kind": "THUMB_JPG"
+    }
+  ]
+}

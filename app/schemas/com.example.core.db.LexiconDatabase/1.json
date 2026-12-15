@@ -1,0 +1,547 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "baada70a8bec8038f338713f046f75d4",
+    "entities": [
+      {
+        "tableName": "lexicon_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `track` TEXT NOT NULL, `code` TEXT NOT NULL, `word` TEXT NOT NULL, `wordNorm` TEXT NOT NULL, `wordClean` TEXT NOT NULL, `tr` TEXT NOT NULL, `trNorm` TEXT NOT NULL, `trFolded` TEXT NOT NULL, `pos` TEXT, `section` TEXT NOT NULL, `primaryExEn` TEXT NOT NULL, `primaryExTr` TEXT NOT NULL, `tip` TEXT, `particle` TEXT, `tags` TEXT, `sourceVersion` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "track",
+            "columnName": "track",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "word",
+            "columnName": "word",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordNorm",
+            "columnName": "wordNorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordClean",
+            "columnName": "wordClean",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trNorm",
+            "columnName": "trNorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trFolded",
+            "columnName": "trFolded",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pos",
+            "columnName": "pos",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "section",
+            "columnName": "section",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryExEn",
+            "columnName": "primaryExEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primaryExTr",
+            "columnName": "primaryExTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tip",
+            "columnName": "tip",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "particle",
+            "columnName": "particle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tags",
+            "columnName": "tags",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceVersion",
+            "columnName": "sourceVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lexicon_entries_track",
+            "unique": false,
+            "columnNames": [
+              "track"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_entries_track` ON `${TABLE_NAME}` (`track`)"
+          },
+          {
+            "name": "index_lexicon_entries_wordNorm",
+            "unique": false,
+            "columnNames": [
+              "wordNorm"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_entries_wordNorm` ON `${TABLE_NAME}` (`wordNorm`)"
+          },
+          {
+            "name": "index_lexicon_entries_wordClean",
+            "unique": false,
+            "columnNames": [
+              "wordClean"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_entries_wordClean` ON `${TABLE_NAME}` (`wordClean`)"
+          },
+          {
+            "name": "index_lexicon_entries_section",
+            "unique": false,
+            "columnNames": [
+              "section"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_entries_section` ON `${TABLE_NAME}` (`section`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lexicon_entries_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`word` TEXT NOT NULL, `wordNorm` TEXT NOT NULL, `tr` TEXT NOT NULL, `trNorm` TEXT NOT NULL, `trFolded` TEXT NOT NULL, `section` TEXT NOT NULL, `tip` TEXT, tokenize=unicode61, content=`lexicon_entries`)",
+        "fields": [
+          {
+            "fieldPath": "word",
+            "columnName": "word",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordNorm",
+            "columnName": "wordNorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trNorm",
+            "columnName": "trNorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trFolded",
+            "columnName": "trFolded",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "section",
+            "columnName": "section",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tip",
+            "columnName": "tip",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "unicode61",
+          "tokenizerArgs": [],
+          "contentTable": "lexicon_entries",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_lexicon_entries_fts_BEFORE_UPDATE BEFORE UPDATE ON `lexicon_entries` BEGIN DELETE FROM `lexicon_entries_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_lexicon_entries_fts_BEFORE_DELETE BEFORE DELETE ON `lexicon_entries` BEGIN DELETE FROM `lexicon_entries_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_lexicon_entries_fts_AFTER_UPDATE AFTER UPDATE ON `lexicon_entries` BEGIN INSERT INTO `lexicon_entries_fts`(`docid`, `word`, `wordNorm`, `tr`, `trNorm`, `trFolded`, `section`, `tip`) VALUES (NEW.`rowid`, NEW.`word`, NEW.`wordNorm`, NEW.`tr`, NEW.`trNorm`, NEW.`trFolded`, NEW.`section`, NEW.`tip`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_lexicon_entries_fts_AFTER_INSERT AFTER INSERT ON `lexicon_entries` BEGIN INSERT INTO `lexicon_entries_fts`(`docid`, `word`, `wordNorm`, `tr`, `trNorm`, `trFolded`, `section`, `tip`) VALUES (NEW.`rowid`, NEW.`word`, NEW.`wordNorm`, NEW.`tr`, NEW.`trNorm`, NEW.`trFolded`, NEW.`section`, NEW.`tip`); END"
+        ]
+      },
+      {
+        "tableName": "lexicon_examples",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`exampleId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `entryId` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `kind` TEXT NOT NULL, `en` TEXT NOT NULL, `tr` TEXT NOT NULL, `label` TEXT, `note` TEXT, `bad` TEXT, `good` TEXT, FOREIGN KEY(`entryId`) REFERENCES `lexicon_entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "exampleId",
+            "columnName": "exampleId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entryId",
+            "columnName": "entryId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "en",
+            "columnName": "en",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bad",
+            "columnName": "bad",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "good",
+            "columnName": "good",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "exampleId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lexicon_examples_entryId_ordinal",
+            "unique": false,
+            "columnNames": [
+              "entryId",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_examples_entryId_ordinal` ON `${TABLE_NAME}` (`entryId`, `ordinal`)"
+          },
+          {
+            "name": "index_lexicon_examples_kind",
+            "unique": false,
+            "columnNames": [
+              "kind"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_examples_kind` ON `${TABLE_NAME}` (`kind`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "lexicon_entries",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "entryId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "lexicon_expressions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`exprId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `phraseKey` TEXT NOT NULL, `phrase` TEXT NOT NULL, `firstWord` TEXT NOT NULL, `wordCount` INTEGER NOT NULL, `tr` TEXT NOT NULL, `category` TEXT NOT NULL, `track` TEXT, `lexiconId` TEXT, `verbInflect` INTEGER NOT NULL, `nounPlural` INTEGER NOT NULL, `separable` INTEGER NOT NULL, `participleTr` TEXT, `note` TEXT, `guardMode` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "exprId",
+            "columnName": "exprId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phraseKey",
+            "columnName": "phraseKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phrase",
+            "columnName": "phrase",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firstWord",
+            "columnName": "firstWord",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordCount",
+            "columnName": "wordCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "track",
+            "columnName": "track",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lexiconId",
+            "columnName": "lexiconId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "verbInflect",
+            "columnName": "verbInflect",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nounPlural",
+            "columnName": "nounPlural",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "separable",
+            "columnName": "separable",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "participleTr",
+            "columnName": "participleTr",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "guardMode",
+            "columnName": "guardMode",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "exprId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lexicon_expressions_phraseKey",
+            "unique": false,
+            "columnNames": [
+              "phraseKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_expressions_phraseKey` ON `${TABLE_NAME}` (`phraseKey`)"
+          },
+          {
+            "name": "index_lexicon_expressions_firstWord",
+            "unique": false,
+            "columnNames": [
+              "firstWord"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_expressions_firstWord` ON `${TABLE_NAME}` (`firstWord`)"
+          },
+          {
+            "name": "index_lexicon_expressions_lexiconId",
+            "unique": false,
+            "columnNames": [
+              "lexiconId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_expressions_lexiconId` ON `${TABLE_NAME}` (`lexiconId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lexicon_supplemental",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`suppId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `wordNorm` TEXT NOT NULL, `kind` TEXT NOT NULL, `tr` TEXT NOT NULL, `pos` TEXT, `track` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "suppId",
+            "columnName": "suppId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wordNorm",
+            "columnName": "wordNorm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pos",
+            "columnName": "pos",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "track",
+            "columnName": "track",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "suppId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lexicon_supplemental_wordNorm",
+            "unique": false,
+            "columnNames": [
+              "wordNorm"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_supplemental_wordNorm` ON `${TABLE_NAME}` (`wordNorm`)"
+          },
+          {
+            "name": "index_lexicon_supplemental_kind",
+            "unique": false,
+            "columnNames": [
+              "kind"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_supplemental_kind` ON `${TABLE_NAME}` (`kind`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lexicon_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'baada70a8bec8038f338713f046f75d4')"
+    ]
+  }
+}

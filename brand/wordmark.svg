@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64">
+  <title>SceneLine Wordmark</title>
+  <!-- Mark scaled into 64x64 left lockup -->
+  <g transform="translate(-14,-14) scale(0.85)">
+    <path d="M34,34 H66 C68.2,34 70,35.8 70,38 V39 L59,50 H34 C31.8,50 30,48.2 30,46 V38 C30,35.8 31.8,34 34,34 Z" fill="#38C6B8"/>
+    <path d="M66,50 L78,38 V46 C78,48.2 76.2,50 74,50 Z" fill="#F0B44C"/>
+    <path d="M41,58 H74 C76.2,58 78,59.8 78,62 V70 C78,72.2 76.2,74 74,74 H34 C31.8,74 30,72.2 30,70 V69 L41,58 Z" fill="#0E1116"/>
+  </g>
+  <!-- Typography note: Plus Jakarta Sans Bold (SIL Open Font License 1.1) -->
+  <text x="72" y="42" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#0E1116">Scene<tspan fill="#0E7C74">Line</tspan></text>
+</svg>

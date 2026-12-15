@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="288dp"
+            android:height="288dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <group
+                android:name="group_upper"
+                android:translateX="-10"
+                android:translateY="-4">
+                <path
+                    android:name="cue_upper"
+                    android:fillColor="#FF38C6B8"
+                    android:pathData="M34,34 H66 C68.2,34 70,35.8 70,38 V39 L59,50 H34 C31.8,50 30,48.2 30,46 V38 C30,35.8 31.8,34 34,34 Z" />
+            </group>
+            <group
+                android:name="group_lower"
+                android:translateX="10"
+                android:translateY="4">
+                <path
+                    android:name="cue_lower"
+                    android:fillColor="#FFF4EFE6"
+                    android:pathData="M41,58 H74 C76.2,58 78,59.8 78,62 V70 C78,72.2 76.2,74 74,74 H34 C31.8,74 30,72.2 30,70 V69 L41,58 Z" />
+            </group>
+            <group
+                android:name="group_spark"
+                android:pivotX="72"
+                android:pivotY="44"
+                android:scaleX="0.2"
+                android:scaleY="0.2"
+                android:translateX="6"
+                android:translateY="-6">
+                <path
+                    android:name="cue_spark"
+                    android:fillAlpha="0"
+                    android:fillColor="#FFF0B44C"
+                    android:pathData="M66,50 L78,38 V46 C78,48.2 76.2,50 74,50 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="group_upper">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateX"
+                    android:valueFrom="-10"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateY"
+                    android:valueFrom="-4"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="group_lower">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateX"
+                    android:valueFrom="10"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateY"
+                    android:valueFrom="4"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="group_spark">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:startOffset="140"
+                    android:valueFrom="0.2"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:startOffset="140"
+                    android:valueFrom="0.2"
+                    android:valueTo="1.0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateX"
+                    android:startOffset="140"
+                    android:valueFrom="6"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateY"
+                    android:startOffset="140"
+                    android:valueFrom="-6"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="cue_spark">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="180"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="fillAlpha"
+                android:startOffset="140"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

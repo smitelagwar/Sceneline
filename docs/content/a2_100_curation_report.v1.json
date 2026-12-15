@@ -1,0 +1,606 @@
+{
+  "generatedAtUtc": "2026-12-15T11:01:59.277625+00:00",
+  "newA2ClipsAdded": 100,
+  "totalCatalogScenes": 348,
+  "totalSyncedCues": 1034,
+  "distinctVideosInNewA2": 70,
+  "brandNewVideosAdded": 64,
+  "distinctVideosTotal": 142,
+  "cefrCounts": {
+    "A1": 117,
+    "A2": 136,
+    "B1": 61,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  },
+  "newA2Topics": {
+    "TED-Ed & Mini Belgesel": 90,
+    "Belgesel & Teknoloji": 2,
+    "Belgesel & Kültür": 1,
+    "YouTuber & Teknoloji": 1,
+    "Film & Kısa Film": 1,
+    "Belgesel & Uzay": 2,
+    "Film & Animasyon": 1,
+    "Belgesel & Konuşma": 1,
+    "Animasyon & Hikâye": 1
+  },
+  "newA2Channels": {
+    "TED-Ed": 90,
+    "Wikipedia": 3,
+    "WeUseCoins": 1,
+    "MrKlay": 1,
+    "ESO": 1,
+    "Nina Paley (CC0)": 1,
+    "TEDx Talks": 1,
+    "fireia": 1,
+    "NASA JPL": 1
+  },
+  "durationStatsSeconds": {
+    "min": 4,
+    "avg": 7.5,
+    "max": 13
+  },
+  "sources": [
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "Um63OQz3bjo",
+      "title": "Bitcoin Nedir? (Kısa Anlatım)",
+      "channel": "WeUseCoins",
+      "topic": "YouTuber & Teknoloji",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "3Knv6D6Thi0",
+      "title": "Wikipedia Belgeseli: Bilgi Paylaşımı",
+      "channel": "Wikipedia",
+      "topic": "Belgesel & Kültür",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "XqxwwuUdsp4",
+      "title": "Wiki'nin Mucidi: Ward Cunningham",
+      "channel": "Wikipedia",
+      "topic": "Belgesel & Teknoloji",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "xrGAQCq9BMU",
+      "title": "NASA: Cassini Satürn Belgeseli",
+      "channel": "NASA JPL",
+      "topic": "Belgesel & Uzay",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "VZObUQTUnvs",
+      "title": "ESOcast: Dev Teleskop Belgeseli",
+      "channel": "ESO",
+      "topic": "Belgesel & Uzay",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "ZQXWR8-CPoA",
+      "title": "Chris Anderson: Yaymaya Değer Dersler",
+      "channel": "TEDx Talks",
+      "topic": "Belgesel & Konuşma",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "MEOZkf4imaM",
+      "title": "096 — Kısa Bilim Kurgu Filmi",
+      "channel": "MrKlay",
+      "topic": "Film & Kısa Film",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "EPYTdISgUNk",
+      "title": "Mira'nın Günlüğü (Animasyon)",
+      "channel": "fireia",
+      "topic": "Animasyon & Hikâye",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "f8LvBnz7oRA",
+      "title": "Sita Sings the Blues",
+      "channel": "Nina Paley (CC0)",
+      "topic": "Film & Animasyon",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "_6xlNyWPpB8",
+      "title": "TED-Ed: What really happens to the plastic you throw away?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "-SPRPkLoKp8",
+      "title": "TED-Ed: How do your hormones work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "iNrUpBwU3q0",
+      "title": "TED-Ed: How does the thyroid manage your metabolism?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "xyQY8a-ng6g",
+      "title": "TED-Ed: How the food you eat affects your brain",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "q4pDUxth5fQ",
+      "title": "TED-Ed: The myth of Sisyphus",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Ghbkv0MKV-w",
+      "title": "TED-Ed: Can you outsmart this logical fallacy?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ZZZ6QB5TSfk",
+      "title": "TED-Ed: The history of marriage",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "nIIjhAuC76g",
+      "title": "TED-Ed: The myth of Hercules",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "MTz2f9yjmK8",
+      "title": "TED-Ed: The myth of Loki and the master builder",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "hd8tYiLSmn0",
+      "title": "TED-Ed: Why are airplanes slower than they used to be?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3s2QPQnuaGk",
+      "title": "TED-Ed: The myth of Icarus and Daedalus",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "_r4c2NT4naQ",
+      "title": "TED-Ed: The science of skin color",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "4Vfn5CV9juI",
+      "title": "TED-Ed: How to speak monkey: The language of cotton-top tamarins",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "PP8Zc778B8s",
+      "title": "TED-Ed: How to get better at video games, according to babies",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "V4m9SefyRjg",
+      "title": "TED-Ed: The secret language of trees",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3klMM9BkW5o",
+      "title": "TED-Ed: How to use rhetoric to get what you want",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "uOcpsXMJcJk",
+      "title": "TED-Ed: How does your body process medicine?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "aQibQlpNIfw",
+      "title": "TED-Ed: The myth of the moon goddess",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "UIeT1zxsus0",
+      "title": "TED-Ed: Can you outsmart Fate and break her ancient curse?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "XZ-qspBsbqA",
+      "title": "TED-Ed: Can you outsmart the apples and oranges fallacy?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Id3TCbpWR2M",
+      "title": "TED-Ed: Can you outsmart the college admissions fallacy?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "lmf6bWl-Hco",
+      "title": "TED-Ed: Can you outsmart the fallacy that divided a nation?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "8HLtFv_KqoE",
+      "title": "TED-Ed: Can you outsmart the fallacy that fooled a generation of doctors?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "L9rkQJ91VOE",
+      "title": "TED-Ed: Can you outsmart the fallacy that started a witch hunt?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Qt4f7QrfRRc",
+      "title": "TED-Ed: Can you outsmart the slippery slope fallacy?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "6nWba9Ii5Lo",
+      "title": "TED-Ed: The myth of Anansi, the trickster spider",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "8NUxvJS-_0k",
+      "title": "TED-Ed: How do the lungs work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "jdrNjHPYKz4",
+      "title": "TED-Ed: Why do cats have vertical pupils?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "9klE-iUxX0c",
+      "title": "TED-Ed: Run, sail or hide? How to survive the destruction of Pompeii",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "BJM2uk3mZV0",
+      "title": "TED-Ed: How do gas masks actually work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "U0EySK4T2aY",
+      "title": "TED-Ed: The secret behind how Chinese characters work",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "UsY-WfoKy80",
+      "title": "TED-Ed: Test yourself: Can you tell the difference between music and noise?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "RgWQCGX3MOk",
+      "title": "TED-Ed: How does chemotherapy work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "4KQeu_mTYTQ",
+      "title": "TED-Ed: How to see more and care less: The art of Georgia O'Keeffe",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "XvUHcsZOhJ8",
+      "title": "TED-Ed: The myth of Arachne",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "zLAYGZeVTPQ",
+      "title": "TED-Ed: The myth of Hades and Persephone",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Kgifhh4pQ10",
+      "title": "TED-Ed: The myth of Ireland's most infamous love triangle",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "peFwikd2-bw",
+      "title": "TED-Ed: The myth of Jason and the Argonauts",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "M7cIc7IAN6U",
+      "title": "TED-Ed: The myth of Jason, Medea, and the Golden Fleece",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "cg_NLOQxFuo",
+      "title": "TED-Ed: The myth of Loki's monstrous children",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "c5N8hRyHYB0",
+      "title": "TED-Ed: The myth of Narcissus and Echo",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "1nFcXcPldzY",
+      "title": "TED-Ed: The myth of Oisín and the land of eternal youth",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "pMdJxVjZMRI",
+      "title": "TED-Ed: The myth of Pandora's box",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "BDprlH1sK_Y",
+      "title": "TED-Ed: The myth of Pegasus and the chimera",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "U_u91SjrEOE",
+      "title": "TED-Ed: The myth of Prometheus",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ogE1nzLawJ0",
+      "title": "TED-Ed: The myth of Zeus' test",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "4UJTtk_2ly0",
+      "title": "TED-Ed: What Earth in 2125 could look like",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "jhRuUoTnA6g",
+      "title": "TED-Ed: Why are earthquakes so hard to predict?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wOcVy5dvwjs",
+      "title": "TED-Ed: The secret messages of Viking runestones",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3uTmcG7CgdI",
+      "title": "TED-Ed: How do animals regrow their limbs? And why can't humans do it?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "yxsoE3jO8HM",
+      "title": "TED-Ed: Why do you want to squeeze cute things?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wteUW2sL7bc",
+      "title": "TED-Ed: How do hard drives work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "I7wfDenj6CQ",
+      "title": "TED-Ed: How does your brain respond to pain?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "XP0_wnaW-a0",
+      "title": "TED-Ed: Debunking the myth of the Lost Cause: A lie embedded in American history",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "lq8TNKZVEWs",
+      "title": "TED-Ed: What is Juneteenth, and why is it important?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "gCfzeONu3Mo",
+      "title": "TED-Ed: How miscommunication happens (and how to avoid it)",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ikxGwImO5sc",
+      "title": "TED-Ed: Why are there so many different kinds of dogs?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ZSJITdsTze0",
+      "title": "TED-Ed: Why do we have to wear sunscreen?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "O18-FA83BaM",
+      "title": "TED-Ed: The myth of Medusa",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "QjcCmERmIMo",
+      "title": "TED-Ed: Why should you read \"The God of Small Things\" by Arundhati Roy?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "1JXq9779zwU",
+      "title": "TED-Ed: Why is NASA sending a spacecraft to a metal world?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    }
+  ]
+}

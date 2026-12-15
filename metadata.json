@@ -1,0 +1,6 @@
+{
+  "name": "SceneLine",
+  "description": "Gerçek konuşma sahneleri ve senkronize çift dilli altyazılarla native Android İngilizce öğrenme laboratuvarı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

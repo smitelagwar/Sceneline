@@ -1,0 +1,625 @@
+{
+  "generatedAtUtc": "2026-12-15T10:40:55.773423+00:00",
+  "newA1ClipsAdded": 100,
+  "totalCatalogScenes": 248,
+  "totalSyncedCues": 854,
+  "distinctVideosInNewA1": 72,
+  "distinctVideosTotal": 78,
+  "cefrCounts": {
+    "A1": 117,
+    "A2": 36,
+    "B1": 61,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  },
+  "newA1Topics": {
+    "TED-Ed & Mini Belgesel": 84,
+    "Animasyon & Hikâye": 2,
+    "Film & Animasyon": 2,
+    "Film & Kısa Film": 2,
+    "Belgesel & Konuşma": 2,
+    "YouTuber & Vlog": 1,
+    "Komedi & Günlük Diyalog": 1,
+    "Oyun & Sinematik": 2,
+    "Belgesel & Uzay": 3,
+    "YouTuber & Bilim": 1
+  },
+  "newA1Channels": {
+    "TED-Ed": 82,
+    "fireia": 2,
+    "Nina Paley (CC0)": 2,
+    "MrKlay": 2,
+    "TEDx Talks": 2,
+    "jawed": 1,
+    "World of Tanks": 1,
+    "TED-Ed Educator Talks": 2,
+    "Quantic Dream": 2,
+    "ESO": 2,
+    "engineerguy": 1,
+    "NASA JPL": 1
+  },
+  "durationStatsSeconds": {
+    "min": 3,
+    "avg": 6.04,
+    "max": 13
+  },
+  "sources": [
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "jNQXAC9IVRw",
+      "title": "Me at the zoo (İlk YouTube Videosu)",
+      "channel": "jawed",
+      "topic": "YouTuber & Vlog",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "xrGAQCq9BMU",
+      "title": "NASA: Cassini Satürn Belgeseli",
+      "channel": "NASA JPL",
+      "topic": "Belgesel & Uzay",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "VZObUQTUnvs",
+      "title": "ESOcast: Dev Teleskop Belgeseli",
+      "channel": "ESO",
+      "topic": "Belgesel & Uzay",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "0MwMkBET_5I",
+      "title": "Fiber Optik Kablo Nasıl Çalışır?",
+      "channel": "engineerguy",
+      "topic": "YouTuber & Bilim",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "ZQXWR8-CPoA",
+      "title": "Chris Anderson: Yaymaya Değer Dersler",
+      "channel": "TEDx Talks",
+      "topic": "Belgesel & Konuşma",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "MEOZkf4imaM",
+      "title": "096 — Kısa Bilim Kurgu Filmi",
+      "channel": "MrKlay",
+      "topic": "Film & Kısa Film",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "XnM8DOqO4DM",
+      "title": "Detroit: Become Human",
+      "channel": "Quantic Dream",
+      "topic": "Oyun & Sinematik",
+      "picked": 2
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "MhgAdZoNHyI",
+      "title": "Komedi Sahnesi: Minik Ev Alıcıları",
+      "channel": "World of Tanks",
+      "topic": "Komedi & Günlük Diyalog",
+      "picked": 1
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "EPYTdISgUNk",
+      "title": "Mira'nın Günlüğü (Animasyon)",
+      "channel": "fireia",
+      "topic": "Animasyon & Hikâye",
+      "picked": 3
+    },
+    {
+      "sourceType": "wikimedia_youtube_cc",
+      "videoId": "f8LvBnz7oRA",
+      "title": "Sita Sings the Blues",
+      "channel": "Nina Paley (CC0)",
+      "topic": "Film & Animasyon",
+      "picked": 4
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "lEXBxijQREo",
+      "title": "TED-Ed: How sugar affects the brain",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "2W85Dwxx218",
+      "title": "TED-Ed: Why do we dream?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "keMF8YzQoRM",
+      "title": "TED-Ed: Why do we cry? The three types of tears",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "p7fXa2Occ_U",
+      "title": "TED-Ed: How do dogs \"see\" with their noses?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5EsICTVo2dM",
+      "title": "TED-Ed: Why do we eat popcorn at the movies?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "t3CjTU7TaNA",
+      "title": "TED-Ed: How do animals see in the dark?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "6sSDXurPX-s",
+      "title": "TED-Ed: How does an air conditioner actually work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "gedoSfZvBgE",
+      "title": "TED-Ed: The benefits of a good night's sleep",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "dqONk48l5vY",
+      "title": "TED-Ed: What would happen if you didn't sleep?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "9iMGFqMmUFs",
+      "title": "TED-Ed: What would happen if you didn't drink water?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "sI8NsYIyQ2A",
+      "title": "TED-Ed: Why do cats act so weird?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ibjUpk9Iagk",
+      "title": "TED-Ed: The history of chocolate",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "LaLvVc1sS20",
+      "title": "TED-Ed: The history of Tea",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "f2O6mQkFiiw",
+      "title": "TED-Ed: How to practice effectively...for just about anything",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5ljV0Vxu00M",
+      "title": "TED-Ed: How does the space station never run out of oxygen?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "yc2-363MIQs",
+      "title": "TED-Ed: The science of static electricity",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "rXhpK_lhonA",
+      "title": "TED-Ed: How does the Nobel Peace Prize work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "X6YI8lsjJJA",
+      "title": "TED-Ed: Why should you read sci-fi superstar Octavia E. Butler?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "0yCJMt9Mx9c",
+      "title": "TED-Ed: How does artificial intelligence learn?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "QtJqBiF6EF0",
+      "title": "TED-Ed: Why do we kiss under mistletoe?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "fLu080UX25o",
+      "title": "TED-Ed: How do heat waves affect your body?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "7ZCTazqNYMo",
+      "title": "TED-Ed: What are truffles, and why are they so expensive?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "aDblEBU41nA",
+      "title": "TED-Ed: Why is pepper such a popular spice?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "YiiLg_KbZDM",
+      "title": "TED-Ed: Why is rice so popular?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5D3hQS6ezXc",
+      "title": "TED-Ed: Why is Marie Antoinette so controversial?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "JjhrN0FcHpM",
+      "title": "TED-Ed: Why is Queen Victoria so controversial?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "wtovy-1-QUM",
+      "title": "TED-Ed: This is what happens in your brain when you can’t recall a word",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "gePOX4nbMU4",
+      "title": "TED-Ed: Why is getting bitten by a rabid animal so dangerous?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "LYi19-Vx6go",
+      "title": "TED-Ed: How does the Rorschach inkblot test work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "pq9ECmry8bc",
+      "title": "TED-Ed: How do you know you're not dreaming?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "TGLYcYCm2FM",
+      "title": "TED-Ed: Why are some people left-handed?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "00Ar2_irvJk",
+      "title": "TED-Ed: How does whale communication work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "d37SBsPB7sk",
+      "title": "TED-Ed: Why do humans have a third eyelid?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "2aEQDi2ZYCI",
+      "title": "TED-Ed: Ethical dilemma: What makes life worth living?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "z0M7_HPSi14",
+      "title": "TED-Ed: How do fish make electricity?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "-q7Fz7NIMWM",
+      "title": "TED-Ed: Why do people have seasonal allergies?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "mpRJhhbKLFc",
+      "title": "TED-Ed: Why are there two tides a day?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "oiAQlDBJ88U",
+      "title": "TED-Ed: The benefits of daydreaming",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "PSRJfaAYkW4",
+      "title": "TED-Ed: How does the immune system work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Jsj-hDW9bS8",
+      "title": "TED-Ed: The history of the world according to cats",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "LGpEbF4aZzs",
+      "title": "TED-Ed: Why is everyone fighting over these tiny spots of space?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "B2zhLYz4pYo",
+      "title": "TED-Ed: Why should you read \"One Hundred Years of Solitude\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "ISZLTJH5lYg",
+      "title": "TED-Ed: How do vitamins work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "PgSRAsgrKmg",
+      "title": "TED-Ed: How do crystals work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3TwgVQIZPsw",
+      "title": "TED-Ed: How do focus groups work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "mHMfzDq1F08",
+      "title": "TED-Ed: Why are scientists obsessed with the Black Sea?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "YVfyYrEmzgM",
+      "title": "TED-Ed: How does your body know you're full?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "DJnH5CPCImY",
+      "title": "TED-Ed: Why is this painting so shocking?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "xCI6o-kbqrs",
+      "title": "TED-Ed: Why should you read \"A Midsummer Night's Dream?\"",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "5czA_L_eOp4",
+      "title": "TED-Ed: Why should you read Charles Dickens?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "YMZcp0EQO2s",
+      "title": "TED-Ed: Why should you read \"Fahrenheit 451\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "9QVsGWsk7TU",
+      "title": "TED-Ed: Why should you read Flannery O'Connor?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "QTu39aMg_mU",
+      "title": "TED-Ed: Why should you read \"Hamlet\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "mB4FO1itCi0",
+      "title": "TED-Ed: Why should you read \"Kafka on the Shore\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "Cz5ey3RqDBI",
+      "title": "TED-Ed: Why should you read \"Waiting for Godot\"?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "pM_IzEAv5d4",
+      "title": "TED-Ed: Why is Vermeer's \"Girl with the Pearl Earring\" considered a masterpiece?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "3hxE7Af98AI",
+      "title": "TED-Ed: What if there were 1 trillion more trees?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 1
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "p4pWafuvdrY",
+      "title": "TED-Ed: How do ocean currents work?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "12O3pZpTvGs",
+      "title": "TED-Ed: The benefits of play in child brain development",
+      "channel": "TED-Ed Educator Talks",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "NnnZ6y1HPqI",
+      "title": "TED-Ed: Why should you read \"Lord of the Flies\" by William Golding?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "7m8QlSPP7t0",
+      "title": "TED-Ed: Why do animals have such different lifespans?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    },
+    {
+      "sourceType": "ted_ed_official",
+      "videoId": "1IVlILdETAw",
+      "title": "TED-Ed: What happens if you accidentally eat moldy food?",
+      "channel": "TED-Ed",
+      "topic": "TED-Ed & Mini Belgesel",
+      "picked": 2
+    }
+  ]
+}

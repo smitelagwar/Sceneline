@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Android Auto Backup rules (API <= 30).
+   Private shadowing voice recordings, downloaded content packs, and optional ASR weights
+   are strictly excluded so voice data never leaves the device and large caches do not bloat backups.
+-->
+<full-backup-content>
+    <exclude domain="file" path="shadowing_recordings" />
+    <exclude domain="file" path="content_packs" />
+    <exclude domain="file" path="asr_models" />
+    <exclude domain="database" path="sceneline_lexicon.v1.db" />
+    <exclude domain="database" path="sceneline_catalog_v1.db" />
+    <exclude domain="database" path="sceneline_catalog_v2.db" />
+    <exclude domain="database" path="sceneline_catalog_v3.db" />
+    <exclude domain="database" path="sceneline_catalog_v4.db" />
+    <exclude domain="database" path="sceneline_catalog_v5.db" />
+</full-backup-content>

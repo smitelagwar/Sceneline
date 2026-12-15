@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Android 12+ (API 31+) data extraction rules.
+   Strictly prevents private microphone shadowing recordings and bulky local packs/models
+   from being uploaded to Google Cloud Backup or transferred unexpectedly.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="shadowing_recordings" />
+        <exclude domain="file" path="content_packs" />
+        <exclude domain="file" path="asr_models" />
+        <exclude domain="database" path="sceneline_lexicon.v1.db" />
+        <exclude domain="database" path="sceneline_catalog_v1.db" />
+        <exclude domain="database" path="sceneline_catalog_v2.db" />
+        <exclude domain="database" path="sceneline_catalog_v3.db" />
+        <exclude domain="database" path="sceneline_catalog_v4.db" />
+        <exclude domain="database" path="sceneline_catalog_v5.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="shadowing_recordings" />
+        <exclude domain="file" path="content_packs" />
+        <exclude domain="file" path="asr_models" />
+        <exclude domain="database" path="sceneline_lexicon.v1.db" />
+        <exclude domain="database" path="sceneline_catalog_v1.db" />
+        <exclude domain="database" path="sceneline_catalog_v2.db" />
+        <exclude domain="database" path="sceneline_catalog_v3.db" />
+        <exclude domain="database" path="sceneline_catalog_v4.db" />
+        <exclude domain="database" path="sceneline_catalog_v5.db" />
+    </device-transfer>
+</data-extraction-rules>

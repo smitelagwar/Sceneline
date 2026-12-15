@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-15-a1-a2-b1-curated-300-v5",
+  "verifiedAt": "2026-12-15",
+  "builtAt": "2026-12-15T11:22:04.065969+00:00",
+  "dbAssetPath": "catalog/sceneline_catalog.v5.db",
+  "dbSha256": "e693287afd5dc75e26f8819ee4d46d136f79f41d6349ff7f582a1e88712e52c8",
+  "dbBytes": 1679360,
+  "sourceJsonSha256": "196cf39239463a9ae0cb77abf6fd2f7a01ae01923da1030a1ea979462ff59f5a",
+  "roomVersion": 1,
+  "roomIdentityHash": "1b8aaec5c1f5f71e4ece55c4ae935fff",
+  "totalScenes": 448,
+  "licensedScenes": 448,
+  "referenceOnlyScenes": 0,
+  "distinctVideos": 198,
+  "totalFocusVocab": 1230,
+  "totalLicensedCues": 1315,
+  "cefrCounts": {
+    "A1": 117,
+    "A2": 136,
+    "B1": 161,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  }
+}

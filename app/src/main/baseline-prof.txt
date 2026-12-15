@@ -1,0 +1,35 @@
+# SceneLine Initial Curated Baseline Profile (ART HRF format)
+# Targets cold startup, Room/Lexicon initialization, Media3 playback, interactive subtitle lookup,
+# and FSRS-6 review hot paths. Regenerate with Macrobenchmark BaselineProfileRule on a physical
+# Android 13+ device before Play Store publication (see docs/release_checklist.md).
+
+HSPLcom/example/SceneLineApplication;->**(**)**
+Lcom/example/SceneLineApplication;
+HSPLcom/example/SceneLineContainer;->**(**)**
+Lcom/example/SceneLineContainer;
+HSPLcom/example/MainActivity;->**(**)**
+Lcom/example/MainActivity;
+HSPLcom/example/core/design/**;->**(**)**
+HSPLcom/example/feature/navigation/**;->**(**)**
+HSPLcom/example/feature/main/**;->**(**)**
+HSPLcom/example/feature/youtube/**;->**(**)**
+HSPLcom/example/feature/today/**;->**(**)**
+HSPLcom/example/feature/discover/**;->**(**)**
+HSPLcom/example/feature/library/**;->**(**)**
+HSPLcom/example/feature/progress/**;->**(**)**
+HSPLcom/example/feature/player/**;->**(**)**
+HSPLcom/example/feature/lesson/**;->**(**)**
+HSPLcom/example/feature/review/**;->**(**)**
+HSPLcom/example/feature/shadowing/**;->**(**)**
+HSPLcom/example/feature/settings/**;->**(**)**
+HSPLcom/example/core/media/**;->**(**)**
+HSPLcom/example/core/network/**;->**(**)**
+HSPLcom/example/core/db/**;->**(**)**
+HSPLcom/example/core/prefs/**;->**(**)**
+HSPLcom/example/data/catalog/**;->**(**)**
+HSPLcom/example/data/lexicon/**;->**(**)**
+HSPLcom/example/data/learning/**;->**(**)**
+HSPLcom/example/domain/timing/**;->**(**)**
+HSPLcom/example/domain/lexicon/**;->**(**)**
+HSPLcom/example/domain/learning/**;->**(**)**
+HSPLcom/example/domain/analytics/**;->**(**)**

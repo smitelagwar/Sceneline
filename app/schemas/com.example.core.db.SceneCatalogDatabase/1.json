@@ -1,0 +1,481 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "1b8aaec5c1f5f71e4ece55c4ae935fff",
+    "entities": [
+      {
+        "tableName": "catalog_scenes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`referenceId` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, `cefrRank` INTEGER NOT NULL, `cefrEstimate` TEXT NOT NULL, `videoId` TEXT NOT NULL, `title` TEXT NOT NULL, `subtitleTr` TEXT NOT NULL, `channelName` TEXT NOT NULL, `channelUrl` TEXT NOT NULL, `watchUrl` TEXT NOT NULL, `oEmbedVerifiedAt` TEXT NOT NULL, `startSeconds` INTEGER NOT NULL, `endSeconds` INTEGER NOT NULL, `topic` TEXT NOT NULL, `accent` TEXT NOT NULL, `transcriptLicenseState` TEXT NOT NULL, `transcriptLicenseLabel` TEXT, `transcriptAttribution` TEXT, `transcriptSourceUrl` TEXT, `linkedOfflineClipId` TEXT, `originalStudyGuideTr` TEXT NOT NULL, `listeningTipsJson` TEXT NOT NULL, `cueCount` INTEGER NOT NULL, `focusVocabCount` INTEGER NOT NULL, `hasLicensedTranscript` INTEGER NOT NULL, `searchText` TEXT NOT NULL, PRIMARY KEY(`referenceId`))",
+        "fields": [
+          {
+            "fieldPath": "referenceId",
+            "columnName": "referenceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cefrRank",
+            "columnName": "cefrRank",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cefrEstimate",
+            "columnName": "cefrEstimate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "videoId",
+            "columnName": "videoId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subtitleTr",
+            "columnName": "subtitleTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelName",
+            "columnName": "channelName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelUrl",
+            "columnName": "channelUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "watchUrl",
+            "columnName": "watchUrl",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oEmbedVerifiedAt",
+            "columnName": "oEmbedVerifiedAt",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startSeconds",
+            "columnName": "startSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endSeconds",
+            "columnName": "endSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "topic",
+            "columnName": "topic",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accent",
+            "columnName": "accent",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transcriptLicenseState",
+            "columnName": "transcriptLicenseState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transcriptLicenseLabel",
+            "columnName": "transcriptLicenseLabel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transcriptAttribution",
+            "columnName": "transcriptAttribution",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transcriptSourceUrl",
+            "columnName": "transcriptSourceUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "linkedOfflineClipId",
+            "columnName": "linkedOfflineClipId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "originalStudyGuideTr",
+            "columnName": "originalStudyGuideTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "listeningTipsJson",
+            "columnName": "listeningTipsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cueCount",
+            "columnName": "cueCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "focusVocabCount",
+            "columnName": "focusVocabCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hasLicensedTranscript",
+            "columnName": "hasLicensedTranscript",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "searchText",
+            "columnName": "searchText",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "referenceId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalog_scenes_sortOrder",
+            "unique": true,
+            "columnNames": [
+              "sortOrder"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_catalog_scenes_sortOrder` ON `${TABLE_NAME}` (`sortOrder`)"
+          },
+          {
+            "name": "index_catalog_scenes_cefrRank_sortOrder",
+            "unique": false,
+            "columnNames": [
+              "cefrRank",
+              "sortOrder"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_scenes_cefrRank_sortOrder` ON `${TABLE_NAME}` (`cefrRank`, `sortOrder`)"
+          },
+          {
+            "name": "index_catalog_scenes_cefrEstimate_sortOrder",
+            "unique": false,
+            "columnNames": [
+              "cefrEstimate",
+              "sortOrder"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_scenes_cefrEstimate_sortOrder` ON `${TABLE_NAME}` (`cefrEstimate`, `sortOrder`)"
+          },
+          {
+            "name": "index_catalog_scenes_videoId",
+            "unique": false,
+            "columnNames": [
+              "videoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_scenes_videoId` ON `${TABLE_NAME}` (`videoId`)"
+          },
+          {
+            "name": "index_catalog_scenes_topic",
+            "unique": false,
+            "columnNames": [
+              "topic"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_scenes_topic` ON `${TABLE_NAME}` (`topic`)"
+          }
+        ]
+      },
+      {
+        "tableName": "catalog_scenes_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`title` TEXT NOT NULL, `subtitleTr` TEXT NOT NULL, `channelName` TEXT NOT NULL, `topic` TEXT NOT NULL, `cefrEstimate` TEXT NOT NULL, `searchText` TEXT NOT NULL, tokenize=unicode61, content=`catalog_scenes`)",
+        "fields": [
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subtitleTr",
+            "columnName": "subtitleTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "channelName",
+            "columnName": "channelName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "topic",
+            "columnName": "topic",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cefrEstimate",
+            "columnName": "cefrEstimate",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "searchText",
+            "columnName": "searchText",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "unicode61",
+          "tokenizerArgs": [],
+          "contentTable": "catalog_scenes",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_catalog_scenes_fts_BEFORE_UPDATE BEFORE UPDATE ON `catalog_scenes` BEGIN DELETE FROM `catalog_scenes_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_catalog_scenes_fts_BEFORE_DELETE BEFORE DELETE ON `catalog_scenes` BEGIN DELETE FROM `catalog_scenes_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_catalog_scenes_fts_AFTER_UPDATE AFTER UPDATE ON `catalog_scenes` BEGIN INSERT INTO `catalog_scenes_fts`(`docid`, `title`, `subtitleTr`, `channelName`, `topic`, `cefrEstimate`, `searchText`) VALUES (NEW.`rowid`, NEW.`title`, NEW.`subtitleTr`, NEW.`channelName`, NEW.`topic`, NEW.`cefrEstimate`, NEW.`searchText`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_catalog_scenes_fts_AFTER_INSERT AFTER INSERT ON `catalog_scenes` BEGIN INSERT INTO `catalog_scenes_fts`(`docid`, `title`, `subtitleTr`, `channelName`, `topic`, `cefrEstimate`, `searchText`) VALUES (NEW.`rowid`, NEW.`title`, NEW.`subtitleTr`, NEW.`channelName`, NEW.`topic`, NEW.`cefrEstimate`, NEW.`searchText`); END"
+        ]
+      },
+      {
+        "tableName": "catalog_focus_vocab",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`referenceId` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `term` TEXT NOT NULL, `contextSentenceEn` TEXT NOT NULL, `contextSentenceTr` TEXT NOT NULL, `cefrHint` TEXT NOT NULL, `noteTr` TEXT NOT NULL, PRIMARY KEY(`referenceId`, `ordinal`), FOREIGN KEY(`referenceId`) REFERENCES `catalog_scenes`(`referenceId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "referenceId",
+            "columnName": "referenceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "term",
+            "columnName": "term",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contextSentenceEn",
+            "columnName": "contextSentenceEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contextSentenceTr",
+            "columnName": "contextSentenceTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cefrHint",
+            "columnName": "cefrHint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noteTr",
+            "columnName": "noteTr",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "referenceId",
+            "ordinal"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalog_focus_vocab_referenceId",
+            "unique": false,
+            "columnNames": [
+              "referenceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_focus_vocab_referenceId` ON `${TABLE_NAME}` (`referenceId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "catalog_scenes",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "referenceId"
+            ],
+            "referencedColumns": [
+              "referenceId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "catalog_licensed_cues",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cueId` TEXT NOT NULL, `referenceId` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `startMs` INTEGER NOT NULL, `endMs` INTEGER NOT NULL, `textEn` TEXT NOT NULL, `textTr` TEXT NOT NULL, `speaker` TEXT, `noteTr` TEXT, PRIMARY KEY(`cueId`), FOREIGN KEY(`referenceId`) REFERENCES `catalog_scenes`(`referenceId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "cueId",
+            "columnName": "cueId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referenceId",
+            "columnName": "referenceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startMs",
+            "columnName": "startMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endMs",
+            "columnName": "endMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textEn",
+            "columnName": "textEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textTr",
+            "columnName": "textTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "speaker",
+            "columnName": "speaker",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "noteTr",
+            "columnName": "noteTr",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cueId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_catalog_licensed_cues_referenceId_ordinal",
+            "unique": false,
+            "columnNames": [
+              "referenceId",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_catalog_licensed_cues_referenceId_ordinal` ON `${TABLE_NAME}` (`referenceId`, `ordinal`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "catalog_scenes",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "referenceId"
+            ],
+            "referencedColumns": [
+              "referenceId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "catalog_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1b8aaec5c1f5f71e4ece55c4ae935fff')"
+    ]
+  }
+}

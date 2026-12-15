@@ -1,0 +1,363 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "c409fa94c8ed68be3eee8776ad40e753",
+    "entities": [
+      {
+        "tableName": "playback_progress",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`clipId` TEXT NOT NULL, `lastPositionMs` INTEGER NOT NULL, `durationMs` INTEGER NOT NULL, `replayCount` INTEGER NOT NULL, `watchCount` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `lastWatchedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`clipId`))",
+        "fields": [
+          {
+            "fieldPath": "clipId",
+            "columnName": "clipId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastPositionMs",
+            "columnName": "lastPositionMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "replayCount",
+            "columnName": "replayCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "watchCount",
+            "columnName": "watchCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "completed",
+            "columnName": "completed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastWatchedAtEpochMs",
+            "columnName": "lastWatchedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "clipId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_playback_progress_lastWatchedAtEpochMs",
+            "unique": false,
+            "columnNames": [
+              "lastWatchedAtEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_playback_progress_lastWatchedAtEpochMs` ON `${TABLE_NAME}` (`lastWatchedAtEpochMs`)"
+          }
+        ]
+      },
+      {
+        "tableName": "saved_cues",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cueId` TEXT NOT NULL, `clipId` TEXT NOT NULL, `clipTitle` TEXT NOT NULL, `startMs` INTEGER NOT NULL, `endMs` INTEGER NOT NULL, `textEn` TEXT NOT NULL, `textTr` TEXT NOT NULL, `noteTr` TEXT, `savedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`cueId`))",
+        "fields": [
+          {
+            "fieldPath": "cueId",
+            "columnName": "cueId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clipId",
+            "columnName": "clipId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "clipTitle",
+            "columnName": "clipTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startMs",
+            "columnName": "startMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endMs",
+            "columnName": "endMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textEn",
+            "columnName": "textEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textTr",
+            "columnName": "textTr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noteTr",
+            "columnName": "noteTr",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "savedAtEpochMs",
+            "columnName": "savedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cueId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_saved_cues_clipId",
+            "unique": false,
+            "columnNames": [
+              "clipId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_cues_clipId` ON `${TABLE_NAME}` (`clipId`)"
+          },
+          {
+            "name": "index_saved_cues_savedAtEpochMs",
+            "unique": false,
+            "columnNames": [
+              "savedAtEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_cues_savedAtEpochMs` ON `${TABLE_NAME}` (`savedAtEpochMs`)"
+          }
+        ]
+      },
+      {
+        "tableName": "saved_lexicon_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`targetKey` TEXT NOT NULL, `lexiconId` TEXT, `surface` TEXT NOT NULL, `lemma` TEXT NOT NULL, `tr` TEXT NOT NULL, `pos` TEXT, `track` TEXT, `isPhrase` INTEGER NOT NULL, `sourceClipId` TEXT, `sourceClipTitle` TEXT, `sourceCueId` TEXT, `sourceCueStartMs` INTEGER, `sourceSentenceEn` TEXT, `sourceSentenceTr` TEXT, `userNote` TEXT, `savedAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`targetKey`))",
+        "fields": [
+          {
+            "fieldPath": "targetKey",
+            "columnName": "targetKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lexiconId",
+            "columnName": "lexiconId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "surface",
+            "columnName": "surface",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lemma",
+            "columnName": "lemma",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tr",
+            "columnName": "tr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pos",
+            "columnName": "pos",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "track",
+            "columnName": "track",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isPhrase",
+            "columnName": "isPhrase",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceClipId",
+            "columnName": "sourceClipId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceClipTitle",
+            "columnName": "sourceClipTitle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceCueId",
+            "columnName": "sourceCueId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceCueStartMs",
+            "columnName": "sourceCueStartMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sourceSentenceEn",
+            "columnName": "sourceSentenceEn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceSentenceTr",
+            "columnName": "sourceSentenceTr",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "userNote",
+            "columnName": "userNote",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "savedAtEpochMs",
+            "columnName": "savedAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "targetKey"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_saved_lexicon_items_lexiconId",
+            "unique": false,
+            "columnNames": [
+              "lexiconId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_lexicon_items_lexiconId` ON `${TABLE_NAME}` (`lexiconId`)"
+          },
+          {
+            "name": "index_saved_lexicon_items_savedAtEpochMs",
+            "unique": false,
+            "columnNames": [
+              "savedAtEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_lexicon_items_savedAtEpochMs` ON `${TABLE_NAME}` (`savedAtEpochMs`)"
+          },
+          {
+            "name": "index_saved_lexicon_items_sourceClipId",
+            "unique": false,
+            "columnNames": [
+              "sourceClipId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_lexicon_items_sourceClipId` ON `${TABLE_NAME}` (`sourceClipId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "lexicon_review_states",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`targetKey` TEXT NOT NULL, `selfReportStatus` TEXT NOT NULL, `reviewCount` INTEGER NOT NULL, `rememberedCount` INTEGER NOT NULL, `intervalDays` INTEGER NOT NULL, `lastReviewedAtEpochMs` INTEGER, `nextDueAtEpochMs` INTEGER NOT NULL, PRIMARY KEY(`targetKey`))",
+        "fields": [
+          {
+            "fieldPath": "targetKey",
+            "columnName": "targetKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "selfReportStatus",
+            "columnName": "selfReportStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reviewCount",
+            "columnName": "reviewCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rememberedCount",
+            "columnName": "rememberedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intervalDays",
+            "columnName": "intervalDays",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastReviewedAtEpochMs",
+            "columnName": "lastReviewedAtEpochMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "nextDueAtEpochMs",
+            "columnName": "nextDueAtEpochMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "targetKey"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lexicon_review_states_nextDueAtEpochMs",
+            "unique": false,
+            "columnNames": [
+              "nextDueAtEpochMs"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_review_states_nextDueAtEpochMs` ON `${TABLE_NAME}` (`nextDueAtEpochMs`)"
+          },
+          {
+            "name": "index_lexicon_review_states_selfReportStatus",
+            "unique": false,
+            "columnNames": [
+              "selfReportStatus"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lexicon_review_states_selfReportStatus` ON `${TABLE_NAME}` (`selfReportStatus`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c409fa94c8ed68be3eee8776ad40e753')"
+    ]
+  }
+}

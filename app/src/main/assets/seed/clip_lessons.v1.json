@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "a4-lessons-2026.12.11",
+  "lessons": [
+    {
+      "clipId": "sf_scene_01_snail",
+      "clipTitle": "Hello, Mr. Snail!",
+      "exercises": [
+        {
+          "type": "MEANING_CHOICE",
+          "exerciseId": "sf01_s1_meaning",
+          "targetKey": "expr:bonus points",
+          "targetLabel": "bonus points",
+          "targetMeaningTr": "ekstra takdir / artı puan",
+          "promptTr": "Bu sahnede 'bonus points' ifadesi hangi anlamda kullanılıyor?",
+          "contextSentenceEn": "Latin name—bonus points!",
+          "contextSentenceTr": "Latince adı—ekstra puan!",
+          "highlightedTerm": "bonus points",
+          "explanationTr": "'bonus points' gündelik İngilizcede beklenmedik, hoşa giden bir artı veya ekstra takdir belirtir.",
+          "hintTextTr": "Ellie, salyangozun Latince adını bildiği için kendine ekstra artı puan veriyor.",
+          "cueStartMs": 5533,
+          "cueEndMs": 8325,
+          "options": [
+            { "id": "a", "text": "Beklenmedik bir artı veya ekstra takdir" },
+            { "id": "b", "text": "Sınavdan kalmaya yol açan ceza puanı" },
+            { "id": "c", "text": "Banka kartındaki para iadesi faizi" },
+            { "id": "d", "text": "Yol haritasındaki tehlikeli viraj işareti" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CLOZE_FILL",
+          "exerciseId": "sf01_s2_cloze",
+          "targetKey": "expr:bonus points",
+          "targetLabel": "bonus points",
+          "targetMeaningTr": "ekstra puan / artı takdir",
+          "promptTr": "Sahnedeki boşluğu doğru ifadeyle tamamlayın.",
+          "contextSentenceEn": "Latin name—bonus points!",
+          "contextSentenceTr": "Latince adı—ekstra puan!",
+          "maskedSentenceEn": "Latin name—______!",
+          "expectedAnswer": "bonus points",
+          "acceptedVariants": ["bonus point"],
+          "wordBankOptions": ["bonus points", "broken rules", "heavy clouds", "quiet steps"],
+          "explanationTr": "'Latin name—bonus points!' ifadesi 'üstelik Latince adıyla, artı puan!' tonu taşır.",
+          "hintTextTr": "İlk kelime 'b' harfiyle başlar ve ekstra anlamına gelir (2 kelime).",
+          "cueStartMs": 5533,
+          "cueEndMs": 8325
+        },
+        {
+          "type": "DICTATION",
+          "exerciseId": "sf01_s3_dictation",
+          "targetKey": "cue:sf_01_c1",
+          "targetLabel": "Hello, Mr. Snail!",
+          "targetMeaningTr": "Merhaba, Bay Salyangoz!",
+          "promptTr": "Repliği dinleyin ve duyduğunuz İngilizce cümleyi yazın.",
+          "contextSentenceEn": "Hello, Mr. Snail!",
+          "contextSentenceTr": "Merhaba, Bay Salyangoz!",
+          "expectedTranscriptEn": "Hello, Mr. Snail!",
+          "acceptedVariants": ["Hello Mr Snail", "Hello Mister Snail"],
+          "explanationTr": "'Mr.' kısaltması 'Mister' olarak okunur; büyük harf ve noktalama farkları diktede esnek değerlendirilir.",
+          "hintTextTr": "3 kelimelik kısa bir selamlama: H... M... S...",
+          "cueStartMs": 575,
+          "cueEndMs": 2658
+        },
+        {
+          "type": "MINIMAL_PAIR",
+          "exerciseId": "sf01_s4_minimal_pair",
+          "targetKey": "pair:snail_sell",
+          "targetLabel": "snail /eɪ/ vs sell /ɛ/",
+          "targetMeaningTr": "salyangoz vs satmak (sesli harf ayrımı)",
+          "promptTr": "Sahnedeki 'Hello, Mr. ____!' cümlesinde /sneɪl/ sesiyle geçen doğru kelime hangisidir?",
+          "contextSentenceEn": "Hello, Mr. Snail!",
+          "contextSentenceTr": "Merhaba, Bay Salyangoz!",
+          "contrastNoteTr": "'snail' uzun çift ünlü /eɪ/ ile uzarken, 'sell' kısa /ɛ/ ünlüsüyle keskin biter.",
+          "explanationTr": "İngilizcede /eɪ/ (snail, tail, mail) ve kısa /ɛ/ (sell, tell, bell) farkı anlamı tamamen değiştirir.",
+          "hintTextTr": "Uzun 'ey' tınısı duyduğunuz /sneɪl/ kelimesini seçin.",
+          "cueStartMs": 575,
+          "cueEndMs": 2658,
+          "options": [
+            { "id": "a", "text": "snail", "phoneticHint": "/sneɪl/ — salyangoz" },
+            { "id": "b", "text": "sell", "phoneticHint": "/sɛl/ — satmak" },
+            { "id": "c", "text": "smell", "phoneticHint": "/smɛl/ — koku / koklamak" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CONTEXT_TRANSFER",
+          "exerciseId": "sf01_s5_transfer",
+          "targetKey": "expr:bonus points",
+          "targetLabel": "bonus points",
+          "targetMeaningTr": "ekstra artı / takdir",
+          "promptTr": "İş arkadaşınız sunuma hem net grafikler ekledi hem de toplantıyı erken bitirdi. 'bonus points' ifadesini yeni bağlamda en doğal nasıl kullanırsınız?",
+          "contextSentenceEn": "Clear slides, and you finished early—bonus points for respecting everyone's time!",
+          "contextSentenceTr": "Net slaytlar ve erken bitirdin—herkesin zamanına saygı gösterdiğin için ekstra puan!",
+          "newSituationTr": "Yeni bağlam: İş toplantısı sonrası takdir bildirme",
+          "explanationTr": "'bonus points for + -ing / isim' kalıbı günlük ve yarı-resmî İngilizcede doğal takdir ifadesidir.",
+          "hintTextTr": "Övgü ve ekstra takdir tonunu koruyan cümleyi seçin.",
+          "cueStartMs": 5533,
+          "cueEndMs": 8325,
+          "options": [
+            { "id": "a", "text": "Clear slides, and you finished early—bonus points for respecting everyone's time!" },
+            { "id": "b", "text": "Please cancel my bonus points before the train arrives at platform two." },
+            { "id": "c", "text": "The window is open, so the bonus points are colder than yesterday." },
+            { "id": "d", "text": "I forgot my umbrella because the bonus points left the office." }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "clipId": "sf_scene_02_forest_project",
+      "clipTitle": "Fungis in a Forest",
+      "exercises": [
+        {
+          "type": "MEANING_CHOICE",
+          "exerciseId": "sf02_s1_meaning",
+          "targetKey": "expr:dilly-dally",
+          "targetLabel": "dilly-dally",
+          "targetMeaningTr": "oyalanmak / vakit kaybetmek",
+          "promptTr": "'We mustn’t dilly-dally when there’s so much nature to see!' cümlesinde 'dilly-dally' ne anlama gelir?",
+          "contextSentenceEn": "C’mon, team! We mustn’t dilly-dally when there’s so much nature to see!",
+          "contextSentenceTr": "Hadi ekip! Görecek bunca doğa varken oyalanmamalıyız!",
+          "highlightedTerm": "dilly-dally",
+          "explanationTr": "'dilly-dally' kararsız kalıp ağırdan almak, oyalanmak ve vakit kaybetmek anlamında kullanılan canlı bir fiildir.",
+          "hintTextTr": "Ellie ekibi hızlandırmaya çalışıyor; 'oyalanmamalıyız' mesajı veriyor.",
+          "cueStartMs": 450,
+          "cueEndMs": 4825,
+          "options": [
+            { "id": "a", "text": "Ağırdan almak, oyalanmak, vakit kaybetmek" },
+            { "id": "b", "text": "Çok hızlı koşarak öne geçmek" },
+            { "id": "c", "text": "Yüksek sesle tartışıp kavga etmek" },
+            { "id": "d", "text": "Sessizce not alıp defter kapatmak" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CLOZE_FILL",
+          "exerciseId": "sf02_s2_cloze",
+          "targetKey": "expr:class project",
+          "targetLabel": "class project",
+          "targetMeaningTr": "sınıf projesi",
+          "promptTr": "Kibar öneri cümlesindeki eksik ifadeyi doldurun.",
+          "contextSentenceEn": "I was thinking we should call our class project “Fungis in a Forest!”",
+          "contextSentenceTr": "Sınıf projemizin adını “Ormandaki Mantarlar” koysak diye düşünüyordum!",
+          "maskedSentenceEn": "I was thinking we should call our ______ “Fungis in a Forest!”",
+          "expectedAnswer": "class project",
+          "acceptedVariants": ["class projects"],
+          "wordBankOptions": ["class project", "bus ticket", "weather report", "dinner table"],
+          "explanationTr": "'I was thinking we should...' kalıbı fikri dayatmadan kibar öneri sunmak için kullanılır.",
+          "hintTextTr": "Türkçe karşılığı 'sınıf projesi' olan iki kelimelik isim tamlaması.",
+          "cueStartMs": 4825,
+          "cueEndMs": 9867
+        },
+        {
+          "type": "DICTATION",
+          "exerciseId": "sf02_s3_dictation",
+          "targetKey": "expr:get it",
+          "targetLabel": "Get it? Because we're a group of fun guys.",
+          "targetMeaningTr": "Anladınız mı? Çünkü biz eğlenceli tipleriz.",
+          "promptTr": "Repliği dinleyin ve tam cümleyi yazın (kısaltmalar kabul edilir).",
+          "contextSentenceEn": "Get it? Because we’re a group of fun guys.",
+          "contextSentenceTr": "Anladınız mı? Çünkü biz eğlenceli tipleriz.",
+          "expectedTranscriptEn": "Get it? Because we're a group of fun guys.",
+          "acceptedVariants": ["Get it because we are a group of fun guys"],
+          "explanationTr": "'we’re' ile 'we are' diktede eşdeğer kabul edilir; 'fun guys' ile 'fungi' arasındaki ses oyunu cümlenin kalbidir.",
+          "hintTextTr": "'Get it?' sorusuyla başlar ve 'fun guys' ile biter (9 kelime).",
+          "cueStartMs": 9867,
+          "cueEndMs": 12367
+        },
+        {
+          "type": "MINIMAL_PAIR",
+          "exerciseId": "sf02_s4_minimal_pair",
+          "targetKey": "pair:fun_guys_fungi",
+          "targetLabel": "fun guys vs fungi",
+          "targetMeaningTr": "eğlenceli tipler ↔ mantarlar (ses benzeşmesi)",
+          "promptTr": "Ellie'nin esprisinde 'Because we’re a group of ____' boşluğunda anlam olarak kastettiği ifade hangisidir?",
+          "contextSentenceEn": "Get it? Because we’re a group of fun guys.",
+          "contextSentenceTr": "Anladınız mı? Çünkü biz eğlenceli tipleriz.",
+          "contrastNoteTr": "'fungi' (/ˈfʌŋ.ɡaɪ/) ile 'fun guys' (/fʌn ɡaɪz/) konuşmada neredeyse aynı tınlar; bağlam doğru yazımı belirler.",
+          "explanationTr": "Sesteş / yakın sesli ifadeleri ayırmak için hem son /z/ sesine hem de 'a group of ...' bağlamına bakılır.",
+          "hintTextTr": "'eğlenceli tipler' anlamına gelen iki kelimelik ifadeyi seçin.",
+          "cueStartMs": 9867,
+          "cueEndMs": 12367,
+          "options": [
+            { "id": "a", "text": "fun guys", "phoneticHint": "/fʌn ɡaɪz/ — eğlenceli tipler" },
+            { "id": "b", "text": "fine guides", "phoneticHint": "/faɪn ɡaɪdz/ — iyi rehberler" },
+            { "id": "c", "text": "found eyes", "phoneticHint": "/faʊnd aɪz/ — bulunan gözler" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CONTEXT_TRANSFER",
+          "exerciseId": "sf02_s5_transfer",
+          "targetKey": "expr:i was thinking we should",
+          "targetLabel": "I was thinking we should...",
+          "targetMeaningTr": "... yapsak diye düşünüyordum (kibar öneri)",
+          "promptTr": "Arkadaş grubunuza cumartesi yürüyüşe erken başlamayı kibar ve doğal biçimde önermek istiyorsunuz. Hangisi doğru transferdir?",
+          "contextSentenceEn": "I was thinking we should start the hike early before it gets too hot.",
+          "contextSentenceTr": "Hava çok ısınmadan yürüyüşe erken başlasak diye düşünüyordum.",
+          "newSituationTr": "Yeni bağlam: Hafta sonu planında yumuşak öneri sunma",
+          "explanationTr": "'I was thinking we should + yalın fiil' kalıbı buyruk vermeden işbirlikçi öneri sunar.",
+          "hintTextTr": "Geçmiş sürekli zamanla yumuşatılmış kibar öneri yapısını seçin.",
+          "cueStartMs": 4825,
+          "cueEndMs": 9867,
+          "options": [
+            { "id": "a", "text": "I was thinking we should start the hike early before it gets too hot." },
+            { "id": "b", "text": "I was thinking we shoulded started the hike yesterday morning." },
+            { "id": "c", "text": "Mustn't hike the group early because project is a tree." },
+            { "id": "d", "text": "Get it? The bus stop is closed on Tuesday morning." }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "clipId": "sf_scene_03_wagtail",
+      "clipTitle": "Look at Her Go!",
+      "exercises": [
+        {
+          "type": "MEANING_CHOICE",
+          "exerciseId": "sf03_s1_meaning",
+          "targetKey": "expr:in distress",
+          "targetLabel": "in distress",
+          "targetMeaningTr": "zor / sıkıntılı / tehlikeli durumda",
+          "promptTr": "'And she’s in distress!' cümlesinde 'in distress' ifadesinin bağlamsal anlamı nedir?",
+          "contextSentenceEn": "Shush! That’s a yellow wagtail. And she’s in distress!",
+          "contextSentenceTr": "Şşt! Bu bir sarı kuyruksallayan. Ve zor durumda!",
+          "highlightedTerm": "in distress",
+          "explanationTr": "'in distress' bir canlı veya kişinin sıkıntıda, korku içinde ya da yardıma muhtaç durumda olduğunu anlatır.",
+          "hintTextTr": "Ellie kuşa yardım etmek için sesini alçaltıp 'sakin ol' diyor.",
+          "cueStartMs": 267,
+          "cueEndMs": 5058,
+          "options": [
+            { "id": "a", "text": "Sıkıntıda, tehlikede veya yardıma muhtaç durumda" },
+            { "id": "b", "text": "Yeni bir elbise giymiş ve çok rahat durumda" },
+            { "id": "c", "text": "Derin uykuda ve hiçbir şey duymuyor" },
+            { "id": "d", "text": "Yarışı birinci bitirdiği için kutlama yapıyor" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CLOZE_FILL",
+          "exerciseId": "sf03_s2_cloze",
+          "targetKey": "expr:look at her go",
+          "targetLabel": "Look at her go",
+          "targetMeaningTr": "Gidişine bak! / Nasıl da gidiyor!",
+          "promptTr": "Kuş hızla uçup gittiğinde Ellie'nin söylediği coşkulu kalıbı tamamlayın.",
+          "contextSentenceEn": "Oh! Look at her go!",
+          "contextSentenceTr": "Vay! Gidişine bak!",
+          "maskedSentenceEn": "Oh! ______!",
+          "expectedAnswer": "Look at her go",
+          "acceptedVariants": ["look at her go"],
+          "wordBankOptions": ["Look at her go", "Wait for the rain", "Close the door", "Take it back"],
+          "explanationTr": "'Look at [someone] go!' birinin hızına, enerjisine veya başarısına duyulan hayranlığı ifade eder.",
+          "hintTextTr": "'Look at ...' ile başlayan 4 kelimelik kalıp.",
+          "cueStartMs": 10392,
+          "cueEndMs": 12642
+        },
+        {
+          "type": "DICTATION",
+          "exerciseId": "sf03_s3_dictation",
+          "targetKey": "cue:sf_03_c3",
+          "targetLabel": "Oh! Look at her go!",
+          "targetMeaningTr": "Vay! Gidişine bak!",
+          "promptTr": "Kısa tepki cümlesini dinleyin ve duyduğunuz gibi yazın.",
+          "contextSentenceEn": "Oh! Look at her go!",
+          "contextSentenceTr": "Vay! Gidişine bak!",
+          "expectedTranscriptEn": "Oh! Look at her go!",
+          "acceptedVariants": ["Oh look at her go", "Look at her go"],
+          "explanationTr": "Kısa ünlem + 'Look at her go!' yapısında 'at her' hızlı konuşmada birleşik tınlayabilir.",
+          "hintTextTr": "5 kelime: O... L... a... h... g...",
+          "cueStartMs": 10392,
+          "cueEndMs": 12642
+        },
+        {
+          "type": "MINIMAL_PAIR",
+          "exerciseId": "sf03_s4_minimal_pair",
+          "targetKey": "pair:shush_rush",
+          "targetLabel": "shush /ʃʌʃ/ vs rush /rʌʃ/",
+          "targetMeaningTr": "şşt (sessiz ol) vs acele etmek",
+          "promptTr": "Kuşu ürkütmemek için sessizlik isteyen '____! That's a yellow wagtail.' açılış sözcüğü hangisidir?",
+          "contextSentenceEn": "Shush! That’s a yellow wagtail. And she’s in distress!",
+          "contextSentenceTr": "Şşt! Bu bir sarı kuyruksallayan. Ve zor durumda!",
+          "contrastNoteTr": "'shush' başındaki /ʃ/ (ş) sesiyle sessizlik ister; 'rush' başındaki /r/ sesiyle acele etmek anlamındadır.",
+          "explanationTr": "Başlangıç ünsüzü (/ʃ/ vs /r/ vs /b/) aynı -ush kafiyesinde anlamı tamamen değiştirir.",
+          "hintTextTr": "'Şşt' anlamına gelen /ʃʌʃ/ kelimesini seçin.",
+          "cueStartMs": 267,
+          "cueEndMs": 5058,
+          "options": [
+            { "id": "a", "text": "shush", "phoneticHint": "/ʃʌʃ/ — şşt, sessiz ol" },
+            { "id": "b", "text": "rush", "phoneticHint": "/rʌʃ/ — acele etmek" },
+            { "id": "c", "text": "brush", "phoneticHint": "/brʌʃ/ — fırça / fırçalamak" }
+          ],
+          "correctOptionId": "a"
+        },
+        {
+          "type": "CONTEXT_TRANSFER",
+          "exerciseId": "sf03_s5_transfer",
+          "targetKey": "expr:there there",
+          "targetLabel": "There, there",
+          "targetMeaningTr": "Sakin ol, geçecek (teselli kalıbı)",
+          "promptTr": "Küçük bir çocuk bisikletten düşüp ağlıyor. Sahnedeki 'There, there' teselli kalıbını yeni bağlamda doğru kullanan cümle hangisidir?",
+          "contextSentenceEn": "There, there, it’s just a small scratch—you’ll be fine in a minute.",
+          "contextSentenceTr": "Sakin ol, geçecek, sadece küçük bir sıyrık—bir dakikaya iyi olacaksın.",
+          "newSituationTr": "Yeni bağlam: Üzgün birini yumuşak sesle teselli etme",
+          "explanationTr": "'There, there' Türkçedeki 'tamam tamam, sakin ol, geçecek' tonunun birebir doğal karşılığıdır.",
+          "hintTextTr": "Yumuşak teselli ve güven veren ifadeyi seçin.",
+          "cueStartMs": 5350,
+          "cueEndMs": 8933,
+          "options": [
+            { "id": "a", "text": "There, there, it’s just a small scratch—you’ll be fine in a minute." },
+            { "id": "b", "text": "There, there is the train schedule for next December." },
+            { "id": "c", "text": "Please put the chairs there, there and lock the warehouse." },
+            { "id": "d", "text": "She ran in distress because the coffee tasted delicious." }
+          ],
+          "correctOptionId": "a"
+        }
+      ]
+    }
+  ]
+}

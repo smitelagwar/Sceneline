@@ -1,0 +1,342 @@
+<resources>
+    <string name="app_name">SceneLine</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_feed">Akış</string>
+    <string name="nav_today">Bugün</string>
+    <string name="nav_discover">Keşfet</string>
+    <string name="nav_library">Kütüphane</string>
+    <string name="nav_progress">İlerleme</string>
+
+    <!-- Today screen -->
+    <string name="today_header_subtitle">Sahne Odaklı İngilizce</string>
+    <string name="today_continue_cta">Devam Et</string>
+    <string name="today_start_cta">Sahneyi Aç</string>
+    <string name="today_offline_badge">Çevrimdışı Hazır</string>
+    <string name="today_pilot_scenes_title">Pilot Sahneler</string>
+    <string name="today_session_summary_title">Çalışma Özeti</string>
+    <string name="today_watched_clips_label">Çalışılan sahne</string>
+    <string name="today_completed_clips_label">Tamamlanan</string>
+    <string name="today_replays_label">Replik tekrarı</string>
+
+    <!-- Discover screen -->
+    <string name="discover_title">Keşfet</string>
+    <string name="discover_subtitle">Çevrimiçi ve çevrimdışı sahnelerden karışık seçki</string>
+    <string name="discover_search_placeholder">Sahne, replik veya ifade ara</string>
+    <string name="discover_filter_all">Tümü</string>
+    <string name="discover_filter_offline_only">Yalnız Çevrimdışı</string>
+    <string name="discover_shuffle_cta">Karıştır</string>
+    <string name="discover_shuffle_cd">Sahneleri yeniden karıştır</string>
+    <string name="discover_offline_notice">İnternet bağlantısı yok. Çevrimdışı sahneleri hemen açabilirsin.</string>
+    <string name="discover_badge_offline">Çevrimdışı</string>
+    <string name="discover_badge_online">Çevrimiçi</string>
+    <string name="discover_badge_requires_internet">İnternet gerekli</string>
+    <string name="discover_mixed_count_label">%1$d karışık sahne</string>
+    <string name="discover_offline_count_label">%1$d çevrimdışı sahne</string>
+    <string name="discover_empty_title">Eşleşen sahne bulunamadı</string>
+    <string name="discover_empty_body">Arama metnini temizleyin veya başka bir seviye filtresi seçin.</string>
+    <string name="discover_clear_filter">Filtreyi Temizle</string>
+
+    <!-- Library screen -->
+    <string name="library_title">Kütüphane</string>
+    <string name="library_offline_packs_title">Cihazdaki İzinli Paketler</string>
+    <string name="library_saved_cues_title">Kaydedilen Replikler</string>
+    <string name="library_saved_empty_title">Henüz kaydedilmiş replik yok</string>
+    <string name="library_saved_empty_body">Oynatıcıda herhangi bir repliğin yer imi düğmesine dokunarak burada toplayabilirsiniz.</string>
+    <string name="library_rights_section_title">Kaynak ve Lisans Kaydı</string>
+
+    <!-- Progress screen -->
+    <string name="progress_title">İlerleme</string>
+    <string name="progress_honest_note">Ölçülmemiş beceriler sıfır gösterilmez. Yalnızca gerçek dinleme ve tekrar kanıtları kaydedilir.</string>
+    <string name="progress_skill_listening">Sahne Dinleme</string>
+    <string name="progress_skill_dictation">Dikte</string>
+    <string name="progress_skill_production">Üretim ve Konuşma</string>
+    <string name="progress_skill_unmeasured">Ölçülmedi (Sonraki aşama)</string>
+    <string name="progress_recent_history">Son İzlenen Sahneler</string>
+    <string name="progress_no_history">Henüz bir sahne çalıştırmadınız. İlk sahneyi Bugün sekmesinden açabilirsiniz.</string>
+
+    <!-- Player screen -->
+    <string name="player_back_cd">Geri dön</string>
+    <string name="player_play_cd">Oynat</string>
+    <string name="player_pause_cd">Duraklat</string>
+    <string name="player_prev_cue_cd">Önceki replik</string>
+    <string name="player_next_cue_cd">Sonraki replik</string>
+    <string name="player_replay_cue">Repliği Tekrarla</string>
+    <string name="player_loop_cue">Replik Döngüsü</string>
+    <string name="player_loop_active">Döngü Açık</string>
+    <string name="player_speed_cd">Oynatma hızı</string>
+    <string name="player_sub_mode_both">EN + TR</string>
+    <string name="player_sub_mode_en">Yalnız EN</string>
+    <string name="player_sub_mode_off">Altyazısız</string>
+    <string name="player_transcript_title">Zaman Kodlu Replikler</string>
+    <string name="player_auto_follow_return">Aktif repliğe dön</string>
+    <string name="player_save_cue_cd">Repliği kaydet</string>
+    <string name="player_unsave_cue_cd">Kaydı kaldır</string>
+    <string name="player_info_rights_cd">Kaynak ve lisans bilgisi</string>
+    <string name="player_hidden_sub_hint">Önce altyazısız dinleyin. Altyazıyı açmak için yukarıdan EN veya EN + TR seçin.</string>
+    <string name="player_no_active_cue">Konuşma aralığı bekleniyor…</string>
+    <string name="player_loading_title">Sahne</string>
+    <string name="player_error_title">Medya oynatılamadı</string>
+    <string name="player_error_generic">Sahne yüklenemedi. Lütfen yeniden deneyin.</string>
+    <string name="player_error_retry">Yeniden Dene</string>
+    <string name="player_rights_sheet_title">Kaynak ve Hak Kaydı</string>
+    <string name="player_close">Kapat</string>
+    <string name="player_mark_completed">Sahne Tamamlandı</string>
+
+    <!-- Settings dialog / sheet -->
+    <string name="settings_title">Görünüm ve Oynatma</string>
+    <string name="settings_cd">Ayarlar</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_default_speed">Varsayılan Oynatma Hızı</string>
+    <string name="settings_reduced_motion">Hareketi Azalt</string>
+    <string name="settings_reduced_motion_desc">Logo ve geçiş animasyonlarını sadeleştirir</string>
+    <string name="settings_default_subtitles">Başlangıç Altyazısı</string>
+
+    <!-- A2 Lexicon, Dictionary & Self-Report Review -->
+    <string name="library_tab_dictionary">Sözlük</string>
+    <string name="library_tab_words">Kelimelerim</string>
+    <string name="library_tab_cues">Replikler</string>
+    <string name="dictionary_search_placeholder">İngilizce veya Türkçe kelime/kalıp ara</string>
+    <string name="dictionary_empty_title">Eşleşen kayıt bulunamadı</string>
+    <string name="dictionary_empty_body">Farklı bir yazım deneyin veya seviye filtresini Tümü olarak seçin.</string>
+    <string name="library_words_empty_title">Henüz kaydedilmiş kelime yok</string>
+    <string name="library_words_empty_body">Sahne altyazısındaki herhangi bir kelimeye ya da sözlük kaydına dokunarak kelimelerinizi burada toplayabilirsiniz.</string>
+    <string name="lexicon_components_title">Kalıp Kırılımı</string>
+    <string name="lexicon_alternatives_title">Diğer Anlamlar</string>
+    <string name="lexicon_examples_title">Örnek Cümleler</string>
+    <string name="lexicon_save_cta">Kelimelere Kaydet</string>
+    <string name="lexicon_saved_label">Kaydedildi</string>
+    <string name="lexicon_replay_scene">Repliği Dinle</string>
+    <string name="lexicon_inspect_single_word">Yalnız bu kelimeyi incele</string>
+    <string name="review_quick_title">Hızlı Tekrar</string>
+    <string name="review_reveal_cta">Anlamı Göster</string>
+    <string name="review_needs_repeat">Tekrar Et</string>
+    <string name="review_remembered">Hatırladım</string>
+    <string name="review_self_report_note">Öz beyan tekrarı · Ölçülmüş sınav becerisinden ayrı tutulur.</string>
+    <string name="progress_skill_vocabulary">Kaydedilen Kelimeler</string>
+
+    <!-- A3 Online YouTube Official IFrame Adapter -->
+    <string name="discover_source_offline">Çevrimdışı Sahneler</string>
+    <string name="discover_source_youtube">YouTube (Çevrimiçi)</string>
+    <string name="discover_youtube_section_note">Resmî YouTube oynatıcısı · Yalnızca çevrimiçi, cihaza indirilmez</string>
+    <string name="youtube_online_badge">Yalnızca Çevrimiçi · %1$s</string>
+    <string name="youtube_offline_status_badge">İnternet yok · Yalnızca çevrimiçi</string>
+    <string name="youtube_open_external_cd">Videoyu YouTube uygulamasında veya tarayıcıda aç</string>
+    <string name="youtube_open_external_cta">YouTube\'da Aç</string>
+    <string name="youtube_open_external_short">YouTube\'da Aç</string>
+    <string name="youtube_segment_range_label">Kesit %1$ds–%2$ds</string>
+    <string name="youtube_load_error_title">YouTube referansı yüklenemedi</string>
+    <string name="youtube_load_error_body">Referans kaydı okunamadı veya geçersiz video kimliği içeriyor.</string>
+    <string name="youtube_licensed_transcript_header">Ayrı Lisanslı Transkript (YouTube\'dan Çekilmedi)</string>
+    <string name="youtube_reference_only_header">Referans Modu · Harici Transkript Yok</string>
+    <string name="youtube_licensed_cues_section_title">Lisanslı Replikler (Kelimeye Dokunun)</string>
+    <string name="youtube_listening_tips_title">Dinleme Rehberi</string>
+    <string name="youtube_focus_vocab_title">Çevrimdışı Sözlükte Hedef İfadeler</string>
+    <string name="youtube_open_offline_twin_cta">Bu sahneyi çevrimdışı Media3 oynatıcıda aç</string>
+    <string name="youtube_return_offline_scenes_cta">Çevrimdışı lisanslı sahnelere dön</string>
+    <string name="youtube_badge_licensed_transcript">CC BY Transkript</string>
+    <string name="youtube_badge_reference_only">Referans + Kılavuz</string>
+
+    <!-- A4 5-Stage Active Learning Lesson & FSRS-6 Spaced Repetition -->
+    <string name="player_start_lesson_short">5 Aşama</string>
+    <string name="today_lesson_cta">5 Aşama</string>
+    <string name="today_fsrs_title">Akıllı Tekrar (FSRS-6)</string>
+    <string name="today_fsrs_due_subtitle">Vadesi gelen %1$d beceri kartı öncelikli olarak bekliyor.</string>
+    <string name="today_fsrs_caught_up_subtitle">Vadesi gelen tekrar yok · %1$d kart FSRS-6 ile planlandı.</string>
+    <string name="today_fsrs_empty_subtitle">İlk 5 aşamalı sahne dersini tamamladığınızda tekrar kuyruğu oluşur.</string>
+
+    <string name="progress_measured_section_title">Ölçülmüş Beceri Kanıtı</string>
+    <string name="progress_exposure_section_title">Sahne İzleme ve Öz Beyan (Ayrı)</string>
+    <string name="progress_skill_unmeasured_honest">Henüz ölçülmedi · 5 aşamalı dersle ölçülür</string>
+    <string name="progress_fsrs_cta_due">Akıllı Tekrara Başla (%1$d vadesi geldi)</string>
+    <string name="progress_fsrs_cta_default">FSRS-6 Tekrar Kuyruğunu Aç</string>
+
+    <string name="lesson_title_default">Sahne Dersi</string>
+    <string name="lesson_subtitle_5stage">5 Aşamalı Aktif Öğrenme · Çevrimdışı</string>
+    <string name="lesson_error_title">Ders yüklenemedi</string>
+    <string name="lesson_audio_play_normal">Repliği Dinle</string>
+    <string name="lesson_audio_playing">Çalıyor…</string>
+    <string name="lesson_cloze_input_label">Eksik ifade</string>
+    <string name="lesson_cloze_input_placeholder">Boşluğa gelecek İngilizce ifadeyi yazın</string>
+    <string name="lesson_word_bank_hint">İsterseniz yazın veya aşağıdan seçin:</string>
+    <string name="lesson_dictation_instruction">Önce sahne sesini dinleyin, ardından duyduğunuz repliği yazın. Kısaltmalar ve noktalama adil değerlendirilir.</string>
+    <string name="lesson_dictation_input_label">Duyduğunuz cümle (İngilizce)</string>
+    <string name="lesson_dictation_input_placeholder">Örn. Come on, guys...</string>
+    <string name="lesson_show_hint">İpucu Göster</string>
+    <string name="lesson_show_second_hint">Baş Harf İpucunu Göster</string>
+    <string name="lesson_hint_fsrs_cap_note">İpucu kullanılırsa FSRS puanı en fazla Zor olarak kaydedilir.</string>
+    <string name="lesson_check_answer_cta">Yanıtı Kontrol Et</string>
+    <string name="lesson_next_stage_cta">Sonraki Aşama</string>
+    <string name="lesson_finish_cta">Dersi Tamamla</string>
+    <string name="lesson_feedback_correct">Doğru</string>
+    <string name="lesson_feedback_incorrect">Tekrar Gerekiyor</string>
+    <string name="lesson_complete_title">5 Aşamalı Ders Tamamlandı</string>
+    <string name="lesson_complete_honest_note">Her aşama kendi beceri eksenine kaydedildi ve FSRS-6 ile bir sonraki tekrar zamanı hesaplandı.</string>
+    <string name="lesson_complete_breakdown_title">Beceri ve FSRS-6 Özeti</string>
+    <string name="lesson_complete_go_review_cta">FSRS-6 Tekrar Kuyruğunu Aç</string>
+    <string name="lesson_complete_restart_cta">Dersi Tekrarla</string>
+    <string name="lesson_complete_done_cta">Kapat</string>
+
+    <string name="fsrs_review_title">Akıllı Tekrar (FSRS-6)</string>
+    <string name="fsrs_queue_subtitle">Önce gecikenler ve unutma riski yüksek hedefler</string>
+    <string name="fsrs_early_practice_subtitle">Erken pratik modu · Vadesi gelmeden pekiştirme</string>
+    <string name="fsrs_open_source_lesson">Kaynak Sahne Dersini Aç</string>
+    <string name="fsrs_caught_up_title">Bugün vadesi gelen tekrar yok</string>
+    <string name="fsrs_caught_up_body">Toplam %1$d hedef FSRS-6 algoritmasıyla planlandı. İsterseniz erken pratik yapabilirsiniz.</string>
+    <string name="fsrs_no_cards_title">Henüz FSRS tekrar kartı yok</string>
+    <string name="fsrs_no_cards_body">Herhangi bir sahnede 5 aşamalı dersi tamamladığınızda gerçek beceri kanıtlarınız burada zamanlanır.</string>
+    <string name="fsrs_early_practice_cta">Erken Pratik Başlat</string>
+    <string name="fsrs_session_done_title">Tekrar oturumu tamamlandı</string>
+    <string name="fsrs_session_done_body">%1$d kart değerlendirildi (%2$d hatırlandı). Yeni aralıklar FSRS-6 ile kaydedildi.</string>
+
+    <!-- A5 Multi-Source Content Packs & Integrity -->
+    <string name="pack_verify_integrity_cta">SHA-256 Bütünlüğünü Doğrula</string>
+    <string name="pack_verifying_label">Doğrulanıyor…</string>
+    <string name="pack_audit_healthy">%1$d/%2$d dosya SHA-256 doğrulandı</string>
+    <string name="pack_audit_failed">Bütünlük uyuşmazlığı: %1$d dosya</string>
+    <string name="pack_wifi_only_label">Yalnız Wi-Fi ile paket indir</string>
+    <string name="pack_wifi_only_desc">Mobil veride otomatik paket indirmeyi engeller</string>
+    <string name="pack_storage_quota_label">Yerel depolama kullanımı: %1$s / %2$d MB</string>
+    <string name="pack_sources_title">Doğrulanmış Açık Lisans Kaynakları</string>
+
+    <!-- A6 Shadowing Studio, Waveform & Optional On-Device ASR -->
+    <string name="player_open_shadowing_cd">Gölgeleme Stüdyosunu Aç</string>
+    <string name="shadowing_title">Gölgeleme Stüdyosu</string>
+    <string name="shadowing_error_title">Gölgeleme stüdyosu açılamadı</string>
+    <string name="shadowing_passive_title">Pasif Gölgeleme Modu</string>
+    <string name="shadowing_passive_body">Mikrofon izni verilmediği veya kaldırıldığı için kayıt kapalı. Referans repliği dinleyip yüksek sesle tekrar ederek öz değerlendirme yapabilirsiniz.</string>
+    <string name="shadowing_request_permission_cta">Mikrofon İzni Ver</string>
+    <string name="shadowing_toggle_tr_cd">Türkçe çeviriyi göster veya gizle</string>
+    <string name="shadowing_timing_word_verified">Doğrulanmış kelime zamanlaması</string>
+    <string name="shadowing_timing_cue_only">Replik zamanlaması (SRT)</string>
+    <string name="shadowing_track_reference">Referans Sahne</string>
+    <string name="shadowing_track_user">Senin Kaydın</string>
+    <string name="shadowing_reference_waveform_fallback">Referans ses zaman çizelgesi hazır (repliği dinlemek için dokunun).</string>
+    <string name="shadowing_user_waveform_empty">Henüz kayıt yok. Referansı dinleyin, ardından mikrofona dokunup repliği söyleyin.</string>
+    <string name="shadowing_pacing_detail">Algılanan iç duraklama: %1$d · Nesnel süre ölçümüdür, telaffuz puanı değildir.</string>
+    <string name="shadowing_ref_normal_cta">1.0×</string>
+    <string name="shadowing_ref_slow_cta">0.75×</string>
+    <string name="shadowing_start_record_cd">Ses kaydını başlat</string>
+    <string name="shadowing_stop_record_cd">Ses kaydını durdur</string>
+    <string name="shadowing_play_mine_cta">Benim Sesim</string>
+    <string name="shadowing_ab_compare_cta">A → B Kıyasla</string>
+    <string name="shadowing_delete_recording_cd">Bu kaydı sil</string>
+    <string name="shadowing_delete_all_cd">Tüm gölgeleme kayıtlarını sil</string>
+    <string name="shadowing_self_eval_title">Gölgeleme Öz Değerlendirmesi</string>
+    <string name="shadowing_self_eval_honest_note">Sahte telaffuz yüzdesi üretilmez. Kendi sesinizi referansla kıyaslayıp dürüstçe işaretleyin.</string>
+    <string name="shadowing_eval_again">Tekrar Gerekli</string>
+    <string name="shadowing_eval_close">Ritim Yakın</string>
+    <string name="shadowing_eval_natural">Doğal ve Akıcı</string>
+    <string name="shadowing_asr_title">İsteğe Bağlı Yerel Konuşma Tanıma</string>
+    <string name="shadowing_asr_honest_disclaimer">Tamamen isteğe bağlı ve çevrimdışıdır. Çıktı yalnızca kelime metni eşleşmesidir; telaffuz puanı yerine geçmez.</string>
+    <string name="shadowing_asr_run_cta">Cihaz İçi Metin Kontrolü Başlat</string>
+    <string name="shadowing_asr_stop_cta">Dinlemeyi Durdur</string>
+    <string name="shadowing_asr_unavailable_note">Bu cihazda çevrimdışı konuşma tanıma paketi yok. Gölgeleme stüdyosu modelsiz tam çalışır.</string>
+    <string name="shadowing_privacy_footer">Ses kayıtları yalnızca bu cihazda özel klasörde tutulur, hiçbir sunucuya gönderilmez, 24 saat sonra otomatik temizlenir ve tek dokunuşla silinebilir.</string>
+    <string name="progress_skill_shadowing_self">Gölgeleme (Öz Değerlendirme)</string>
+    <string name="progress_shadowing_empty">Henüz gölgeleme kaydı yok</string>
+    <string name="progress_shadowing_count">%1$d öz değerlendirme (sınav yüzdesinden ayrı)</string>
+
+    <!-- A7: Personal Coverage, Pre-Clip Deck, Advanced Stats, Storage, SAF Export & Attributions -->
+    <string name="pre_clip_deck_title">Klip Öncesi Deste</string>
+    <string name="pre_clip_deck_empty">Bu sahnede sözlükle eşleşen yeni içerik kelimesi bulunamadı.</string>
+    <string name="pre_clip_start_scene">Sahneyi Aç</string>
+    <string name="pre_clip_save_cd">Kelimeyi kaydet</string>
+    <string name="pre_clip_saved_cd">Kaydedildi</string>
+    <string name="progress_weekly_chart_title">Son 7 Gün Ölçülmüş Çalışma</string>
+    <string name="progress_weekly_chart_empty">Son 7 günde henüz ölçülmüş ders veya FSRS tekrarı yapılmadı.</string>
+    <string name="progress_coverage_title">Kişisel Katalog Kapsaması</string>
+    <string name="settings_storage_title">Depolama ve İndirme Politikası</string>
+    <string name="settings_wifi_only_label">Yalnızca Wi-Fi ile indir</string>
+    <string name="settings_wifi_only_desc">Ek içerik paketleri ve isteğe bağlı yerel ASR ağırlıkları için mobil veriyi korur.</string>
+    <string name="settings_quota_label">Yerel medya kotası</string>
+    <string name="settings_clear_recordings_cta">Gölgeleme Kayıtlarını Temizle</string>
+    <string name="settings_export_title">Yerel İlerleme Dışa Aktarma</string>
+    <string name="settings_export_desc">Yalnızca öğrenme geçmişinizi ve kelime kimliklerinizi JSON olarak cihazınıza kaydeder; medya, altyazı veya ses kaydı içermez.</string>
+    <string name="settings_export_cta">İlerlemeyi JSON Olarak Dışa Aktar</string>
+    <string name="settings_attributions_title">Haklar, Gizlilik ve Açık Kaynak</string>
+    <string name="settings_attributions_cta">Lisans ve Gizlilik Bildirimlerini Gör</string>
+
+    <!-- Sequential Scene Feed ("Sahne Akışı") -->
+    <string name="feed_title">Sahne Akışı</string>
+    <string name="feed_online_subtitle">Çevrimiçi · %1$d tam altyazılı sahne</string>
+    <string name="feed_load_error_title">Sahne akışı yüklenemedi</string>
+    <string name="feed_load_error_body">Sahne listesi okunamadı. Lütfen yeniden deneyin.</string>
+    <string name="feed_queue_cd">Sahne listesini aç</string>
+    <string name="feed_queue_sheet_title">Seçilmiş Sahne Kuyruğu (%1$d)</string>
+    <string name="feed_queue_sheet_subtitle">Doğrulanmış açık sahneler · Tam zaman kodlu EN + TR altyazılı</string>
+    <string name="feed_filter_all_count">Tümü (%1$d)</string>
+    <string name="feed_prev_scene_cta">Önceki</string>
+    <string name="feed_replay_scene_cd">Sahneyi baştan oynat</string>
+    <string name="feed_next_scene_cta">Sonraki</string>
+    <string name="feed_random_scene_cta">Rastgele</string>
+    <string name="feed_random_scene_cd">Rastgele sahne aç</string>
+    <string name="feed_loop_toggle">Döngü</string>
+    <string name="feed_auto_next_toggle">Oto-Geçiş</string>
+    <string name="feed_open_offline_twin_short">Çevrimdışı Aç</string>
+    <string name="feed_full_transcript_title">Tam Altyazı (%1$d replik · Kelimeye dokunun)</string>
+    <string name="feed_cue_hidden_tap_to_seek">Altyazı gizli · Bu zamana atlamak için dokunun</string>
+    <string name="feed_active_cue_live_label">Canlı Replik · %1$s</string>
+    <string name="feed_active_cue_preview_label">İlk Replik · %1$s</string>
+    <string name="feed_play_cd">Oynat</string>
+    <string name="feed_pause_cd">Duraklat</string>
+    <string name="feed_rewind_3s_cd">3 saniye geri sar</string>
+    <string name="feed_forward_3s_cd">3 saniye ileri sar</string>
+    <string name="feed_prev_cue_cd">Önceki cümleye git</string>
+    <string name="feed_next_cue_cd">Sonraki cümleye git</string>
+    <string name="feed_prev_cue_toast">Önceki replik</string>
+    <string name="feed_next_cue_toast">Sonraki replik</string>
+    <string name="feed_fullscreen_enter_cd">Tam ekrana geç</string>
+    <string name="feed_fullscreen_exit_cd">Tam ekrandan çık</string>
+    <string name="feed_tap_controls_cd">Oynatıcı kontrollerini göster veya gizle</string>
+    <string name="feed_captions_menu_cd">Altyazı seçenekleri</string>
+    <string name="feed_more_settings_cd">Oynatıcı ayarları</string>
+    <string name="feed_lock_screen_cd">Ekranı kilitle</string>
+    <string name="feed_unlock_screen_cta">Ekran Kilitli · Açmak için dokun</string>
+    <string name="feed_subtitles_sheet_title">Altyazı Seçenekleri</string>
+    <string name="feed_subtitles_mode_section">Altyazı Dili</string>
+    <string name="feed_subtitles_mode_en_tr">İngilizce + Türkçe</string>
+    <string name="feed_subtitles_mode_en_only">Sadece İngilizce</string>
+    <string name="feed_subtitles_mode_off">Altyazı Kapalı</string>
+    <string name="feed_subtitles_size_section">Yazı Boyutu</string>
+    <string name="feed_subtitles_size_small">Küçük</string>
+    <string name="feed_subtitles_size_medium">Orta</string>
+    <string name="feed_subtitles_size_large">Büyük</string>
+    <string name="feed_subtitles_style_section">Arka Plan Stili</string>
+    <string name="feed_subtitles_style_cinema">Sinema</string>
+    <string name="feed_subtitles_style_high_contrast">Yüksek Kontrast</string>
+    <string name="feed_subtitles_style_minimal">Minimal</string>
+    <string name="feed_settings_sheet_title">Oynatıcı Ayarları</string>
+    <string name="feed_settings_quality_section">Görüntü Kalitesi</string>
+    <string name="feed_settings_quality_active">Aktif akış: %1$s</string>
+    <string name="feed_settings_quality_abr_note">Çözünürlük tercihi ağ hızınıza ve ekran boyutuna göre uyarlamalı olarak uygulanır.</string>
+    <string name="feed_settings_speed_section">Oynatma Hızı</string>
+    <string name="feed_settings_audio_label">Ses</string>
+    <string name="feed_settings_audio_on">Açık</string>
+    <string name="feed_settings_audio_muted">Sessiz</string>
+    <string name="feed_settings_loop_label">Bu Sahneyi Döngüye Al</string>
+    <string name="feed_settings_auto_next_label">Sahne Bitince Sonrakine Geç</string>
+    <string name="feed_settings_lock_label">Ekran Kilidi (Dokunmayı Kilitle)</string>
+    <string name="feed_cue_counter_label">Replik %1$d/%2$d</string>
+    <string name="feed_clip_duration_sec">%1$d sn</string>
+    <string name="feed_next_cue_short">Sonraki</string>
+    <string name="feed_up_next_label">Sıradaki sahne · %1$d sn</string>
+    <string name="feed_up_next_cancel">İptal</string>
+    <string name="feed_up_next_play_now">Şimdi Geç</string>
+    <string name="feed_up_next_locked_label">Sıradaki sahneye geçiliyor · %1$d sn</string>
+    <string name="feed_gesture_brightness_label">Parlaklık</string>
+    <string name="feed_gesture_volume_label">Ses</string>
+    <string name="feed_speed_boost_pill">1.5× Hızlı</string>
+    <string name="feed_settings_auto_next_desc">Bittikten 3 sn sonra sıradakine geçer (iptal edilebilir)</string>
+    <string name="feed_queue_search_placeholder">Film veya sahne ara (ör. Harry Potter, LOTR, B2)</string>
+    <string name="feed_queue_search_clear_cd">Aramayı temizle</string>
+    <string name="feed_queue_empty_search">Aramanızla eşleşen sahne bulunamadı.</string>
+    <string name="feed_queue_focus_vocab_count">%1$d odak kelime</string>
+    <string name="feed_focus_vocab_header">Odak Kelimeler (Sözlük için dokun)</string>
+    <string name="feed_focus_vocab_tap_hint">Sözlükte aç</string>
+    <string name="close_cd">Kapat</string>
+    <string name="launch_intro_cd">SceneLine açılıyor</string>
+</resources>

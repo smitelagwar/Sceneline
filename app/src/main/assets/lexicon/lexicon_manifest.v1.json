@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/smitelagwar/english",
+  "sourceCommit": "3c5c4c5483415b7ab65bc22c477b20b42cbf2b94",
+  "sourceJsonSha256": "d8dfb5ffe9846e967949483dc67ec0514bcaa78d0e9559186583e987b6056343",
+  "sourceBuiltAt": "2026-12-08T19:03:19.652Z",
+  "convertedAt": "2026-12-10T15:32:50.718010+00:00",
+  "dbAssetPath": "lexicon/sceneline_lexicon.v1.db",
+  "dbSha256": "497f9d5a5c449c27b9e7585435aa7242dae8326088aa08d38fbd8de863655dc7",
+  "dbBytes": 13770752,
+  "roomIdentityHash": "baada70a8bec8038f338713f046f75d4",
+  "licenseStatus": "OWNER_AUTHORIZED_FIRST_PARTY",
+  "licenseNote": "Owner-permitted adaptation of smitelagwar/english lexicon and algorithms; no third-party copyrighted dictionary packs or web runtime libraries included.",
+  "totalEntries": 9452,
+  "uniqueIds": 9452,
+  "totalExamples": 32768,
+  "totalExpressions": 2012,
+  "curatedExpressionsParsed": 1313,
+  "totalSupplemental": 927,
+  "trackCounts": {
+    "A1": 1166,
+    "A2": 1238,
+    "B1": 2134,
+    "B2": 2417,
+    "C1": 913,
+    "C2": 873,
+    "PV": 240,
+    "GK": 115,
+    "ED": 356
+  }
+}
