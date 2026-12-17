@@ -35,13 +35,18 @@ abstract class SceneCatalogDatabase : RoomDatabase() {
             "sceneline_catalog_v3.db",
             "sceneline_catalog_v4.db",
             "sceneline_catalog_v5.db",
+            "sceneline_catalog_v6.db",
+            "sceneline_catalog_v7.db",
+            "sceneline_catalog_v8.db",
+            "sceneline_catalog_v9.db",
+            "sceneline_catalog_v10.db",
         )
-        const val DATABASE_NAME = "sceneline_catalog_v6.db"
-        const val ASSET_PATH = "catalog/sceneline_catalog.v6.db"
+        const val DATABASE_NAME = "sceneline_catalog_v11.db"
+        const val ASSET_PATH = "catalog/sceneline_catalog.v11.db"
 
         fun create(context: Context): SceneCatalogDatabase {
             val appContext = context.applicationContext
-            // Clean up legacy read-only v1..v5 asset caches on upgrade (zero user data lives here).
+            // Clean up legacy read-only v1..v10 asset caches on upgrade (zero user data lives here).
             for (legacyName in LEGACY_DATABASE_NAMES) {
                 runCatching {
                     val legacyFile = appContext.getDatabasePath(legacyName)

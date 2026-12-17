@@ -59,7 +59,21 @@
 11. **Yatay Modda / Tam Ekranda Sol Gezinme Çubuğu (`NavigationRail`), Beyaz Durum Çubuğu ve Video Kırpılması (`T-33`):**
     - `Kalıplar` ekranı telefon veya tablette yataya çevrildiğinde ya da Tam Ekran açıldığında sol tarafta beyaz `Akış / Kalıplar / Keşfet / Kütüphane / İlerleme` çubuğu (`NavigationRail`), üstte beyaz durum çubuğu, kırpılmış video veya alttan sızan bir sonraki sayfa **ASLA görünmeyecek**. Hem telefonlarda hem tabletlerde tam ekran YouTube × Reels × Story sinema deneyimi (otomatik gizlenen şeffaf üst HUD, temiz altyazı, 2D kaydırma ve tek dokunuşla Tam Ekrandan Çık) sağlanacak; dikey modda da üst durum çubuğu beyaz şerit bırakmadan obsidyen arka planla bütünleşecek.
 12. **Ekrana Saçılmış Çok Fazla Ayrı Tuş (`T-33`):**
-    - `Kalıplar` ekranında gereksiz çok sayıda dağınık düğme tutulmayacak; tüm ikincil seçenekler (Hız `0.5×–2.0×`, Altyazı, Sıralı/Karışık düzen, Oto Geçiş, Döngü, Ses, Sonraki Kalıp) tek bir sade kontrol panelinde toplanacak, ekranda yalnızca temel tuşlar (`Tekrarla`, `Tam Ekran`, `Ayarlar`) kalacak ve basılı tutarak TikTok tarzı **`2× Hızlı`** oynatma sunulacak.
+    - `Flicks` ekranında gereksiz çok sayıda dağınık düğme tutulmayacak; tüm ikincil seçenekler (Hız `0.5×–2.0×`, Altyazı, Sıralı/Karışık düzen, Oto Geçiş, Döngü, Ses, Sonraki Kalıp) tek bir sade kontrol panelinde toplanacak, ekranda yalnızca temel tuşlar (`Tekrarla`, `Tam Ekran`, `Ayarlar`) kalacak ve basılı tutarak TikTok tarzı **`2× Hızlı`** oynatma sunulacak.
+13. **Flicks'te Kaydırma Anında Bekleme, Yükleme Çarkı Flaşı ve Önbellek Bozulması (`T-35` — KALICI KİLİT):**
+    - `Flicks` ekranında yatay Story veya dikey Reels kaydırırken `WebView`'in pager içine gömülüp her kaydırmada sökülmesi/duraklatılması, geçişlerde gereksiz yükleme çarkı (`CircularProgressIndicator`) flaşı çıkması veya yeni video/kalıp eklendikçe ağa uyarlanabilir 2D ön-yükleme (`Story+1`, `Pattern+1 Story 1`, `Story+2`, `Pattern+1 Story 2` vb.) hızının bozulması **KESİNLİKLE YASAK**. Oynatıcı her zaman `Layer 0`'da canlı kalacak, geçişler `currentPage` anında sıcak slota devredilecek ve yeni eklenen her video/özellik bu hız kilidini koruyacak.
+14. **Flicks'te Altyazının Videodan Kopuk En Alt Kenara Atılması (`T-40`):**
+    - `Flicks` ekranında İngilizce + Türkçe altyazı videodan uzaklaşıp ekranın en altına atılmayacak (göz hem videoya hem en alta gidip öğrenme akışını kaçırır). Altyazı her zaman YouTube/film/Netflix doğallığıyla doğrudan **video çerçevesinin alt kenarına / içine** yumuşak sinema gölgesiyle oturacak (`FlicksStageGeometry`: `16:9` videoda alt kenara bitişik, `9:16` dikey Shorts ve yatay tam ekranda videonun doğal alt üçte birinde).
+15. **Hata 150 / 101 / 100 Kısıtlı Videolarda Kullanıcıyı Hata Ekranında Kilitlemek (`T-40`):**
+    - Gömülü oynatma kısıtlı (`Error 150`/`101`) veya silinmiş (`Error 100`) bir video denk geldiğinde kullanıcıyı hata ekranında kilitlemek **YASAK**. Katalog derlemesinde `/embed/` oynanabilirliği doğrulanır; çalışma zamanında bile kısıtlı video çıkarsa `ContextChainViewModel` bozuk `videoId`'yi anında karantinaya alıp temiz yedek sahneye/sonraki klibe otomatik geçer.
+16. **Uygulama Açılınca Doğrudan Video Başlaması ve Gereksiz Yazılarla Dolu Anasayfa (`T-41`):**
+    - Uygulama açıldığında doğrudan otomatik video oynatmak **ASLA istenmiyor**. Açılış her zaman sessiz, görsel odaklı ve Netflix kalitesinde sade bir **`Anasayfa`** (`HomeRoute`) ile başlayacak; kullanıcı bir sahneye, kalıba veya moda dokunmadan video/WebView oynatımı başlamayacak.
+    - `Anasayfa` üzerinde uzun açıklamalar, gereksiz detay metinleri, `"YouTube"` kaynak etiketleri, ham zaman damgaları veya ölçülmemiş `0%` çubukları **ASLA bulunmayacak**; her kart ve şerit sade, görsel ve tek bakışta anlaşılır olacak.
+17. **`Sahne Testi`'nde Altyazı, Türkçe Özet Şık, "Kilit İfade" / İpucu Kutusu, Süre Sınırı ve Dağınık Butonlar (`T-45` — KESİN KIRMIZI ÇİZGİ):**
+    - `Sahne Testi`'nde video üstünde veya altında **ASLA altyazı, ipucu (`İpucu`/`Altyazı` tuşu), "Kilit İfade" / açıklama kutusu, spoiler sahne başlığı veya `%0` rozeti olmayacak**.
+    - Seçenekler (`A`, `B`, `C`) Türkçe özet değil, her zaman **doğal İngilizce diyalog cümleleri (`textEn`)** olacak.
+    - Sistem **süresiz** çalışacak (geri sayım, süre sınırı veya cevap sonrası zorunlu otomatik geçiş **ASLA olmayacak**).
+    - Tüm ikincil ayarlar (Hız, Ses, Karıştır, Sahne Listesi/Filtre, İlerleme özeti) YouTube gibi tek bir **`⋮` üç nokta menüsüne** toplanacak; **yatay tam ekranda** video saf tam ekran oynayıp **bittikten sonra** 3 İngilizce seçenek süresiz olarak ekrana gelecek (`Tekrar İzle` + `Sonraki Sahne`).
 
 ---
 
@@ -84,3 +98,5 @@
    - Kullanıcının daha önce açıkça reddettiği bir görsel öğeyi, hatayı veya davranışı unutarak tekrar üretmek **KESİNLİKLE İSTENMİYOR**.
 4. **Gereksiz Onay Soruları ve Laf Kalabalığı:**
    - `"Devam"` protokolünde gereksiz "sıradaki aşamaya geçeyim mi?" soruları sormak, konuyu uzatmak veya gereksiz teknik jargona boğmak **istenmiyor**.
+5. **YouTube'dan Olduğu Gibi İzlenen Flicks Klipleri İçin Telif Konusunu Açmak (`T-38` — KESİN KIRMIZI ÇİZGİ):**
+   - `Flicks` hiçbir video veya ses dosyası indirmez; amacı YouTube'daki sahneleri resmî IFrame oynatıcı üzerinden olduğu gibi izlemektir. Kullanıcı bu konuda telif bahanesi/uyarısı/dersi duymayı **KESİNLİKLE İSTEMİYOR** — bir daha telif konusu açılmayacak, popüler filmler/diziler/animasyonlar doğrudan doğrulanmış canlı YouTube videoları ve senkron EN+TR altyazılarla eklenecek.

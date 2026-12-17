@@ -300,6 +300,31 @@ interface SceneCatalogDao {
     )
     suspend fun countSearchQueueFtsByCefr(ftsQuery: String, cefr: String): Int
 
+    @Query(
+        """
+        SELECT referenceId, sortOrder, videoId, title, subtitleTr, channelName, cefrEstimate,
+               startSeconds, endSeconds, accent, topic, cueCount, focusVocabCount, hasLicensedTranscript
+        FROM catalog_scenes
+        WHERE watchUrl LIKE '%/shorts/%'
+        ORDER BY sortOrder ASC
+        LIMIT :limit
+        """,
+    )
+    suspend fun getVerticalShortsShowcase(limit: Int = 78): List<CatalogQueueRow>
+
+    @Query(
+        """
+        SELECT referenceId, sortOrder, videoId, title, subtitleTr, channelName, cefrEstimate,
+               startSeconds, endSeconds, accent, topic, cueCount, focusVocabCount, hasLicensedTranscript
+        FROM catalog_scenes
+        WHERE (referenceId LIKE 'yt_bb_%' OR referenceId LIKE 'yt_bb2_%' OR referenceId LIKE 'yt_flk_%')
+          AND watchUrl NOT LIKE '%/shorts/%'
+        ORDER BY sortOrder ASC
+        LIMIT :limit
+        """,
+    )
+    suspend fun getBlockbusterShowcase(limit: Int = 260): List<CatalogQueueRow>
+
     // --- Full Scan Helpers (compatibility / verification tests only) ---
 
     @Query("SELECT * FROM catalog_scenes ORDER BY sortOrder ASC")

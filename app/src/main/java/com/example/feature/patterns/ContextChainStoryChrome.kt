@@ -2,11 +2,14 @@ package com.example.feature.patterns
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -70,12 +73,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.core.design.SceneTheme
 import com.example.core.design.snappyPressScale
 import com.example.core.network.YouTubePosterCache
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 internal val ReelsObsidian = Color(0xFF06080D)
 internal val ReelsAmberGlow = Color(0xFFF5B749)
@@ -83,9 +87,6 @@ internal val ReelsGlassFill = Color(0xA60E131D)
 internal val ReelsGlassBorder = Color.White.copy(alpha = 0.16f)
 internal val ReelsTopVignette = Brush.verticalGradient(
     colors = listOf(Color(0xE006080D), Color(0x7006080D), Color.Transparent),
-)
-internal val ReelsBottomVignette = Brush.verticalGradient(
-    colors = listOf(Color.Transparent, Color(0x8806080D), Color(0xF006080D)),
 )
 
 internal enum class StageCenterFeedback {
@@ -116,8 +117,8 @@ internal fun ReelPosterCurtain(
     }
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(110)),
-        exit = fadeOut(tween(240)),
+        enter = EnterTransition.None,
+        exit = fadeOut(tween(90)),
         modifier = modifier,
     ) {
         val loaded = bitmap
@@ -141,7 +142,9 @@ internal fun ReelPosterCurtain(
 /**
  * Interactive Instagram-Story segmented live progress bar.
  *
- * - Draws 10 Hz playback ticks purely in Canvas draw phase (0 screen recompositions).
+ * - Collects 10 Hz [playbackPositionMsFlow] inside a coroutine and drives a smooth draw-phase
+ *   [Animatable] read strictly inside `Canvas { ... }` -> **0 Compose recompositions/sec** and
+ *   buttery 60/120fps linear bar progression!
  * - Tapping any segment (`0..segmentCount-1`) jumps directly to that video of the current expression.
  */
 @Composable
@@ -157,10 +160,26 @@ internal fun StorySegmentedProgressBar(
     touchHeight: Dp = 22.dp,
     subtleAlpha: Float = 1f,
 ) {
-    val positionMs by playbackPositionMsFlow.collectAsStateWithLifecycle()
+    val motion = SceneTheme.motion
     val safeCount = segmentCount.coerceAtLeast(1)
     val safeDuration = (segmentEndMs - segmentStartMs).coerceAtLeast(1_000L)
-    val activeFraction = ((positionMs - segmentStartMs).toFloat() / safeDuration.toFloat()).coerceIn(0f, 1f)
+    val smoothFraction = remember(activeSegmentIndex, segmentStartMs, segmentEndMs) {
+        Animatable(0f)
+    }
+    LaunchedEffect(playbackPositionMsFlow, activeSegmentIndex, segmentStartMs, segmentEndMs, motion.reducedMotion) {
+        val durationFloat = safeDuration.toFloat()
+        playbackPositionMsFlow.collect { posMs ->
+            val targetFrac = ((posMs - segmentStartMs).toFloat() / durationFloat).coerceIn(0f, 1f)
+            if (motion.reducedMotion || targetFrac < smoothFraction.value || abs(targetFrac - smoothFraction.value) > 0.24f) {
+                smoothFraction.snapTo(targetFrac)
+            } else {
+                smoothFraction.animateTo(
+                    targetValue = targetFrac,
+                    animationSpec = tween(durationMillis = 120, easing = LinearEasing),
+                )
+            }
+        }
+    }
     val latestOnSelect by rememberUpdatedState(onSelectSegment)
     val barCd = stringResource(R.string.patterns_story_bar_cd)
 
@@ -187,6 +206,7 @@ internal fun StorySegmentedProgressBar(
                 .fillMaxWidth()
                 .height(barHeight),
         ) {
+            val activeFraction = smoothFraction.value.coerceIn(0f, 1f)
             val gapPx = 5.dp.toPx()
             val totalGaps = gapPx * (safeCount - 1)
             val segWidth = ((size.width - totalGaps) / safeCount).coerceAtLeast(4f)
@@ -236,6 +256,7 @@ internal fun FloatingPhrasePill(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
 ) {
+    val motion = SceneTheme.motion
     val interaction = remember { MutableInteractionSource() }
     val openCd = stringResource(R.string.patterns_picker_open_cd)
     Surface(
@@ -252,8 +273,12 @@ internal fun FloatingPhrasePill(
         AnimatedContent(
             targetState = displayPhrase to meaningTr,
             transitionSpec = {
-                (slideInVertically(tween(210)) { it / 2 } + fadeIn(tween(190)))
-                    .togetherWith(slideOutVertically(tween(150)) { -it / 2 } + fadeOut(tween(130)))
+                if (motion.reducedMotion) {
+                    fadeIn(snap()).togetherWith(fadeOut(snap()))
+                } else {
+                    (slideInVertically(tween(165, easing = motion.emphasizedDecelerate)) { it / 2 } + fadeIn(tween(150)))
+                        .togetherWith(slideOutVertically(tween(120, easing = motion.standardEasing)) { -it / 2 } + fadeOut(tween(110)))
+                }
             },
             label = "phrase_pill_transition",
         ) { (phrase, meaning) ->
@@ -363,10 +388,11 @@ internal fun PausedCenterPlayOverlay(
     onResume: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val motion = SceneTheme.motion
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(130)) + scaleIn(initialScale = 0.84f, animationSpec = tween(160)),
-        exit = fadeOut(tween(140)) + scaleOut(targetScale = 1.08f, animationSpec = tween(140)),
+        enter = fadeIn(motion.hudEnterSpec()) + scaleIn(initialScale = 0.84f, animationSpec = motion.springBouncyPop()),
+        exit = fadeOut(motion.hudExitSpec()) + scaleOut(targetScale = 1.08f, animationSpec = motion.hudExitSpec()),
         modifier = modifier,
     ) {
         val interaction = remember { MutableInteractionSource() }
@@ -403,10 +429,11 @@ internal fun StageCenterFeedbackBadge(
     feedback: StageCenterFeedback?,
     modifier: Modifier = Modifier,
 ) {
+    val motion = SceneTheme.motion
     AnimatedVisibility(
         visible = feedback != null,
-        enter = fadeIn(tween(80)) + scaleIn(initialScale = 0.78f, animationSpec = tween(130)),
-        exit = fadeOut(tween(190)) + scaleOut(targetScale = 1.10f, animationSpec = tween(190)),
+        enter = fadeIn(motion.cueSpec()) + scaleIn(initialScale = 0.78f, animationSpec = motion.springBouncyPop()),
+        exit = fadeOut(motion.hudExitSpec()) + scaleOut(targetScale = 1.08f, animationSpec = motion.hudExitSpec()),
         modifier = modifier,
     ) {
         val iconRes = when (feedback) {
@@ -440,10 +467,11 @@ internal fun SpeedBoost2xPill(
     visible: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val motion = SceneTheme.motion
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(90)) + slideInVertically(tween(110)) { -it / 3 },
-        exit = fadeOut(tween(140)) + slideOutVertically(tween(140)) { -it / 4 },
+        enter = fadeIn(motion.cueSpec()) + slideInVertically(motion.hudEnterSpec()) { -it / 3 },
+        exit = fadeOut(motion.hudExitSpec()) + slideOutVertically(motion.hudExitSpec()) { -it / 4 },
         modifier = modifier,
     ) {
         Surface(
@@ -683,25 +711,33 @@ internal fun FirstSwipeWhisperHint(
     onTapNext: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val infinite = rememberInfiniteTransition(label = "swipe_whisper")
-    val offsetY by infinite.animateFloat(
-        initialValue = 0f,
-        targetValue = -6f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1_100),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "swipe_whisper_y",
-    )
-    val alpha by infinite.animateFloat(
-        initialValue = 0.36f,
-        targetValue = 0.78f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1_100),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "swipe_whisper_alpha",
-    )
+    val reducedMotion = SceneTheme.motion.reducedMotion
+    val offsetY: Float
+    val alpha: Float
+    if (reducedMotion) {
+        offsetY = 0f
+        alpha = 0.65f
+    } else {
+        val infinite = rememberInfiniteTransition(label = "swipe_whisper")
+        offsetY = infinite.animateFloat(
+            initialValue = 0f,
+            targetValue = -6f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1_100),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "swipe_whisper_y",
+        ).value
+        alpha = infinite.animateFloat(
+            initialValue = 0.36f,
+            targetValue = 0.78f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1_100),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "swipe_whisper_alpha",
+        ).value
+    }
     val hintCd = stringResource(R.string.patterns_swipe_hint_cd)
     Surface(
         onClick = onTapNext,

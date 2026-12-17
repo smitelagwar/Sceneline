@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_JSON = ROOT / "app/src/main/assets/seed/youtube_references.v1.json"
 DEFAULT_SCHEMA_JSON = ROOT / "app/schemas/com.example.core.db.SceneCatalogDatabase/1.json"
-DEFAULT_OUT_DB = ROOT / "app/src/main/assets/catalog/sceneline_catalog.v6.db"
+DEFAULT_OUT_DB = ROOT / "app/src/main/assets/catalog/sceneline_catalog.v11.db"
 DEFAULT_OUT_MANIFEST = ROOT / "app/src/main/assets/catalog/catalog_manifest.v1.json"
 
 CEFR_ORDER = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C1": 4, "C2": 5}
@@ -153,7 +153,11 @@ def main() -> int:
 
         start_sec = max(0, int(clip["startSeconds"]))
         end_sec = max(start_sec + 1, int(clip["endSeconds"]))
-        watch_url = f"https://www.youtube.com/watch?v={video_id}&t={start_sec}s" if start_sec > 0 else f"https://www.youtube.com/watch?v={video_id}"
+        raw_watch_url = str(clip.get("watchUrl", "")).strip()
+        if "/shorts/" in raw_watch_url:
+            watch_url = f"https://www.youtube.com/shorts/{video_id}"
+        else:
+            watch_url = f"https://www.youtube.com/watch?v={video_id}&t={start_sec}s" if start_sec > 0 else f"https://www.youtube.com/watch?v={video_id}"
 
         raw_license_state = str(clip.get("transcriptLicenseState", "REFERENCE_ONLY_NO_TRANSCRIPT")).strip()
         license_label = clip.get("transcriptLicenseLabel")
@@ -328,7 +332,7 @@ def main() -> int:
         "catalogVersion": str(payload.get("catalogVersion", "1.0.0")),
         "verifiedAt": str(payload.get("verifiedAt", "")),
         "builtAt": built_at,
-        "dbAssetPath": "catalog/sceneline_catalog.v5.db",
+        "dbAssetPath": f"catalog/{args.out_db.name}",
         "dbSha256": db_sha256,
         "dbBytes": db_bytes,
         "sourceJsonSha256": source_sha256,

@@ -89,6 +89,14 @@ object YouTubeUrlValidator {
     }
 
     /**
+     * Canonical HTTPS Shorts link for vertical 9:16 YouTube Shorts clips.
+     */
+    fun buildExternalShortsUrl(videoId: String): String? {
+        if (!isValidVideoId(videoId)) return null
+        return "https://www.youtube.com/shorts/$videoId"
+    }
+
+    /**
      * Evaluates whether a top-level (main-frame) URL navigation inside the WebView should be allowed,
      * delegated to the external browser, or blocked outright.
      */

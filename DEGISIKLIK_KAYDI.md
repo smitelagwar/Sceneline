@@ -960,3 +960,211 @@
 - **Doğrulama Çıktıları:**
   - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
   - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 00:55 UTC] — Sekmenin `Flicks` Olarak Yeniden Adlandırılması ve Özgün Kinetik `Flicks` Simgesi (`T-34`)
+- **Değiştirilen Dosyalar:**
+  - `app/src/main/res/values/strings.xml` (`nav_patterns` ve `patterns_title`: `Kalıplar` → `Flicks`)
+  - `app/src/main/res/drawable/ic_nav_patterns_outline.xml` & `app/src/main/res/drawable/ic_nav_patterns_filled.xml` (özgün 180° simetrik kinetik çift-flick sinema amblemi + `evenOdd` negatif-alan oynat prizması; alt gezinme çubuğu, `NavigationRail` ve `WordLookupBottomSheet` genelinde etkin)
+  - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`107/107` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 01:39 UTC] — Flicks Ağ-Uyarlamalı 2D Ön-Yükleme, Layer 0 Sıfır-Sökme Oynatıcı ve Kalıcı Hız Kilidi (`T-35`)
+- **Değiştirilen Dosyalar:**
+  - **Ağ Kalitesi & Dinamik Çok-Slot Video Destesi:**
+    - `app/src/main/java/com/example/core/network/NetworkConnectivityMonitor.kt` (`NetworkQualityTier` [`OFFLINE`/`DATA_SAVER`/`BALANCED`/`HIGH`], canlı `networkQuality: StateFlow<NetworkQualityTier>` & `currentNetworkQualityNow()`)
+    - `app/src/main/java/com/example/core/media/YouTubeIFrameHtmlBuilder.kt` (canlı `window.sceneLineSetDeckBudget(...)`, kademeli `autoplay: 0` bekleme kabuğu + tekil seri `warmingSlotId`, `HOT_REVEAL_DELAY_MS = 140` / `COLD_REVEAL_DELAY_MS = 520`, polling `warmed ? 0.22 : 0.60`, `clean.length < 12`, `trimExcessStandbySlots`)
+    - `app/src/main/java/com/example/core/media/YouTubeScenePlayer.kt` (`DeckBudget`, `resolveDeckBudget`, `updateNetworkQuality`, `MAX_PRELOAD_WINDOW_SIZE = 12`, Kural #8 `SAFE 1/0` koruması)
+  - **Flicks Layer 0 Sıfır-Sökme Oynatıcı & 12-Hedefli 2D Ön-Yükleme:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt` (`persistentWebView(webViewEpoch)` `Layer 0`'a `key(uiState.streamRevision)` ve `VerticalPager`/`HorizontalPager` dışına taşındı; `currentPage` erken teslimi; tam ekran opak sürükleme kapağı + oynarken `16:9` şeffaf pencere)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt` (`LOADING_SPINNER_DEBOUNCE_MS = 450L`, `EnterTransition.None` + `fadeOut(tween(90))` `ReelPosterCurtain`)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (12-hedefli 2D öncelik grafı `(P+1, C+1)` ve `(P+1, C+2)` dâhil, canlı `networkQuality` ile slot/poster/NLP ölçekleme, idempotent `currentPage` teslimi, sıfır-WebView `prewarmCatalogSilently()`)
+    - `app/src/main/java/com/example/feature/youtube/YouTubeFeedViewModel.kt` (canlı `networkQuality` bağlandı)
+    - `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt` (açılıştan `1.6 sn` sonra sessiz `prewarmCatalogSilently()`)
+  - **Kalıcı Regresyon Testleri & İkinci Beyin:**
+    - `app/src/test/java/com/example/domain/youtube/YouTubePolicyUnitTest.kt`, `app/src/test/java/com/example/ContextChainRobolectricTest.kt`, `app/src/test/java/com/example/PerformanceGuardrailRobolectricTest.kt`
+    - `ISTEMEDIKLERIM.md`, `docs/brain/MISTAKES_AND_GUARDRAILS.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/VERIFICATION_AND_CHECKLIST.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`110/110` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 02:35 UTC] — Flicks Film, Çizgi Film ve Viral İçerik Paketi + 25 Küratörlü Kalıp (`sceneline_catalog.v7.db`, `T-36`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **İçerik Üretimi & `v7` Katalog Veritabanı:**
+    - `tools/content/build_flicks_cinema_pack.py` (yeni — tam cümle sınırı, `-450 ms` / `+650 ms` ses payı, canlı YouTube `oEmbed HTTP 200` + Commons EN+TR `TimedText` doğrulamasıyla +95 hassas sinema/çizgi film/viral kesiti)
+    - `tools/content/build_catalog_db.py` (`DEFAULT_OUT_DB` ve `dbAssetPath` → `sceneline_catalog.v7.db`)
+    - `app/src/main/assets/seed/youtube_references.v1.json` (`586` sahne / `212` benzersiz video / `34` kanal / `1.514` replik / `0` altyazısız sahne)
+    - `app/src/main/assets/catalog/sceneline_catalog.v7.db` (`2,060,288 B`, `PRAGMA integrity_check == ok`) & `catalog_manifest.v1.json`; eski `sceneline_catalog.v6.db` silindi
+    - `docs/content/flicks_cinema_pack_report.v1.json` (yeni denetim raporu)
+  - **Android Room & Flicks 25-Kalıp Çeşitlilik Motoru:**
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt` (`v7` geçişi + `sceneline_catalog_v6.db` otomatik temizlik)
+    - `app/src/main/res/xml/backup_rules.xml` & `data_extraction_rules.xml` (`sceneline_catalog_v7.db` dışlaması)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (`13 → 25` küratörlü kalıp, her film/çizgi film için `film_<videoId>` benzersiz aile yalıtımı, 2D/3D çizgi film/animasyon/sinema öncelikli `genreDiversityOrder`)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt`, `SceneCatalogRoomRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`
+    - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`110/110` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 03:20 UTC] — Flicks Ekranda Tutma (Retention) Motoru, Çapraz-Kalıp Tekrar Engeli, Sıkı 3–11 sn Kesit Sınırları & `v8` Katalog (`T-37`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **İçerik Genişlemesi & `v8` Katalog Veritabanı:**
+    - `tools/content/build_flicks_retention_expansion.py` (yeni — `9` pürüzlü MT Türkçe satır düzeltmesi + canlı `oEmbed HTTP 200` + insan EN+TR doğrulamalı 4 yeni video [*Dark Souls III*, *Psych2Go: 9 Signs of Trauma*, *SCP: Secret Laboratory ×2*] ve 4 az kullanılmış sinema filminden +29 adet `3–8 sn` keskin kesit)
+    - `tools/content/build_catalog_db.py`, `app/src/main/assets/seed/youtube_references.v1.json`, `app/src/main/assets/catalog/sceneline_catalog.v8.db` (`2,138,112 B`, `615` sahne / `216` video / `35` kanal / `1.543` replik / `0` altyazısız sahne) & `catalog_manifest.v1.json`; eski `sceneline_catalog.v7.db` silindi
+    - `docs/content/flicks_retention_expansion_report.v1.json`
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt` (`v8` geçişi + `v1..v7` otomatik temizlik), `backup_rules.xml`, `data_extraction_rules.xml`
+  - **Flicks Retention, Kesit Hassasiyeti & Çapraz-Kalıp Tekrar Engeli Motoru:**
+    - `app/src/main/java/com/example/feature/patterns/FlicksRetentionScheduler.kt` (yeni — 25 dikey kalıpta ardışık Story #1 tekrar engeli, küresel kaynak dengeleme, görsel tür ritmi, Story #1 eğlence kancası önceliği ve retention puanlaması)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (`targetEndSeconds`, `computeCueAnchorBounds`, `scoreCueHitForRetention`, `cartoon_<videoId>` aile etiketi)
+    - `app/src/main/java/com/example/data/catalog/YouTubeCatalogRepository.kt` (bozuk `hashCode()` döndürmesi ve rastgele seçim kaldırıldı; retention puanlı seçim + eğlence öncelikli sıralama + sıkı `targetEndSeconds`)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (`CANDIDATE_POOL_SIZE = 14`, `FlicksRetentionScheduler.scheduleDecks` entegrasyonu ve `targetEndSeconds` oynatma/ön-yükleme bağlaması; `T-35` hız kilidi %100 korundu)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt` (yeni `FlicksRetentionScheduler` çapraz-kalıp tekrar engeli + `3–11 sn` sıkı kesit sınırı + Story #1 eğlence kancası testi), `SceneCatalogRoomRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`
+    - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`111/111` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 04:08 UTC] — Popüler Filmler, Efsane Diziler ve Animasyonlar Paketi (`sceneline_catalog.v9.db`, `T-38`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **115 Yeni Popüler Film, Dizi & Animasyon Kesiti + `v9` Katalog Veritabanı:**
+    - `tools/content/build_blockbuster_flicks_pack.py` (yeni — canlı YouTube `oEmbed HTTP 200` + milisaniye SRT doğrulamalı, elle denetlenmiş doğal Türkçe çevirili **115** yeni `3–9 sn` kesit: *The Lord of the Rings*, *Harry Potter*, *Game of Thrones*, *Friends*, *The Office*, *Brooklyn Nine-Nine*, *Marvel*, *Spider-Man*, *The Dark Knight / Joker*, *Star Wars*, *Interstellar*, *The Matrix*, *Pirates of the Caribbean*, *Shrek 1–2*, *Frozen 1–2*, *Toy Story 3*, *Pixar Lightyear*, *SpongeBob*, *Rick and Morty*, *Family Guy*, *Seinfeld*, *How I Met Your Mother*, *Hotel Transylvania 3*, *Mr. Peabody & Sherman*, *Mad Max: Fury Road*, *Léon*, *The Karate Kid*)
+    - `tools/content/build_catalog_db.py`, `app/src/main/assets/seed/youtube_references.v1.json` (`v9.0.0`), `app/src/main/assets/catalog/sceneline_catalog.v9.db` (`2,437,120 B`, SHA-256 `c2daf2cc8143bbee...`, **`730` sahne / `282` video / `1.697` replik / `1.902` odak kelime / `0` altyazısız sahne**) & `catalog_manifest.v1.json`; eski `sceneline_catalog.v8.db` silindi
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt` (`v9` geçişi + `v1..v8` otomatik temizlik), `backup_rules.xml`, `data_extraction_rules.xml`
+  - **Franchise Çeşitlilik & Story #1 Retention Önceliği:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (`blockbuster_movie_*`, `blockbuster_series_*`, `blockbuster_anim_*` kanonik yapım aileleri ve öncelikli çeşitlilik sırası)
+    - `app/src/main/java/com/example/feature/patterns/FlicksRetentionScheduler.kt` (`BLOCKBUSTER_MOVIE`, `TV_SERIES` görsel türleri ve Story #1 öncelik puanlaması; `T-35` hız kilidi %100 korundu)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt`, `SceneCatalogRoomRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`111/111` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-16 04:50 UTC] — Mega Film, Dizi, Çizgi Film & Anime Çeşitliliği + 50 Kalıplı Flicks (`sceneline_catalog.v10.db`, `T-39`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **219 Yeni Gerçek Sahneli Film, Dizi, Çizgi Film & Anime Kesiti + `v10` Katalog Veritabanı:**
+    - `tools/content/build_blockbuster_flicks_pack_v2.py` (yeni — canlı YouTube `oEmbed HTTP 200` + resmî kanal/film-klip + otomatik SRT zaman-kodu çapraz doğrulamalı [`0` eksik video, `0` uyuşmazlık], doğal Türkçe çevirili **219** yeni `yt_bb2_*` kesiti: *Gladiator*, *The Godfather*, *Indiana Jones*, *Back to the Future*, *The Terminator*, *Rocky*, *The Matrix*, *Fast & Furious*, *Star Trek*, *Star Wars*, *The Dark Knight*, *Black Panther / Avengers*, *Zombieland*, *Legally Blonde*, *Scream*, *(500) Days of Summer*, *Diary of a Wimpy Kid*, *Wonder*, *The Adam Project*, *The Big Bang Theory / Young Sheldon*, *Modern Family*, *Breaking Bad*, *Friends*, *The Office*, *Brooklyn Nine-Nine*, *Mr. Bean*, *Game of Thrones*, *How to Train Your Dragon*, *Despicable Me*, *Moana*, *Tangled*, *Aladdin*, *The Lion King*, *Madagascar*, *Ice Age*, *Shrek*, *Frozen*, *Captain Underpants*, *SpongeBob SquarePants*, *Avatar: The Last Airbender*, *The Simpsons*, *South Park*, *American Dad!*, *Animaniacs*, *Curious George*, *Smiling Friends*, *Spidey and His Amazing Friends*, *Batman vs. TMNT*, *Anime Classics*)
+    - `tools/content/build_catalog_db.py`, `app/src/main/assets/seed/youtube_references.v1.json` (`v10.0.0`), `app/src/main/assets/catalog/sceneline_catalog.v10.db` (`2,928,640 B`, SHA-256 `67f725ed2bbd99e2...`, **`949` sahne / `400` benzersiz video / `1.916` replik / `2.184` odak kelime / `0` altyazısız sahne**) & `catalog_manifest.v1.json`; eski `sceneline_catalog.v9.db` silindi
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt` (`v10` geçişi + `v1..v9` otomatik temizlik), `backup_rules.xml`, `data_extraction_rules.xml`
+  - **50 Küratörlü Flicks Kalıbı & 6-Kalıplı Retention Motoru:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt` (`25 → 50` gündelik İngilizce kalıbı ve tüm yeni yapımlar için kanonik `blockbuster_movie_*` / `blockbuster_series_*` / `blockbuster_anim_*` aile anahtarları)
+    - `app/src/main/java/com/example/feature/patterns/FlicksRetentionScheduler.kt` (son-6-kalıp anti-tekrar penceresi `500 / 280 / 170 / 100 / 60 / 35`)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (`CANDIDATE_POOL_SIZE = 18`; `T-35` hız kilidi %100 korundu)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt`, `SceneCatalogRoomRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`
+    - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`111/111` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 03:06 UTC] — Flicks Video İçi Doğal Sinema Altyazıları, 78 Dikey `9:16` YouTube Shorts ve Hata 150 Kökten Çözümü (`sceneline_catalog.v11.db`, `T-40`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **78 Dikey `9:16` YouTube Shorts + Yasaklı/UNPLAYABLE Video Temizliği + `v11` Katalog Veritabanı:**
+    - `tools/content/build_vertical_shorts_pack.py` (yeni — canlı `/embed/` `previewPlayabilityStatus == OK` & `playableInEmbed == True` doğrulamalı, milisaniye senkronlu EN+TR altyazılı **78** yeni `yt_vsh_*` dikey `9:16` Shorts kesiti [`49` benzersiz video] + `EDicZrBgB_M` dâhil `9` yasaklı/`UNPLAYABLE` videoya ait `28` bozuk klibin temizlenmesi)
+    - `tools/content/build_catalog_db.py` (`/shorts/` `watchUrl` korunumu ve `v11` üretimi), `app/src/main/assets/seed/youtube_references.v1.json` (`v11.0.0`), `app/src/main/assets/catalog/sceneline_catalog.v11.db` (`3,022,848 B`, **`999` sahne / `440` canlı-gömülebilir video / `78` dikey `9:16` Shorts / `1.978` replik / `0` altyazısız sahne**) & `catalog_manifest.v1.json`; eski `sceneline_catalog.v10.db` silindi
+    - `app/src/main/java/com/example/core/db/SceneCatalogDatabase.kt` (`v11` geçişi + `v1..v10` otomatik temizlik), `backup_rules.xml`, `data_extraction_rules.xml`
+  - **Sıfır-Yenilemeli `9:16` Dikey Oynatıcı, Retention & Çalışma Zamanı Hata 150/101/100 Otomatik Kurtarma:**
+    - `app/src/main/java/com/example/core/model/YouTubeModels.kt` (`isVerticalShort`), `app/src/main/java/com/example/domain/youtube/YouTubeUrlValidator.kt` (`buildExternalShortsUrl`), `app/src/main/java/com/example/data/catalog/YouTubeCatalogRepository.kt` (`/shorts/` `watchUrl` korunumu)
+    - `app/src/main/java/com/example/core/media/YouTubeIFrameHtmlBuilder.kt` (`#player-deck.vertical-mode`, `window.sceneLineSetAspectMode`, `initialVerticalMode`)
+    - `app/src/main/java/com/example/core/media/YouTubeScenePlayer.kt` (`setAspectMode`, `isVerticalModeForTest`, `reportError()` `_state`-önce sıralama koruması)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainModels.kt`, `FlicksRetentionScheduler.kt`, `ContextChainViewModel.kt` (`observeEmbedRestrictedAutoSkip()` oturum karantinası + anlık yedek sahne/atlama)
+  - **Video İçi Doğal Sinema Altyazıları & Hizalı Çift Oranlı (`16:9` / `9:16`) Sahne:**
+    - `app/src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt` (paylaşımlı `FlicksStageGeometry`, video alt çerçevesine doğal sinema gölgesiyle sabitlenmiş etkileşimli EN+TR altyazılar, `"Sonraki Sahne"` hata tuşu; `T-35` Layer 0 hız kilidi %100 korundu), `ContextChainStoryChrome.kt`, `app/src/main/res/values/strings.xml`
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ContextChainRobolectricTest.kt`, `SceneCatalogRoomRobolectricTest.kt`, `YouTubeIntegrationRobolectricTest.kt`, `PerformanceGuardrailRobolectricTest.kt`, `domain/youtube/YouTubePolicyUnitTest.kt`
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/MISTAKES_AND_GUARDRAILS.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`112/112` test yeşil, `21` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 03:22 UTC] — Açılış Videosunun Kaldırılması & Sade Netflix Tarzı `Anasayfa` (`HomeRoute`, `T-41`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **Netflix Tarzı Minimal `Anasayfa` & Veri Katmanı:**
+    - `app/src/main/java/com/example/feature/home/HomeModels.kt`, `HomeViewModel.kt`, `HomeComponents.kt`, `HomeScreen.kt` (yeni — uçtan uca Hero Vitrini [`İzle` + `Rastgele`], minimal üst çubuk, 1–2 kelimelik Uygulama Modu şeridi, koşullu `Kaldığın Yerden` kartı ve sıfır-tekrarlı `Dikey Flicks`, `Kalıplar`, `Filmler`, `Diziler`, `Animasyon`, `Seviyeler`, `Çevrimdışı` şeritleri)
+    - `app/src/main/java/com/example/core/db/SceneCatalogDao.kt` (`getVerticalShortsShowcase`, `getBlockbusterShowcase`), `app/src/main/java/com/example/data/catalog/YouTubeCatalogRepository.kt` (`loadHomeShowcase`), `app/src/main/java/com/example/core/network/YouTubePosterCache.kt` (`MAX_CACHED_POSTERS = 48`)
+    - `app/src/main/res/drawable/ic_nav_home_filled.xml`, `ic_nav_home_outline.xml`, `app/src/main/res/values/strings.xml` (`nav_home`, `home_*`)
+  - **Sıfır Açılış Videosu & Sorunsuz Geçişler:**
+    - `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt` (`HomeRoute` başlangıç rotası, 5 temiz alt sekme: `Anasayfa / Flicks / Keşfet / Kütüphane / İlerleme`, `initialAutoPlayAllowed = false`, `FeedRoute` yığın rotası + geri dönüş)
+    - `app/src/main/java/com/example/feature/youtube/YouTubeFeedViewModel.kt` (`openFromHome`), `YouTubeFeedScreen.kt` (opsiyonel `onBack` geri oku)
+    - `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt` (`openVerticalShortShowcase` ile `Anasayfa`'dan doğrudan `9:16` dikey Shorts destesi açılışı)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/HomeShowcaseRobolectricTest.kt` (`4/4` yeni test)
+    - `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`116/116` test yeşil, `22` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 09:47 UTC] — Çok Cümleli Sinema Dinleme Anlama Testi: `Sahne Testi` (`ComprehensionRoute`, `T-42`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **42 Canlı-Doğrulanmış Çok Cümleli Sinema/Dizi/Çizgi Film Kataloğu:**
+    - `tools/content/build_comprehension_pack.py` (yeni — `14` Film + `14` Dizi + `14` Çizgi Film [`A2–C1`, `3–5` senkron cümle, `3` Türkçe anlam seçeneği, `39/39` benzersiz `videoId` canlı `/embed/` `OK` + `oEmbed HTTP 200` doğrulamalı])
+    - `app/src/main/assets/seed/comprehension_challenges.v1.json` (yeni — 42 sahne)
+  - **`Sahne Testi` Veri, Kalıcılık, ViewModel & Sinema Arayüzü:**
+    - `app/src/main/java/com/example/feature/comprehension/ComprehensionModels.kt`, `ComprehensionViewModel.kt`, `ComprehensionComponents.kt`, `ComprehensionScreen.kt` (yeni — kör dinleme, `Tekrar`/`0.75×`/`İpucu`/`Ses`, zümrüt/mercan 3 seçenek kartı, cevap sonrası senkron EN+TR kanıt + 9.452 çevrimdışı sözlük + Flicks geçişi, `#player-deck` ön-yükleme, `10 Hz` konum izolasyonu, Hata 100/101/150 otomatik atlama, portre + tablet split-pane, kategori/CEFR kuyruk sayfası)
+    - `app/src/main/java/com/example/data/catalog/ComprehensionCatalogRepository.kt` (yeni), `app/src/main/java/com/example/core/prefs/UserPreferencesRepository.kt` (DataStore `comprehensionProgress` + `recordComprehensionAttempt`)
+    - `app/src/main/res/drawable/ic_scene_comprehension.xml` (yeni), `app/src/main/res/values/strings.xml` (`home_quick_comprehension`, `home_section_comprehension`, `comprehension_*`)
+  - **`Anasayfa` & Navigasyon Bağlantısı:**
+    - `app/src/main/java/com/example/SceneLineApplication.kt`, `feature/home/HomeModels.kt`, `HomeViewModel.kt`, `HomeComponents.kt`, `HomeScreen.kt`, `feature/navigation/SceneNavigation.kt` (`ComprehensionRoute`, Hızlı Mod düğmesi + 12 kartlık yatay `Sahne Testi` şeridi; soğuk açılışta sıfır otomatik video korundu)
+  - **Testler & İkinci Beyin:**
+    - `app/src/test/java/com/example/ComprehensionRobolectricTest.kt` (yeni — `5/5`)
+    - `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `USER_PREFERENCES_AND_MINDSET.md`, `GOALS_AND_ROADMAP.md`, `WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`121/121` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 10:15 UTC] — Kapsamlı Hata Temizliği (`Sahne Testi`, Oynatıcı Motoru, `Anasayfa` & Navigasyon — `T-43`)
+- **Değiştirilen Dosyalar:**
+  - **Katalog & Quiz Kalitesi:** `tools/content/build_comprehension_pack.py`, `app/src/main/assets/seed/comprehension_challenges.v1.json` (42/42 dengeli Türkçe şık uzunlukları, `>= 300 ms` son cümle payı, `<= 5.0 sn` boşluk garantisi, kalıcı kalite doğrulama kapıları)
+  - **Oynatıcı, Durum & Navigasyon:** `app/src/main/java/com/example/core/media/YouTubeIFrameHtmlBuilder.kt`, `YouTubeScenePlayer.kt`, `app/src/main/java/com/example/feature/comprehension/ComprehensionViewModel.kt`, `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt` (kesit sonu yeniden başlatma, `pendingMuted` köprü senkronu, DataStore `first()` ile ilk çözülmemiş sahneden devam, izole `activeCueOrdinal`, boş filtre senkron koruması, Activity-kapsamlı sıcak `ComprehensionViewModel`, `Anasayfa → Flicks` odak temizliği)
+  - **Arayüz & Açık Tema Kontrastı:** `app/src/main/java/com/example/feature/comprehension/ComprehensionComponents.kt`, `ComprehensionScreen.kt`, `app/src/main/java/com/example/feature/home/HomeComponents.kt`, `HomeScreen.kt` (video üstü meta şeridi, duraklatma/bitiş HD poster perdesi + 450 ms spinner, `onDragEnd` tekil seek, `Sonraki Sahne` hata kurtarma, 360dp uyumlu kontrol çubuğu, `movableContentOf` rotasyon koruması, `T-25` kanıt tıklama düzeltmesi, Açık Tema Hero kontrastı ve durum çubuğu ikon polaritesi)
+  - **Testler & İkinci Beyin:** `app/src/test/java/com/example/ComprehensionRobolectricTest.kt` (`7/7`), `docs/brain/MISTAKES_AND_GUARDRAILS.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`123/123` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 10:36 UTC] — Uygulama Geneli Hız, Soğuk Başlangıç ve GPU Animasyon Koreografisi Optimizasyonu (`T-44`)
+- **Değiştirilen Dosyalar:**
+  - **Hareket Token'ları, Soğuk Başlangıç & Profiller:** `app/src/main/java/com/example/core/design/SceneMotion.kt` (sıkılaştırılmış `SceneMotionTokens`, `springBouncyPop`, `springCrispSettle`, sıfır-recomposition `Modifier.staggeredEntrance`, GPU `Modifier.shimmerBackdrop`), `CinematicLaunchOverlay.kt` (`1.85 sn` açılış + `650 ms` hazır-kapı üst sınırı), `SceneLineApplication.kt` (`Home`/`Comprehension`/ilk 14 HD poster `t = 0 ms` paralel ön-ısıtma), `YouTubePosterCache.kt` (`MAX_CACHED_POSTERS = 72`), `app/src/main/baselineProfiles/startup-prof.txt`, `app/compose_compiler_config.conf`
+  - **Navigasyon, `Anasayfa`, `Keşfet` & `Kütüphane`:** `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt` (`450 ms` sessiz Flicks ön-ısıtma, `hostsLiveWebView()` saf GPU crossfade koruması, WebView dışı derinlik geçişi, yaylı aktif sekme ikonu), `HomeScreen.kt`, `HomeComponents.kt` (GPU çizim-fazlı `0.28f` Hero paralaksı, kademeli giriş, önbellekte 0 ms / ağda 145 ms poster fade-in + `shimmerBackdrop`, pürüzsüz üst çubuk), `DiscoverScreen.kt` ve `LibraryScreen.kt` (`animateItem(...)` liste geçişleri + `shimmerBackdrop`)
+  - **`Flicks` & `Sahne Testi` 120 Hz Akıcılık:** `app/src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt` (`StorySegmentedProgressBar` 10 Hz recomposition sızıntısı sıfırlanıp çizim-fazlı 120 Hz `Animatable` enterpolasyonuna geçirildi; tüm HUD/geri bildirim rozetleri `SceneTheme.motion`'a hizalandı), `ContextChainPlayerScreen.kt` (keskinleştirilmiş sayfalayıcı yayları ve yatay HUD geçişleri), `app/src/main/java/com/example/feature/comprehension/ComprehensionComponents.kt` ve `ComprehensionScreen.kt` (120 Hz çizim-fazlı scrubber, doğru şıkta zümrüt nabız, yanlış şıkta hafif yatay mikro-titreşim, seri rozeti nabzı, `Tekrar` 360° yaylı dönüş, `Sonraki Sahne` yaylı açılış)
+  - **Testler & İkinci Beyin:** `app/src/test/java/com/example/core/design/LaunchIntroChoreographyTest.kt` (`6/6`), `app/src/test/java/com/example/PerformanceGuardrailRobolectricTest.kt` (`10/10`), `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest --console=plain` → **BUILD SUCCESSFUL (`124/124` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `./gradlew :app:compileReleaseArtProfile --console=plain` (`:app:compileReleaseKotlin` + `:app:minifyReleaseWithR8` dâhil) → **BUILD SUCCESSFUL (`0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-17 10:51 UTC] — `Sahne Testi` Altyazısız İngilizce Şıklar, YouTube `⋮` Menüsü ve Süresiz Yatay Tam Ekran (`T-45`)
+- **Değiştirilen ve Oluşturulan Dosyalar:**
+  - **42 Sahne İngilizce Seçenek Kataloğu:** `tools/content/comprehension_english_options.py` (yeni), `tools/content/build_comprehension_pack.py`, `app/src/main/assets/seed/comprehension_challenges.v1.json` (v2.0.0 — 42 canlı-doğrulanmış sahne, tamamı İngilizce `textEn` şıklar, `0` Türkçe karakter, uzunluk dengeli, spoiler ve `"Kilit İfade"` alanları temizlendi)
+  - **Altyazısız & Süresiz `Sahne Testi` + Yatay Tam Ekran + `⋮` Menüsü:** `app/src/main/java/com/example/feature/comprehension/ComprehensionModels.kt`, `ComprehensionCatalogRepository.kt`, `ComprehensionViewModel.kt`, `ComprehensionComponents.kt`, `ComprehensionSheets.kt` (yeni — `ComprehensionMoreSheet` + spoiler-free `ComprehensionQueueSheet`), `ComprehensionScreen.kt`, `app/src/main/java/com/example/feature/navigation/SceneNavigation.kt`, `app/src/main/res/values/strings.xml`
+  - **Testler & İkinci Beyin:** `app/src/test/java/com/example/ComprehensionRobolectricTest.kt` (`8/8`), `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/USER_PREFERENCES_AND_MINDSET.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest --console=plain` → **BUILD SUCCESSFUL (`125/125` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `./gradlew :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`0` Kotlin uyarısı)**; `compile_applet` → **Build succeeded - the applet is compiled**.

@@ -3,26 +3,20 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Back stacked reel peek -->
+    <!-- Architectural kinetic twin-flick cinema silhouette -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M7.4,3.4H16.6"
-        android:strokeWidth="1.7"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round" />
-    <!-- Primary vertical reel card -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M5.2,8.4C5.2,6.96 6.36,5.8 7.8,5.8H16.2C17.64,5.8 18.8,6.96 18.8,8.4V18.2C18.8,19.64 17.64,20.8 16.2,20.8H7.8C6.36,20.8 5.2,19.64 5.2,18.2Z"
+        android:pathData="M6.6,6.65L14.4,3.75C16.27,3.05 18.95,4.1 18.95,6.05C18.95,7.35 18.05,8.45 16.85,9.1C18.65,9.85 19.65,11.5 19.65,13.35C19.65,14.95 19.27,16.65 17.4,17.35L9.6,20.25C7.73,20.95 5.05,19.9 5.05,17.95C5.05,16.65 5.95,15.55 7.15,14.9C5.35,14.15 4.35,12.5 4.35,10.65C4.35,9.05 4.73,7.35 6.6,6.65Z"
         android:strokeWidth="1.8"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-    <!-- Central phrase resonance waveform (3 sculpted bars) -->
+    <!-- Sculpted play prism -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M9,12.2V14.4M12,10.2V16.4M15,12.2V14.4"
-        android:strokeWidth="1.85"
+        android:pathData="M10.15,9.15L15.15,12L10.15,14.85Z"
+        android:strokeWidth="1.75"
         android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round" />
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

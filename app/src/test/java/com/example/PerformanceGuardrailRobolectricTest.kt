@@ -12,7 +12,9 @@ import com.example.core.media.YouTubeIFrameHtmlBuilder
 import com.example.core.media.YouTubeScenePlayer
 import com.example.core.model.SceneCue
 import com.example.core.model.TimingSource
+import com.example.core.network.NetworkQualityTier
 import com.example.core.network.NetworkStatusProvider
+import com.example.core.network.YouTubePosterCache
 import com.example.core.prefs.UserPreferencesRepository
 import com.example.data.catalog.YouTubeCatalogRepository
 import com.example.data.learning.SavedLexiconRepository
@@ -85,7 +87,7 @@ class PerformanceGuardrailRobolectricTest {
                 val lexiconCount = lexiconDb.lexiconDao().countEntries()
                 val savedCount = userDb.sceneDao().observeSavedCues().first().size
 
-                assertEquals(491, catalogCount)
+                assertEquals(999, catalogCount)
                 assertTrue("Lexicon should contain bundled entries", lexiconCount >= 9_000)
                 assertTrue(savedCount >= 0)
 
@@ -254,7 +256,7 @@ class PerformanceGuardrailRobolectricTest {
                 )
 
                 val firstState = withTimeout(5_000L) {
-                    vm.uiState.first { !it.isLoading && it.currentScene != null && it.totalSceneCount == 491 }
+                    vm.uiState.first { !it.isLoading && it.currentScene != null && it.totalSceneCount == 999 }
                 }
                 val firstId = firstState.currentScene!!.referenceId
                 val visited = mutableListOf(firstId)
@@ -301,5 +303,119 @@ class PerformanceGuardrailRobolectricTest {
         assertTrue("OfflineTranscriptList must pass onWordTap = null", playerScreen.contains("onWordTap = null"))
         assertTrue("FeedTranscriptPane must pass onWordTap = null", feedScreen.contains("onWordTap = null"))
         assertTrue("StudyTranscriptList must pass onWordTap = null", studyScreen.contains("onWordTap = null"))
+    }
+
+    @Test
+    fun `YouTubeScenePlayer DeckBudget adapts across network tiers and ALWAYS forces SAFE 1-0 on constrained devices`() {
+        val player = YouTubeScenePlayer()
+        try {
+            val highBigRam = player.resolveDeckBudgetForTest(NetworkQualityTier.HIGH, constrained = false, highRam = true)
+            assertEquals(YouTubeIFrameHtmlBuilder.HIGH_MAX_POOL_SLOTS, highBigRam.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.HIGH_MAX_HOT_STANDBY, highBigRam.maxHotStandby)
+            assertEquals(180, highBigRam.initialPreloadDelayMs)
+            assertEquals(140, highBigRam.standbyStepDelayMs)
+
+            val highMidRam = player.resolveDeckBudgetForTest(NetworkQualityTier.HIGH, constrained = false, highRam = false)
+            assertEquals(YouTubeIFrameHtmlBuilder.BALANCED_MAX_POOL_SLOTS, highMidRam.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.BALANCED_MAX_HOT_STANDBY, highMidRam.maxHotStandby)
+
+            val balanced = player.resolveDeckBudgetForTest(NetworkQualityTier.BALANCED, constrained = false, highRam = true)
+            assertEquals(YouTubeIFrameHtmlBuilder.BALANCED_MAX_POOL_SLOTS, balanced.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.BALANCED_MAX_HOT_STANDBY, balanced.maxHotStandby)
+
+            val dataSaver = player.resolveDeckBudgetForTest(NetworkQualityTier.DATA_SAVER, constrained = false, highRam = true)
+            assertEquals(YouTubeIFrameHtmlBuilder.DATA_SAVER_MAX_POOL_SLOTS, dataSaver.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.DATA_SAVER_MAX_HOT_STANDBY, dataSaver.maxHotStandby)
+
+            val offline = player.resolveDeckBudgetForTest(NetworkQualityTier.OFFLINE, constrained = false, highRam = true)
+            assertEquals(YouTubeIFrameHtmlBuilder.SAFE_MAX_POOL_SLOTS, offline.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.SAFE_MAX_HOT_STANDBY, offline.maxHotStandby)
+
+            // Guardrail #8: Constrained/emulator/low-RAM/post-crash MUST ALWAYS stay SAFE (1 slot / 0 hot) even on HIGH Wi-Fi!
+            val constrainedHigh = player.resolveDeckBudgetForTest(NetworkQualityTier.HIGH, constrained = true, highRam = true)
+            assertEquals(YouTubeIFrameHtmlBuilder.SAFE_MAX_POOL_SLOTS, constrainedHigh.maxPoolSlots)
+            assertEquals(YouTubeIFrameHtmlBuilder.SAFE_MAX_HOT_STANDBY, constrainedHigh.maxHotStandby)
+        } finally {
+            player.release()
+        }
+    }
+
+    @Test
+    fun `Flicks player permanently keeps WebView on Layer 0 outside pagers, commits on currentPage, and debounces spinner`() {
+        fun locate(relPath: String): File {
+            return listOf(File(relPath), File("app/$relPath")).firstOrNull { it.exists() }
+                ?: error("Expected source file not found: $relPath")
+        }
+
+        val flicksScreen = locate("src/main/java/com/example/feature/patterns/ContextChainPlayerScreen.kt").readText()
+        val flicksChrome = locate("src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt").readText()
+
+        // Guardrail #14A: persistentWebView(webViewEpoch) MUST be mounted on Layer 0 BEFORE key(streamRevision) & VerticalPager
+        val webViewCallIdx = flicksScreen.indexOf("persistentWebView(webViewEpoch)")
+        val streamRevisionKeyIdx = flicksScreen.indexOf("key(uiState.streamRevision)")
+        val verticalPagerIdx = flicksScreen.indexOf("VerticalPager(")
+        val horizontalPagerIdx = flicksScreen.indexOf("HorizontalPager(")
+        assertTrue("persistentWebView(webViewEpoch) must exist in ContextChainPlayerScreen", webViewCallIdx > 0)
+        assertTrue(
+            "Flicks WebView MUST sit on Layer 0 BEFORE key(uiState.streamRevision) so mode toggles never detach Chromium",
+            webViewCallIdx < streamRevisionKeyIdx,
+        )
+        assertTrue(
+            "Flicks WebView MUST sit on Layer 0 OUTSIDE VerticalPager/HorizontalPager so swipes NEVER detach/pause Chromium",
+            webViewCallIdx < verticalPagerIdx && webViewCallIdx < horizontalPagerIdx,
+        )
+        assertEquals(
+            "Flicks must mount persistentWebView(webViewEpoch) exactly ONCE (Layer 0 only)",
+            webViewCallIdx,
+            flicksScreen.lastIndexOf("persistentWebView(webViewEpoch)"),
+        )
+
+        // Guardrail #14B: Pagers MUST commit immediately on currentPage (NEVER stall 300ms for settledPage)
+        assertTrue("VerticalPager must commit on currentPage", flicksScreen.contains("snapshotFlow { verticalPagerState.currentPage }"))
+        assertTrue("HorizontalPager must commit on currentPage", flicksScreen.contains("horizontalPagerState.currentPage"))
+        assertTrue("Flicks must NOT stall swipe commits on verticalPagerState.settledPage", !flicksScreen.contains("verticalPagerState.settledPage"))
+        assertTrue("Flicks must NOT stall swipe commits on horizontalPagerState.settledPage", !flicksScreen.contains("horizontalPagerState.settledPage"))
+
+        // Guardrail #14C: Loading spinner MUST be debounced >= 400ms & poster curtain MUST snap instantly on drag/pause
+        assertTrue("Loading spinner must be debounced by 450ms", flicksScreen.contains("LOADING_SPINNER_DEBOUNCE_MS = 450L"))
+        assertTrue("ReelPosterCurtain must snap instantly with EnterTransition.None", flicksChrome.contains("enter = EnterTransition.None"))
+    }
+
+    @Test
+    fun `T-44 motion and speed guardrails lock zero-recomposition progress bar, cold-start Home profile, and WebView-safe nav`() {
+        fun locate(relPath: String): File {
+            return listOf(File(relPath), File("app/$relPath")).firstOrNull { it.exists() }
+                ?: error("Expected source file not found: $relPath")
+        }
+
+        val flicksChrome = locate("src/main/java/com/example/feature/patterns/ContextChainStoryChrome.kt").readText()
+        val navScreen = locate("src/main/java/com/example/feature/navigation/SceneNavigation.kt").readText()
+        val startupProfile = locate("src/main/baselineProfiles/startup-prof.txt").readText()
+        val compilerConfig = locate("compose_compiler_config.conf").readText()
+
+        // Zero 10 Hz recomposition leak in Flicks StorySegmentedProgressBar
+        assertTrue(
+            "StorySegmentedProgressBar must NOT collect 10Hz flow via collectAsStateWithLifecycle()",
+            !flicksChrome.contains("collectAsStateWithLifecycle()"),
+        )
+        assertTrue(
+            "StorySegmentedProgressBar must drive smooth draw-phase interpolation",
+            flicksChrome.contains("val smoothFraction = remember"),
+        )
+
+        // WebView-hosting routes must stay pure crossfade (never scaled or translated horizontally)
+        assertTrue("SceneNavigation must guard WebView routes with hostsLiveWebView()", navScreen.contains("hostsLiveWebView()"))
+
+        // Cold-start ART startup profile + Compose compiler stability must cover Home, Flicks & Sahne Testi
+        assertTrue(startupProfile.contains("Lcom/example/feature/home/HomeScreenKt;"))
+        assertTrue(startupProfile.contains("Lcom/example/feature/home/HomeViewModel;"))
+        assertTrue(startupProfile.contains("Lcom/example/feature/comprehension/ComprehensionScreenKt;"))
+        assertTrue(startupProfile.contains("Lcom/example/feature/patterns/ContextChainPlayerScreenKt;"))
+        assertTrue(compilerConfig.contains("com.example.feature.home.HomeViewModel"))
+        assertTrue(compilerConfig.contains("com.example.feature.patterns.ContextChainViewModel"))
+        assertTrue(compilerConfig.contains("com.example.feature.comprehension.ComprehensionViewModel"))
+
+        // Expanded RAM poster cache capacity
+        assertTrue(YouTubePosterCache.MAX_CACHED_POSTERS >= 72)
     }
 }

@@ -15,6 +15,7 @@ import com.example.core.media.YouTubeScenePlayer
 import com.example.core.model.AnalyzedSentence
 import com.example.core.model.SceneCue
 import com.example.core.model.SubtitleMode
+import com.example.core.network.NetworkQualityTier
 import com.example.core.network.NetworkStatusProvider
 import com.example.core.network.YouTubePosterCache
 import com.example.core.prefs.UserPreferencesRepository
@@ -22,6 +23,7 @@ import com.example.data.catalog.YouTubeCatalogRepository
 import com.example.data.learning.SavedLexiconRepository
 import com.example.domain.lexicon.WordLookupService
 import com.example.domain.timing.CueTimelineIndex
+import com.example.domain.youtube.YouTubeErrorKind
 import com.example.domain.youtube.YouTubePlayerError
 import com.example.feature.player.ActiveWordLookupState
 import com.example.feature.youtube.SubtitleBackdropStyle
@@ -103,7 +105,8 @@ data class ContextChainReelsUiState(
         get() = (currentItem?.targetStartSeconds ?: 0) * 1_000L
 
     val segmentEndMs: Long
-        get() = ((currentItem?.clip?.endSeconds ?: 0) * 1_000L).coerceAtLeast(segmentStartMs + 1_000L)
+        get() = ((currentItem?.targetEndSeconds ?: currentItem?.clip?.endSeconds ?: 0) * 1_000L)
+            .coerceAtLeast(segmentStartMs + 1_000L)
 
     val hasMultiplePatterns: Boolean
         get() = patternDecks.size > 1
@@ -170,9 +173,11 @@ class ContextChainViewModel(
 
     private val analyzedSceneCache = ConcurrentHashMap<String, Map<String, AnalyzedSentence>>()
     private val resolvedBurstByKey = LinkedHashMap<String, ResolvedContextChain>()
+    private val sessionBlockedVideoIds = ConcurrentHashMap.newKeySet<String>()
     private var mainPatternDecks: List<PatternStoryDeck> = emptyList()
     private var lastMainPatternIndex: Int = 0
     private var lastMainClipIndex: Int = 0
+    private var consecutiveEmbedSkipCount: Int = 0
 
     private var timelineIndex = CueTimelineIndex(emptyList())
     private var timelineClipId: String? = null
@@ -328,8 +333,22 @@ class ContextChainViewModel(
             currentSpeed = prefs.defaultSpeed.coerceIn(0.5f, 2.0f)
             deckFlow.value = deckFlow.value.copy(subtitleMode = prefs.defaultSubtitleMode)
         }
+        observeNetworkQuality()
         observePlaybackCompletion()
         observeConnectivityLoss()
+        observeEmbedRestrictedAutoSkip()
+    }
+
+    /**
+     * Silently resolves the curated Flicks decks and prewarms initial HD posters + NLP tokens
+     * in the background WITHOUT touching or booting any WebView, so the very first tap onto
+     * the Flicks tab skips catalog loading (`0 ms` deck setup).
+     */
+    fun prewarmCatalogSilently() {
+        if (streamLoaded || loadStreamJob?.isActive == true) return
+        loadStreamJob = viewModelScope.launch {
+            loadCuratedDecksInternal(autoPlay = false, startMedia = false)
+        }
     }
 
     /**
@@ -339,7 +358,8 @@ class ContextChainViewModel(
     fun ensureReelsLoaded(autoPlay: Boolean = true) {
         if (streamLoaded && deckFlow.value.patternDecks.isNotEmpty()) {
             val deck = deckFlow.value
-            if (autoPlay && youTubePlayer.state.value.phase != PlaybackPhase.PLAYING) {
+            val phase = youTubePlayer.state.value.phase
+            if (autoPlay && phase != PlaybackPhase.PLAYING && phase != PlaybackPhase.BUFFERING) {
                 prepareActivePosition(
                     decks = deck.patternDecks,
                     patternIndex = deck.activePatternIndex,
@@ -349,13 +369,37 @@ class ContextChainViewModel(
             }
             return
         }
-        if (loadStreamJob?.isActive == true) return
+        val activeLoad = loadStreamJob
+        if (activeLoad?.isActive == true) {
+            if (autoPlay) {
+                viewModelScope.launch {
+                    activeLoad.join()
+                    val deck = deckFlow.value
+                    val phase = youTubePlayer.state.value.phase
+                    if (deck.patternDecks.isNotEmpty() &&
+                        phase != PlaybackPhase.PLAYING &&
+                        phase != PlaybackPhase.BUFFERING
+                    ) {
+                        prepareActivePosition(
+                            decks = deck.patternDecks,
+                            patternIndex = deck.activePatternIndex,
+                            clipIndex = deck.activeClipIndex,
+                            autoPlay = true,
+                        )
+                    }
+                }
+            }
+            return
+        }
         loadStreamJob = viewModelScope.launch {
-            loadCuratedDecksInternal(autoPlay = autoPlay)
+            loadCuratedDecksInternal(autoPlay = autoPlay, startMedia = true)
         }
     }
 
-    private suspend fun loadCuratedDecksInternal(autoPlay: Boolean) {
+    private suspend fun loadCuratedDecksInternal(
+        autoPlay: Boolean,
+        startMedia: Boolean = true,
+    ) {
         deckFlow.value = deckFlow.value.copy(isLoadingStream = true, streamError = null)
         val resolvedPairs = withContext(Dispatchers.IO) {
             coroutineScope {
@@ -364,7 +408,7 @@ class ContextChainViewModel(
                         val chain = youtubeCatalogRepository.resolveContextChain(
                             rawPhrase = spec.phraseEn,
                             meaningTr = spec.meaningTr,
-                            maxItems = ContextChainCatalog.BURST_SIZE,
+                            maxItems = CANDIDATE_POOL_SIZE,
                             strictSinglePerSource = true,
                         )
                         if (chain != null && chain.items.isNotEmpty()) spec to chain else null
@@ -391,7 +435,7 @@ class ContextChainViewModel(
                     normalizedKey = chain.normalizedKey,
                     phraseEn = spec.phraseEn,
                     meaningTr = spec.meaningTr,
-                    clipCount = chain.items.size,
+                    clipCount = chain.items.size.coerceAtMost(ContextChainCatalog.BURST_SIZE),
                 ),
             )
         }
@@ -426,7 +470,12 @@ class ContextChainViewModel(
             horizontalScrollTargetPattern = startPattern,
             horizontalScrollTargetClip = startClip,
         )
-        prepareActivePosition(decks, startPattern, startClip, autoPlay = autoPlay)
+        if (startMedia) {
+            prepareActivePosition(decks, startPattern, startClip, autoPlay = autoPlay)
+        } else {
+            decks.getOrNull(startPattern)?.clips?.getOrNull(startClip)?.clip?.let { analyzeClipCues(it) }
+            prewarm2DNeighbors(decks, startPattern, startClip)
+        }
     }
 
     /**
@@ -443,9 +492,10 @@ class ContextChainViewModel(
         val rememberedClip = (deck.clipIndexByDeckKey[targetDeck.deckKey] ?: 0)
             .coerceIn(0, (targetDeck.clips.size - 1).coerceAtLeast(0))
 
+        val phase = youTubePlayer.state.value.phase
         if (safePattern == deck.activePatternIndex &&
             rememberedClip == deck.activeClipIndex &&
-            youTubePlayer.state.value.phase == PlaybackPhase.PLAYING
+            (phase == PlaybackPhase.PLAYING || phase == PlaybackPhase.BUFFERING || phase == PlaybackPhase.LOADING)
         ) {
             return
         }
@@ -475,8 +525,9 @@ class ContextChainViewModel(
             deckFlow.value = deck.copy(clipIndexByDeckKey = updatedMap)
             return
         }
+        val phase = youTubePlayer.state.value.phase
         if (safeClip == deck.activeClipIndex &&
-            youTubePlayer.state.value.phase == PlaybackPhase.PLAYING
+            (phase == PlaybackPhase.PLAYING || phase == PlaybackPhase.BUFFERING || phase == PlaybackPhase.LOADING)
         ) {
             return
         }
@@ -777,6 +828,79 @@ class ContextChainViewModel(
     }
 
     /**
+     * Opens a 9:16 vertical Short tapped from Home ("Dikey Flicks") directly inside Flicks'
+     * full-screen vertical Story player, with sibling showcase Shorts preloaded for horizontal swipe.
+     */
+    fun openVerticalShortShowcase(
+        startReferenceId: String,
+        showcaseReferenceIds: List<String>,
+        autoPlay: Boolean = true,
+    ) {
+        if (startReferenceId.isBlank()) return
+        openChainJob?.cancel()
+        setTemporarySpeedBoost(false)
+        activeLookupFlow.value = null
+
+        val orderedIds = buildList(8) {
+            add(startReferenceId)
+            for (id in showcaseReferenceIds) {
+                if (id != startReferenceId && id.isNotBlank() && size < 8) {
+                    add(id)
+                }
+            }
+        }
+
+        deckFlow.value = deckFlow.value.copy(isLoadingStream = true, streamError = null)
+        openChainJob = viewModelScope.launch {
+            val hydrated = withContext(Dispatchers.IO) {
+                orderedIds.mapNotNull { refId ->
+                    youtubeCatalogRepository.getReferenceById(refId)
+                }
+            }
+            val items = hydrated.mapNotNull { clip ->
+                val cue = clip.licensedCues.firstOrNull() ?: return@mapNotNull null
+                ContextChainClipItem(
+                    clip = clip,
+                    matchedCue = cue,
+                    targetStartSeconds = clip.startSeconds.coerceAtLeast(0),
+                    isDistinctVideoPrimary = true,
+                    sourceFamily = ContextChainMatcher.sourceFamilyOf(clip.channelName, clip.videoId),
+                    targetEndSeconds = clip.endSeconds.coerceAtLeast(clip.startSeconds + 1),
+                )
+            }
+            if (items.isEmpty()) {
+                ensureReelsLoaded(autoPlay = autoPlay)
+                return@launch
+            }
+            val shortsDeck = PatternStoryDeck(
+                deckKey = "shorts_showcase_$startReferenceId",
+                patternKey = "shorts_showcase",
+                displayPhrase = "Dikey Flicks",
+                meaningTr = null,
+                clips = items,
+                isCustomFocus = true,
+            )
+            val customDecks = listOf(shortsDeck)
+            val deck = deckFlow.value
+            deckFlow.value = deck.copy(
+                isLoadingStream = false,
+                streamError = null,
+                patternDecks = customDecks,
+                activePatternIndex = 0,
+                activeClipIndex = 0,
+                clipIndexByDeckKey = mapOf(shortsDeck.deckKey to 0),
+                isCustomFocusStream = true,
+                customFocusPhrase = "Dikey Flicks",
+                streamRevision = deck.streamRevision + 1,
+                verticalScrollTarget = 0,
+                horizontalScrollTargetPattern = 0,
+                horizontalScrollTargetClip = 0,
+            )
+            prepareActivePosition(customDecks, 0, 0, autoPlay = autoPlay)
+        }
+    }
+
+    /**
      * Returns from a custom search/dictionary Story deck back to the 13-pattern main Reels stream.
      */
     fun exitCustomFocusStream(autoPlay: Boolean = true) {
@@ -1009,8 +1133,13 @@ class ContextChainViewModel(
     internal fun lastPreloadWindowForTest(): List<YouTubePreloadSpec> =
         youTubePlayer.lastPreloadWindowForTest()
 
+    internal fun currentNetworkQualityForTest(): NetworkQualityTier =
+        youTubePlayer.currentNetworkQualityForTest()
+
     internal fun simulatePlayerReadyForTest() = youTubePlayer.onBridgeReady()
     internal fun simulatePlayerStateForTest(stateCode: Int) = youTubePlayer.onBridgeStateChanged(stateCode)
+    internal fun simulatePlayerErrorForTest(errorCode: Int) = youTubePlayer.onBridgeError(errorCode)
+    internal fun isVerticalAspectModeForTest(): Boolean = youTubePlayer.isVerticalModeForTest()
 
     private fun commitPosition(
         patternIndex: Int,
@@ -1050,28 +1179,12 @@ class ContextChainViewModel(
     private fun buildPatternDecks(
         chains: List<ResolvedContextChain>,
         orderMode: ReelOrderMode,
-    ): List<PatternStoryDeck> {
-        val orderedChains = if (orderMode == ReelOrderMode.SHUFFLED) {
-            chains.shuffled(shuffleRandom)
-        } else {
-            chains
-        }
-        return orderedChains.map { chain ->
-            val clips = if (orderMode == ReelOrderMode.SHUFFLED) {
-                chain.items.shuffled(shuffleRandom)
-            } else {
-                chain.items
-            }
-            PatternStoryDeck(
-                deckKey = "deck_${chain.normalizedKey}",
-                patternKey = chain.normalizedKey,
-                displayPhrase = chain.displayPhrase,
-                meaningTr = chain.meaningTr,
-                clips = clips,
-                isCustomFocus = false,
-            )
-        }
-    }
+    ): List<PatternStoryDeck> = FlicksRetentionScheduler.scheduleDecks(
+        chains = chains,
+        orderMode = orderMode,
+        burstSize = ContextChainCatalog.BURST_SIZE,
+        shuffleRandom = shuffleRandom,
+    )
 
     private fun findPositionInMainDecks(
         normalizedPhrase: String,
@@ -1106,6 +1219,7 @@ class ContextChainViewModel(
         analyzeClipCues(clip)
         prewarm2DNeighbors(decks, patternIndex, clipIndex)
         push2DPreloadWindow(decks, patternIndex, clipIndex)
+        youTubePlayer.setAspectMode(clip.isVerticalShort)
 
         if (!networkStatusProvider.checkNow()) {
             youTubePlayer.reportOfflineBeforeLoad()
@@ -1116,7 +1230,7 @@ class ContextChainViewModel(
                 clipId = targetDeck.clipKeyAt(clipIndex),
                 videoId = clip.videoId,
                 startSeconds = item.targetStartSeconds,
-                endSeconds = clip.endSeconds,
+                endSeconds = item.targetEndSeconds,
                 hasLicensedTranscript = clip.hasLicensedTranscript,
             ),
             initialSpeed = currentSpeed,
@@ -1148,7 +1262,7 @@ class ContextChainViewModel(
                         sceneKey = key,
                         videoId = item.clip.videoId,
                         startSeconds = item.targetStartSeconds,
-                        endSeconds = item.clip.endSeconds,
+                        endSeconds = item.targetEndSeconds,
                     ),
                 )
             }
@@ -1156,52 +1270,103 @@ class ContextChainViewModel(
         youTubePlayer.updatePreloadWindow(specs)
     }
 
+    /**
+     * 2D Story × Reels Priority Preload Graph:
+     * Simultaneously prioritizes:
+     * 1. `(P, C+1)` — immediate next Story in current expression
+     * 2. `(P+1, nextClip)` — first Story of next expression (vertical swipe down)
+     * 3. `(P, C+2)` — second Story ahead in current expression
+     * 4. `(P+1, nextClip+1)` — second Story of next expression (swipe down -> swipe right!)
+     * 5. `(P, C-1)` — previous Story in current expression
+     * 6. `(P-1, prevClip)` — previous expression
+     * 7. `(P+1, nextClip+2)` — third Story of next expression (swipe down -> swipe right ×2!)
+     * 8. `(P+2, next2Clip)` — expression +2 Story 1
+     * 9. `(P, C+3)`, `(P+2, next2Clip+1)`, `(P-1, prevClip+1)`, `(P, C+4)`
+     */
     private fun collect2DNeighborTargets(
         decks: List<PatternStoryDeck>,
         patternIndex: Int,
         clipIndex: Int,
     ): List<Pair<Int, Int>> {
         val currentDeck = decks.getOrNull(patternIndex) ?: return emptyList()
-        val result = ArrayList<Pair<Int, Int>>(10)
+        val result = ArrayList<Pair<Int, Int>>(12)
+        val seen = HashSet<Long>(24)
         val clipMap = deckFlow.value.clipIndexByDeckKey
 
-        // 1) Immediate horizontal Story next (same pattern, clip + 1)
-        if (clipIndex + 1 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex + 1))
+        fun addIfValid(pIdx: Int, cIdx: Int) {
+            val d = decks.getOrNull(pIdx) ?: return
+            if (cIdx !in d.clips.indices) return
+            if (pIdx == patternIndex && cIdx == clipIndex) return
+            val packed = (pIdx.toLong() shl 32) or (cIdx.toLong() and 0xFFFF_FFFFL)
+            if (seen.add(packed)) {
+                result.add(pIdx to cIdx)
+            }
         }
-        // 2) Immediate vertical Reels next (next pattern, remembered/first clip)
-        if (patternIndex + 1 in decks.indices) {
-            val nextDeck = decks[patternIndex + 1]
-            val nextClip = (clipMap[nextDeck.deckKey] ?: 0).coerceIn(0, (nextDeck.clips.size - 1).coerceAtLeast(0))
-            result.add((patternIndex + 1) to nextClip)
+
+        val nextDeck = decks.getOrNull(patternIndex + 1)
+        val nextClip = if (nextDeck != null) {
+            (clipMap[nextDeck.deckKey] ?: 0).coerceIn(0, (nextDeck.clips.size - 1).coerceAtLeast(0))
+        } else {
+            0
         }
+        val prevDeck = decks.getOrNull(patternIndex - 1)
+        val prevClip = if (prevDeck != null) {
+            (clipMap[prevDeck.deckKey] ?: 0).coerceIn(0, (prevDeck.clips.size - 1).coerceAtLeast(0))
+        } else {
+            0
+        }
+        val next2Deck = decks.getOrNull(patternIndex + 2)
+        val next2Clip = if (next2Deck != null) {
+            (clipMap[next2Deck.deckKey] ?: 0).coerceIn(0, (next2Deck.clips.size - 1).coerceAtLeast(0))
+        } else {
+            0
+        }
+
+        // 1) Immediate horizontal Story +1
+        addIfValid(patternIndex, clipIndex + 1)
+        // 2) Immediate vertical Reels +1 (next expression, Story 1 / remembered)
+        if (nextDeck != null) addIfValid(patternIndex + 1, nextClip)
         // 3) Horizontal Story +2
-        if (clipIndex + 2 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex + 2))
+        addIfValid(patternIndex, clipIndex + 2)
+        // 4) Next expression Story 2 (instant "swipe down -> swipe right/left"!)
+        if (nextDeck != null) {
+            val nextStory2 = when {
+                nextClip + 1 in nextDeck.clips.indices -> nextClip + 1
+                nextClip - 1 in nextDeck.clips.indices -> nextClip - 1
+                else -> -1
+            }
+            if (nextStory2 >= 0) addIfValid(patternIndex + 1, nextStory2)
         }
-        // 4) Horizontal Story -1
-        if (clipIndex - 1 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex - 1))
+        // 5) Horizontal Story -1
+        addIfValid(patternIndex, clipIndex - 1)
+        // 6) Vertical Reels -1 (previous expression)
+        if (prevDeck != null) addIfValid(patternIndex - 1, prevClip)
+        // 7) Next expression Story 3 (instant "swipe down -> swipe right x2"!)
+        if (nextDeck != null) {
+            val nextStory3 = when {
+                nextClip + 2 in nextDeck.clips.indices -> nextClip + 2
+                nextClip - 2 in nextDeck.clips.indices -> nextClip - 2
+                nextClip - 1 in nextDeck.clips.indices -> nextClip - 1
+                else -> -1
+            }
+            if (nextStory3 >= 0) addIfValid(patternIndex + 1, nextStory3)
         }
-        // 5) Vertical Reels -1 (previous pattern)
-        if (patternIndex - 1 in decks.indices) {
-            val prevDeck = decks[patternIndex - 1]
-            val prevClip = (clipMap[prevDeck.deckKey] ?: 0).coerceIn(0, (prevDeck.clips.size - 1).coerceAtLeast(0))
-            result.add((patternIndex - 1) to prevClip)
+        // 8) Vertical Reels +2 Story 1
+        if (next2Deck != null) addIfValid(patternIndex + 2, next2Clip)
+        // 9) Horizontal Story +3
+        addIfValid(patternIndex, clipIndex + 3)
+        // 10) Vertical Reels +2 Story 2
+        if (next2Deck != null && next2Clip + 1 in next2Deck.clips.indices) {
+            addIfValid(patternIndex + 2, next2Clip + 1)
         }
-        // 6) Remaining Story clips in current pattern + Vertical Reels +2
-        if (clipIndex + 3 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex + 3))
+        // 11) Vertical Reels -1 Story 2
+        if (prevDeck != null) {
+            val prevStory2 = if (prevClip + 1 in prevDeck.clips.indices) prevClip + 1 else prevClip - 1
+            if (prevStory2 in prevDeck.clips.indices) addIfValid(patternIndex - 1, prevStory2)
         }
-        if (patternIndex + 2 in decks.indices) {
-            result.add((patternIndex + 2) to 0)
-        }
-        if (clipIndex + 4 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex + 4))
-        }
-        if (clipIndex - 2 in currentDeck.clips.indices) {
-            result.add(patternIndex to (clipIndex - 2))
-        }
+        // 12) Remaining Story clips in current expression
+        addIfValid(patternIndex, clipIndex + 4)
+        addIfValid(patternIndex, clipIndex - 2)
         return result
     }
 
@@ -1212,18 +1377,34 @@ class ContextChainViewModel(
     ) {
         prewarmJob?.cancel()
         val neighbors = collect2DNeighborTargets(decks, patternIndex, clipIndex)
+        val tier = networkStatusProvider.currentNetworkQualityNow()
+        val maxPosters = when (tier) {
+            NetworkQualityTier.HIGH -> 12
+            NetworkQualityTier.BALANCED -> 8
+            NetworkQualityTier.DATA_SAVER -> 4
+            NetworkQualityTier.OFFLINE -> 0
+        }
+        val maxNlp = when (tier) {
+            NetworkQualityTier.HIGH -> 8
+            NetworkQualityTier.BALANCED -> 5
+            NetworkQualityTier.DATA_SAVER -> 3
+            NetworkQualityTier.OFFLINE -> 4
+        }
         prewarmJob = viewModelScope.launch(Dispatchers.IO) {
-            val videoIds = ArrayList<String>(10)
-            decks.getOrNull(patternIndex)?.clips?.getOrNull(clipIndex)?.clip?.videoId?.let { videoIds.add(it) }
-            for ((pIdx, cIdx) in neighbors) {
-                val vid = decks.getOrNull(pIdx)?.clips?.getOrNull(cIdx)?.clip?.videoId ?: continue
-                if (vid !in videoIds) videoIds.add(vid)
-            }
-            if (videoIds.isNotEmpty()) {
-                YouTubePosterCache.prefetch(videoIds, maxCount = 9)
+            if (maxPosters > 0) {
+                val videoIds = ArrayList<String>(maxPosters)
+                decks.getOrNull(patternIndex)?.clips?.getOrNull(clipIndex)?.clip?.videoId?.let { videoIds.add(it) }
+                for ((pIdx, cIdx) in neighbors) {
+                    val vid = decks.getOrNull(pIdx)?.clips?.getOrNull(cIdx)?.clip?.videoId ?: continue
+                    if (vid !in videoIds) videoIds.add(vid)
+                    if (videoIds.size >= maxPosters) break
+                }
+                if (videoIds.isNotEmpty()) {
+                    YouTubePosterCache.prefetch(videoIds, maxCount = maxPosters)
+                }
             }
             withContext(Dispatchers.Default) {
-                for ((pIdx, cIdx) in neighbors.take(5)) {
+                for ((pIdx, cIdx) in neighbors.take(maxNlp)) {
                     val clip = decks.getOrNull(pIdx)?.clips?.getOrNull(cIdx)?.clip ?: continue
                     if (analyzedSceneCache.containsKey(clip.referenceId)) continue
                     val analyzed = HashMap<String, AnalyzedSentence>(clip.licensedCues.size)
@@ -1267,10 +1448,79 @@ class ContextChainViewModel(
                 .collect { phase ->
                     val prev = lastObservedPhase
                     lastObservedPhase = phase
+                    if (phase == PlaybackPhase.PLAYING) {
+                        consecutiveEmbedSkipCount = 0
+                    }
                     if (phase == PlaybackPhase.ENDED && prev != PlaybackPhase.ENDED) {
                         handleClipEnded()
                     }
                 }
+        }
+    }
+
+    /**
+     * Zero-dead-end runtime guard: if YouTube reports Error 101/150 (embed disabled by owner/region)
+     * or Error 100 (removed/private) on the active Flicks clip, immediately quarantine that videoId
+     * for the session and swap in an unblocked alternative from the pattern's candidate pool (or
+     * seamlessly advance to the next playable Story clip) so the user is never trapped on an error card.
+     */
+    private fun observeEmbedRestrictedAutoSkip() {
+        viewModelScope.launch {
+            youTubePlayer.lastError.collect { error ->
+                if (error == null) return@collect
+                val isUnplayableInEmbed = error.kind == YouTubeErrorKind.EMBED_DISABLED_BY_OWNER ||
+                    error.kind == YouTubeErrorKind.VIDEO_NOT_FOUND_OR_PRIVATE
+                if (!isUnplayableInEmbed) return@collect
+                if (!networkStatusProvider.checkNow()) return@collect
+
+                val deckState = deckFlow.value
+                val decks = deckState.patternDecks
+                val currentDeck = decks.getOrNull(deckState.activePatternIndex) ?: return@collect
+                val failedItem = currentDeck.clips.getOrNull(deckState.activeClipIndex) ?: return@collect
+                sessionBlockedVideoIds.add(failedItem.clip.videoId)
+
+                if (consecutiveEmbedSkipCount >= MAX_CONSECUTIVE_EMBED_SKIPS) return@collect
+                consecutiveEmbedSkipCount += 1
+
+                val existingVideoIds = currentDeck.clips.mapTo(HashSet()) { it.clip.videoId }
+                val existingFamilies = currentDeck.clips
+                    .filterIndexed { idx, _ -> idx != deckState.activeClipIndex }
+                    .mapTo(HashSet()) { it.sourceFamily }
+
+                val candidatePool = resolvedBurstByKey[currentDeck.patternKey]?.items.orEmpty()
+                val replacement = candidatePool.firstOrNull { cand ->
+                    cand.clip.videoId !in sessionBlockedVideoIds &&
+                        cand.clip.videoId !in existingVideoIds &&
+                        cand.sourceFamily !in existingFamilies
+                } ?: candidatePool.firstOrNull { cand ->
+                    cand.clip.videoId !in sessionBlockedVideoIds &&
+                        cand.clip.videoId !in existingVideoIds
+                }
+
+                if (replacement != null) {
+                    val updatedClips = currentDeck.clips.toMutableList().apply {
+                        set(deckState.activeClipIndex, replacement)
+                    }
+                    val updatedDeck = currentDeck.copy(clips = updatedClips)
+                    val updatedDecks = decks.toMutableList().apply {
+                        set(deckState.activePatternIndex, updatedDeck)
+                    }
+                    if (!deckState.isCustomFocusStream && deckState.activePatternIndex in mainPatternDecks.indices) {
+                        mainPatternDecks = mainPatternDecks.toMutableList().apply {
+                            set(deckState.activePatternIndex, updatedDeck)
+                        }
+                    }
+                    deckFlow.value = deckState.copy(patternDecks = updatedDecks)
+                    prepareActivePosition(
+                        decks = updatedDecks,
+                        patternIndex = deckState.activePatternIndex,
+                        clipIndex = deckState.activeClipIndex,
+                        autoPlay = true,
+                    )
+                } else {
+                    stepNextStoryClip(autoPlay = true)
+                }
+            }
         }
     }
 
@@ -1281,6 +1531,20 @@ class ContextChainViewModel(
             deck.loopSegment -> replayCurrentClip()
             deck.autoAdvance && activeLookupFlow.value == null -> stepNextStoryClip(autoPlay = true)
             else -> Unit
+        }
+    }
+
+    private fun observeNetworkQuality() {
+        youTubePlayer.updateNetworkQuality(networkStatusProvider.currentNetworkQualityNow())
+        viewModelScope.launch {
+            networkStatusProvider.networkQuality
+                .collect { tier ->
+                    youTubePlayer.updateNetworkQuality(tier)
+                    val deck = deckFlow.value
+                    if (deck.patternDecks.isNotEmpty() && tier != NetworkQualityTier.OFFLINE) {
+                        prewarm2DNeighbors(deck.patternDecks, deck.activePatternIndex, deck.activeClipIndex)
+                    }
+                }
         }
     }
 
@@ -1316,6 +1580,9 @@ class ContextChainViewModel(
     }
 
     companion object {
+        private const val CANDIDATE_POOL_SIZE = 18
+        private const val MAX_CONSECUTIVE_EMBED_SKIPS = 5
+
         fun factory(
             youtubeCatalogRepository: YouTubeCatalogRepository,
             networkStatusProvider: NetworkStatusProvider,

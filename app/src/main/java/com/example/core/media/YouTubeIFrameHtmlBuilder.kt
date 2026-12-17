@@ -28,8 +28,17 @@ object YouTubeIFrameHtmlBuilder {
 
     const val DEFAULT_MAX_POOL_SLOTS = 3
     const val DEFAULT_MAX_HOT_STANDBY = 1
+    const val DATA_SAVER_MAX_POOL_SLOTS = 2
+    const val DATA_SAVER_MAX_HOT_STANDBY = 1
+    const val BALANCED_MAX_POOL_SLOTS = 4
+    const val BALANCED_MAX_HOT_STANDBY = 2
+    const val HIGH_MAX_POOL_SLOTS = 5
+    const val HIGH_MAX_HOT_STANDBY = 3
+    const val MAX_ALLOWED_POOL_SLOTS = 5
     const val SAFE_MAX_POOL_SLOTS = 1
     const val SAFE_MAX_HOT_STANDBY = 0
+    const val DEFAULT_INITIAL_PRELOAD_DELAY_MS = 320
+    const val DEFAULT_STANDBY_STEP_DELAY_MS = 220
 
     fun build(
         videoId: String,
@@ -41,6 +50,9 @@ object YouTubeIFrameHtmlBuilder {
         initialSceneKey: String = "",
         maxPoolSlots: Int = DEFAULT_MAX_POOL_SLOTS,
         maxHotStandby: Int = DEFAULT_MAX_HOT_STANDBY,
+        initialPreloadDelayMs: Int = DEFAULT_INITIAL_PRELOAD_DELAY_MS,
+        standbyStepDelayMs: Int = DEFAULT_STANDBY_STEP_DELAY_MS,
+        initialVerticalMode: Boolean = false,
     ): String {
         require(YouTubeUrlValidator.isValidVideoId(videoId)) {
             "Invalid YouTube videoId: $videoId"
@@ -48,8 +60,10 @@ object YouTubeIFrameHtmlBuilder {
         val safeStart = startSeconds.coerceAtLeast(0)
         val safeEnd = if (endSeconds > safeStart) endSeconds else 0
         val safeSpeed = initialSpeed.coerceIn(0.5f, 2.0f)
-        val safePoolSlots = maxPoolSlots.coerceIn(1, DEFAULT_MAX_POOL_SLOTS)
+        val safePoolSlots = maxPoolSlots.coerceIn(1, MAX_ALLOWED_POOL_SLOTS)
         val safeHotStandby = maxHotStandby.coerceIn(0, (safePoolSlots - 1).coerceAtLeast(0))
+        val safeInitialDelayMs = initialPreloadDelayMs.coerceIn(100, 1500)
+        val safeStepDelayMs = standbyStepDelayMs.coerceIn(100, 1200)
         val endParamLine = if (safeEnd > 0) "end: $safeEnd," else ""
         val autoPlayFlag = if (autoPlay) 1 else 0
         val controlsFlag = if (showNativeControls) 1 else 0
@@ -130,6 +144,10 @@ object YouTubeIFrameHtmlBuilder {
                   overflow: hidden;
                   contain: strict;
                 }
+                #player-deck.vertical-mode {
+                  width: 100%;
+                  height: 100%;
+                }
                 .yt-slot {
                   position: absolute;
                   top: 0;
@@ -149,18 +167,18 @@ object YouTubeIFrameHtmlBuilder {
               </style>
             </head>
             <body>
-              <div id="player-deck">
+              <div id="player-deck"${if (initialVerticalMode) " class=\"vertical-mode\"" else ""}>
                 <div id="slot-0" class="yt-slot active"><div id="player"></div></div>
               </div>
               <script>
                 (function() {
                   var MAX_POOL_SLOTS = $safePoolSlots;
                   var MAX_HOT_STANDBY = $safeHotStandby;
-                  var INITIAL_PRELOAD_DELAY_MS = 700;
-                  var STANDBY_STEP_DELAY_MS = 500;
-                  var WARM_TIMEOUT_MS = 2800;
+                  var INITIAL_PRELOAD_DELAY_MS = $safeInitialDelayMs;
+                  var STANDBY_STEP_DELAY_MS = $safeStepDelayMs;
+                  var WARM_TIMEOUT_MS = 2400;
                   var COLD_REVEAL_DELAY_MS = 520;
-                  var HOT_REVEAL_DELAY_MS = 380;
+                  var HOT_REVEAL_DELAY_MS = 140;
                   var CLEAN_REVEAL_DELAY_MS = COLD_REVEAL_DELAY_MS;
                   var SHOW_NATIVE_CONTROLS = ${if (showNativeControls) "true" else "false"};
 
@@ -299,7 +317,8 @@ object YouTubeIFrameHtmlBuilder {
                       var d = Number(ytPlayer.getDuration()) || 0;
                       var curSlot = activeSlot();
                       var pState = (typeof ytPlayer.getPlayerState === 'function') ? Number(ytPlayer.getPlayerState()) : -1;
-                      if (curSlot && curSlot.el && !curSlot.el.classList.contains('revealed') && pState === 1 && t >= segStartSec + 0.60) {
+                      var revealThresholdSec = (curSlot && curSlot.warmed) ? 0.22 : 0.60;
+                      if (curSlot && curSlot.el && !curSlot.el.classList.contains('revealed') && pState === 1 && t >= segStartSec + revealThresholdSec) {
                         revealSlotNow(curSlot);
                       }
                       if (Math.abs(t - lastReportedSec) >= 0.04 || Math.abs(d - lastReportedDur) >= 0.5) {
@@ -459,11 +478,10 @@ object YouTubeIFrameHtmlBuilder {
                                 if (typeof event.target.playVideo === 'function') event.target.playVideo();
                               } else {
                                 if (typeof event.target.mute === 'function') event.target.mute();
-                                if (slot.wantsHot && !hostPaused) {
+                                if (slot.wantsHot && !hostPaused && warmingSlotId === null) {
                                   startSilentWarm(slot);
-                                } else {
-                                  schedulePreloadStep(STANDBY_STEP_DELAY_MS);
                                 }
+                                schedulePreloadStep(STANDBY_STEP_DELAY_MS);
                               }
                             } catch (_) {}
                           },
@@ -556,40 +574,92 @@ object YouTubeIFrameHtmlBuilder {
                   function schedulePreloadStep(delayMs) {
                     if (hostPaused || !playerReady || preloadWindow.length === 0) return;
                     if (preloadTimer !== null) return;
-                    var waitMs = Math.max(250, delayMs || STANDBY_STEP_DELAY_MS);
+                    var waitMs = Math.max(120, delayMs || STANDBY_STEP_DELAY_MS);
                     preloadTimer = window.setTimeout(function() {
                       preloadTimer = null;
                       pumpPreloadQueue();
                     }, waitMs);
                   }
 
+                  function destroyStandbySlot(slot) {
+                    if (!slot || slot.id === activeSlotId) return;
+                    clearWarmTimer(slot);
+                    clearRevealTimer(slot);
+                    if (warmingSlotId === slot.id) warmingSlotId = null;
+                    try {
+                      if (slot.player && typeof slot.player.pauseVideo === 'function') slot.player.pauseVideo();
+                      if (slot.player && typeof slot.player.destroy === 'function') slot.player.destroy();
+                    } catch (_) {}
+                    try {
+                      if (slot.el && slot.el.parentNode) slot.el.parentNode.removeChild(slot.el);
+                    } catch (_) {}
+                    for (var i = slots.length - 1; i >= 0; i--) {
+                      if (slots[i].id === slot.id) {
+                        slots.splice(i, 1);
+                        break;
+                      }
+                    }
+                  }
+
+                  function trimExcessStandbySlots() {
+                    while (slots.length > MAX_POOL_SLOTS) {
+                      var victim = null;
+                      for (var i = 0; i < slots.length; i++) {
+                        var cand = slots[i];
+                        if (cand.id === activeSlotId || cand.warming) continue;
+                        if (!victim || cand.lastUsedAt < victim.lastUsedAt) {
+                          victim = cand;
+                        }
+                      }
+                      if (!victim) break;
+                      destroyStandbySlot(victim);
+                    }
+                  }
+
                   function pumpPreloadQueue() {
                     if (hostPaused || !playerReady || preloadWindow.length === 0) return;
+                    trimExcessStandbySlots();
                     var targets = selectStandbyTargets();
                     if (MAX_POOL_SLOTS <= 1 || !activePlaybackStarted || targets.length === 0) return;
 
                     var targetVideoSet = {};
+                    var hotVideoSet = {};
                     for (var k = 0; k < targets.length; k++) {
                       targetVideoSet[targets[k].videoId] = true;
-                    }
-
-                    // 1) If a top-priority standby target is already loaded & cued, silently hot-buffer it
-                    for (var h = 0; h < targets.length && h < MAX_HOT_STANDBY; h++) {
-                      var hotTarget = targets[h];
-                      for (var sIdx = 0; sIdx < slots.length; sIdx++) {
-                        var st = slots[sIdx];
-                        if (st.id === activeSlotId) continue;
-                        if (st.videoId === hotTarget.videoId) {
-                          st.wantsHot = true;
-                          if (st.ready && !st.warmed && !st.warming && warmingSlotId === null) {
-                            startSilentWarm(st);
-                            return;
-                          }
-                        }
+                      if (k < MAX_HOT_STANDBY) {
+                        hotVideoSet[targets[k].videoId] = true;
                       }
                     }
 
-                    // 2) Materialize or recycle ONE missing unique-videoId standby slot per tick (memory-safe)
+                    // Sync wantsHot flags so demoted slots never steal decoder cycles
+                    for (var fIdx = 0; fIdx < slots.length; fIdx++) {
+                      var fSlot = slots[fIdx];
+                      if (fSlot.id !== activeSlotId) {
+                        fSlot.wantsHot = Boolean(hotVideoSet[fSlot.videoId]);
+                      }
+                    }
+
+                    // 1) Strictly 1-at-a-time serial silent warming for top-priority hot standby targets (Rule #8 crash-safe)
+                    if (warmingSlotId === null) {
+                      for (var h = 0; h < targets.length && h < MAX_HOT_STANDBY; h++) {
+                        var hotTarget = targets[h];
+                        var startedWarm = false;
+                        for (var sIdx = 0; sIdx < slots.length; sIdx++) {
+                          var st = slots[sIdx];
+                          if (st.id === activeSlotId) continue;
+                          if (st.videoId === hotTarget.videoId && st.ready && !st.warmed && !st.warming) {
+                            startSilentWarm(st);
+                            startedWarm = true;
+                            break;
+                          }
+                        }
+                        if (startedWarm) break;
+                      }
+                    }
+
+                    // 2) Materialize or recycle ONE missing standby iframe shell (autoplay:0, zero extra video decoder)
+                    var hasMoreMissing = false;
+                    var materializedOne = false;
                     for (var tIdx = 0; tIdx < targets.length; tIdx++) {
                       var item = targets[tIdx];
                       var isHot = tIdx < MAX_HOT_STANDBY;
@@ -602,10 +672,15 @@ object YouTubeIFrameHtmlBuilder {
                         }
                       }
                       if (exists) continue;
+                      if (materializedOne) {
+                        hasMoreMissing = true;
+                        break;
+                      }
 
                       if (slots.length < MAX_POOL_SLOTS) {
                         createStandbySlot(item, isHot);
-                        return;
+                        materializedOne = true;
+                        continue;
                       }
 
                       // Recycle the standby slot outside the active standby videoId set (oldest first)
@@ -636,9 +711,12 @@ object YouTubeIFrameHtmlBuilder {
                             victim.player.cueVideoById(cuePayload);
                           }
                         } catch (_) {}
-                        schedulePreloadStep(STANDBY_STEP_DELAY_MS);
-                        return;
+                        materializedOne = true;
                       }
+                    }
+
+                    if (materializedOne || hasMoreMissing) {
+                      schedulePreloadStep(STANDBY_STEP_DELAY_MS);
                     }
                   }
 
@@ -751,10 +829,36 @@ object YouTubeIFrameHtmlBuilder {
                     createPlayer();
                   };
 
+                  window.sceneLineSetAspectMode = function(isVertical) {
+                    var deck = document.getElementById('player-deck');
+                    if (!deck) return;
+                    if (isVertical) {
+                      deck.classList.add('vertical-mode');
+                    } else {
+                      deck.classList.remove('vertical-mode');
+                    }
+                  };
+
+                  window.sceneLineSetDeckBudget = function(poolSlots, hotStandby, initDelayMs, stepDelayMs) {
+                    var nextPool = Math.max(1, Math.min($MAX_ALLOWED_POOL_SLOTS, Math.floor(Number(poolSlots) || 1)));
+                    var nextHot = Math.max(0, Math.min(nextPool - 1, Math.floor(Number(hotStandby) || 0)));
+                    var nextInit = Math.max(100, Math.min(1500, Math.floor(Number(initDelayMs) || INITIAL_PRELOAD_DELAY_MS)));
+                    var nextStep = Math.max(100, Math.min(1200, Math.floor(Number(stepDelayMs) || STANDBY_STEP_DELAY_MS)));
+                    MAX_POOL_SLOTS = nextPool;
+                    MAX_HOT_STANDBY = nextHot;
+                    INITIAL_PRELOAD_DELAY_MS = nextInit;
+                    STANDBY_STEP_DELAY_MS = nextStep;
+                    trimExcessStandbySlots();
+                    if (activePlaybackStarted && !hostPaused && MAX_POOL_SLOTS > 1 && preloadWindow.length > 0) {
+                      clearPreloadTimer();
+                      schedulePreloadStep(STANDBY_STEP_DELAY_MS);
+                    }
+                  };
+
                   window.sceneLineSetPreloadWindow = function(entries) {
                     if (!Array.isArray(entries)) return;
                     var clean = [];
-                    for (var i = 0; i < entries.length && clean.length < 11; i++) {
+                    for (var i = 0; i < entries.length && clean.length < 12; i++) {
                       var item = entries[i];
                       if (!item || !isValidVideoId(item.videoId)) continue;
                       var s = Math.max(0, Math.floor(Number(item.startSec) || 0));
@@ -765,7 +869,12 @@ object YouTubeIFrameHtmlBuilder {
                       clean.push({ key: key, videoId: item.videoId, startSec: s, endSec: e > s ? e : 0 });
                     }
                     preloadWindow = clean;
-                    schedulePreloadStep(activePlaybackStarted ? STANDBY_STEP_DELAY_MS : INITIAL_PRELOAD_DELAY_MS);
+                    if (activePlaybackStarted && !hostPaused) {
+                      clearPreloadTimer();
+                      schedulePreloadStep(Math.min(180, STANDBY_STEP_DELAY_MS));
+                    } else {
+                      schedulePreloadStep(INITIAL_PRELOAD_DELAY_MS);
+                    }
                   };
 
                   window.sceneLinePlay = function() {
@@ -774,7 +883,18 @@ object YouTubeIFrameHtmlBuilder {
                     if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
                       disableYouTubeCaptions(ytPlayer);
                       if (!globalMuted && typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                      if (segEndSec > segStartSec && typeof ytPlayer.getCurrentTime === 'function' && typeof ytPlayer.seekTo === 'function') {
+                        var nowSec = Number(ytPlayer.getCurrentTime()) || 0;
+                        if (nowSec >= segEndSec - 0.35 || nowSec < segStartSec - 0.5) {
+                          ytPlayer.seekTo(segStartSec, true);
+                        }
+                      }
                       ytPlayer.playVideo();
+                      if (typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
+                        var curSlot = activeSlot();
+                        if (curSlot) scheduleSlotReveal(curSlot, 0);
+                        startPolling();
+                      }
                     }
                   };
                   window.sceneLinePause = function() {
@@ -973,8 +1093,17 @@ object YouTubeIFrameHtmlBuilder {
                           targetSlot.startSec = s;
                           targetSlot.endSec = segEndSec;
                         }
-                        // Instant in-buffer seek: skips full YouTube DASH pipeline teardown & re-buffer
-                        ytPlayer.seekTo(s, true);
+                        // Skip redundant seekTo when an already-cued exact standby slot is sitting right at startSec
+                        var needsSeek = true;
+                        if (exactSlot && typeof ytPlayer.getCurrentTime === 'function') {
+                          var cuedSec = Number(ytPlayer.getCurrentTime()) || 0;
+                          if (Math.abs(cuedSec - s) <= 0.7) {
+                            needsSeek = false;
+                          }
+                        }
+                        if (needsSeek) {
+                          ytPlayer.seekTo(s, true);
+                        }
                         if (autoPlay && typeof ytPlayer.playVideo === 'function') {
                           ytPlayer.playVideo();
                           startPolling();

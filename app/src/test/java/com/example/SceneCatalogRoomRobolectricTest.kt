@@ -52,7 +52,7 @@ import java.io.File
 import kotlin.system.measureTimeMillis
 
 /**
- * Verifies SceneLine's indexed pre-packaged Room SQLite catalog database (`sceneline_catalog.v2.db`),
+ * Verifies SceneLine's indexed pre-packaged Room SQLite catalog database (`sceneline_catalog.v11.db`),
  * 100% EN+TR subtitle guarantee, FTS4 prefix search, paginated queue/discover streaming, and
  * constant-RAM scaling at 10,000+ scenes.
  */
@@ -96,12 +96,12 @@ class SceneCatalogRoomRobolectricTest {
 
                 // 1) Deck summary via indexed GROUP BY (zero full-table hydration)
                 val summary = repo.getDeckSummary()
-                assertEquals(491, summary.totalCount)
+                assertEquals(999, summary.totalCount)
                 assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), summary.orderedCefrLevels)
-                assertEquals(491, summary.cefrCounts.values.sum())
-                assertTrue("Expected >= 117 curated A1 scenes, got ${summary.cefrCounts["A1"]}", (summary.cefrCounts["A1"] ?: 0) >= 117)
-                assertTrue("Expected >= 136 curated A2 scenes, got ${summary.cefrCounts["A2"]}", (summary.cefrCounts["A2"] ?: 0) >= 136)
-                assertTrue("Expected >= 161 curated B1 scenes, got ${summary.cefrCounts["B1"]}", (summary.cefrCounts["B1"] ?: 0) >= 161)
+                assertEquals(999, summary.cefrCounts.values.sum())
+                assertTrue("Expected >= 270 curated A1 scenes, got ${summary.cefrCounts["A1"]}", (summary.cefrCounts["A1"] ?: 0) >= 270)
+                assertTrue("Expected >= 220 curated A2 scenes, got ${summary.cefrCounts["A2"]}", (summary.cefrCounts["A2"] ?: 0) >= 220)
+                assertTrue("Expected >= 220 curated B1 scenes, got ${summary.cefrCounts["B1"]}", (summary.cefrCounts["B1"] ?: 0) >= 220)
                 assertEquals("Zero scenes should be hydrated by summary query", 0, repo.hydratedCacheSizeForTest())
 
                 // 1b) ABSOLUTE RED LINE: 100% of scenes MUST have synced EN + TR subtitles (0 exceptions)
@@ -109,7 +109,17 @@ class SceneCatalogRoomRobolectricTest {
                 val unsubtitledCount = readable.query(
                     "SELECT COUNT(*) FROM catalog_scenes WHERE hasLicensedTranscript != 1 OR cueCount < 1 OR transcriptLicenseState != 'VERIFIED_OPEN_LICENSE'",
                 ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else -1 }
-                assertEquals("ZERO unsubtitled scenes may exist in sceneline_catalog.v6.db", 0, unsubtitledCount)
+                assertEquals("ZERO unsubtitled scenes may exist in sceneline_catalog.v11.db", 0, unsubtitledCount)
+
+                val verticalShortsCount = readable.query(
+                    "SELECT COUNT(*) FROM catalog_scenes WHERE watchUrl LIKE '%/shorts/%'",
+                ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else -1 }
+                assertEquals("Expected 78 verified 9:16 vertical YouTube Shorts in sceneline_catalog.v11.db", 78, verticalShortsCount)
+
+                val bannedIdsCount = readable.query(
+                    "SELECT COUNT(*) FROM catalog_scenes WHERE videoId IN ('EDicZrBgB_M','5929JJPZi9Y','DoxI_3RhVUg','I9FS8rqW0wY','X1UmHfWCw-4','hUdhok2zsoU','n763OrLl6og','v_voUsw9Pc4','ykAdJt2vhAk')",
+                ).use { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else -1 }
+                assertEquals("ZERO globally UNPLAYABLE or Error-150 quarantined videoIds allowed", 0, bannedIdsCount)
 
                 val blankCueCount = readable.query(
                     "SELECT COUNT(*) FROM catalog_licensed_cues WHERE TRIM(textEn) = '' OR TRIM(textTr) = '' OR endMs <= startMs",
@@ -119,11 +129,11 @@ class SceneCatalogRoomRobolectricTest {
                 val totalCueCount = readable.query("SELECT COUNT(*) FROM catalog_licensed_cues").use { cursor ->
                     if (cursor.moveToFirst()) cursor.getInt(0) else 0
                 }
-                assertTrue("Expected >= 1310 synced EN+TR cues in catalog DB, got $totalCueCount", totalCueCount >= 1310)
+                assertTrue("Expected >= 1950 synced EN+TR cues in catalog DB, got $totalCueCount", totalCueCount >= 1950)
 
                 // 2) Sliding window hydrates ONLY <= 11 scenes
                 val midWindow = repo.getSceneWindow(cefr = null, centerOffset = 120, radius = 5)
-                assertEquals(491, midWindow.totalCount)
+                assertEquals(999, midWindow.totalCount)
                 assertEquals(11, midWindow.scenesByOffset.size)
                 assertNotNull(midWindow.activeScene)
                 assertTrue("LRU cache stays strictly bounded", repo.hydratedCacheSizeForTest() <= 11)
@@ -133,20 +143,50 @@ class SceneCatalogRoomRobolectricTest {
                 val page1 = repo.getQueuePage(cefr = null, query = "", limit = 40, offset = 40)
                 assertEquals(40, page0.items.size)
                 assertEquals(40, page1.items.size)
-                assertEquals(491, page0.totalMatchingCount)
+                assertEquals(999, page0.totalMatchingCount)
                 assertTrue(page0.hasMore)
                 assertTrue(page1.hasMore)
                 val overlap = page0.items.map { it.referenceId }.intersect(page1.items.map { it.referenceId }.toSet())
                 assertTrue("Consecutive pages must never overlap", overlap.isEmpty())
                 assertTrue("Page 1 sortOrder must strictly follow page 0", page1.items.first().sortOrder > page0.items.last().sortOrder)
 
-                // 4) FTS4 prefix & Turkish-folded search across verified 100%-subtitled cinema catalog
+                // 4) FTS4 prefix & Turkish-folded search across verified 100%-subtitled cinema, series & cartoon catalog
                 val sita = repo.getQueuePage(cefr = null, query = "Sita", limit = 40, offset = 0)
                 assertTrue("Expected Sita Sings the Blues matches via FTS4, got ${sita.totalMatchingCount}", sita.totalMatchingCount >= 40)
-                val elephants = repo.getQueuePage(cefr = null, query = "Elephants", limit = 40, offset = 0)
-                assertTrue("Expected Elephants Dream matches via FTS4, got ${elephants.totalMatchingCount}", elephants.totalMatchingCount >= 10)
+                val psych2go = repo.getQueuePage(cefr = null, query = "Psych2Go", limit = 40, offset = 0)
+                assertTrue("Expected Psych2Go 2D animation matches via FTS4, got ${psych2go.totalMatchingCount}", psych2go.totalMatchingCount >= 5)
+                val mclintock = repo.getQueuePage(cefr = null, query = "McLintock", limit = 40, offset = 0)
+                assertTrue("Expected McLintock! feature film matches via FTS4, got ${mclintock.totalMatchingCount}", mclintock.totalMatchingCount >= 10)
                 val sintel = repo.getQueuePage(cefr = null, query = "Sintel", limit = 40, offset = 0)
                 assertTrue("Expected Sintel matches via FTS4, got ${sintel.totalMatchingCount}", sintel.totalMatchingCount >= 5)
+                val lotr = repo.getQueuePage(cefr = null, query = "Lord of the Rings", limit = 40, offset = 0)
+                assertTrue("Expected Lord of the Rings matches via FTS4, got ${lotr.totalMatchingCount}", lotr.totalMatchingCount >= 8)
+                val potter = repo.getQueuePage(cefr = null, query = "Harry Potter", limit = 40, offset = 0)
+                assertTrue("Expected Harry Potter matches via FTS4, got ${potter.totalMatchingCount}", potter.totalMatchingCount >= 8)
+                val got = repo.getQueuePage(cefr = null, query = "Game of Thrones", limit = 40, offset = 0)
+                assertTrue("Expected Game of Thrones matches via FTS4, got ${got.totalMatchingCount}", got.totalMatchingCount >= 3)
+                val shrek = repo.getQueuePage(cefr = null, query = "Shrek", limit = 40, offset = 0)
+                assertTrue("Expected Shrek matches via FTS4, got ${shrek.totalMatchingCount}", shrek.totalMatchingCount >= 8)
+                val friends = repo.getQueuePage(cefr = null, query = "Friends", limit = 40, offset = 0)
+                assertTrue("Expected Friends matches via FTS4, got ${friends.totalMatchingCount}", friends.totalMatchingCount >= 10)
+                val office = repo.getQueuePage(cefr = null, query = "The Office", limit = 40, offset = 0)
+                assertTrue("Expected The Office matches via FTS4, got ${office.totalMatchingCount}", office.totalMatchingCount >= 12)
+                val rickMorty = repo.getQueuePage(cefr = null, query = "Rick and Morty", limit = 40, offset = 0)
+                assertTrue("Expected Rick and Morty matches via FTS4, got ${rickMorty.totalMatchingCount}", rickMorty.totalMatchingCount >= 5)
+                val modernFamily = repo.getQueuePage(cefr = null, query = "Modern Family", limit = 40, offset = 0)
+                assertTrue("Expected Modern Family matches via FTS4, got ${modernFamily.totalMatchingCount}", modernFamily.totalMatchingCount >= 5)
+                val avatar = repo.getQueuePage(cefr = null, query = "Avatar", limit = 40, offset = 0)
+                assertTrue("Expected Avatar matches via FTS4, got ${avatar.totalMatchingCount}", avatar.totalMatchingCount >= 2)
+                val httyd = repo.getQueuePage(cefr = null, query = "How to Train Your Dragon", limit = 40, offset = 0)
+                assertTrue("Expected How to Train Your Dragon matches via FTS4, got ${httyd.totalMatchingCount}", httyd.totalMatchingCount >= 4)
+                val simpsons = repo.getQueuePage(cefr = null, query = "Simpsons", limit = 40, offset = 0)
+                assertTrue("Expected The Simpsons matches via FTS4, got ${simpsons.totalMatchingCount}", simpsons.totalMatchingCount >= 5)
+                val bttf = repo.getQueuePage(cefr = null, query = "Back to the Future", limit = 40, offset = 0)
+                assertTrue("Expected Back to the Future matches via FTS4, got ${bttf.totalMatchingCount}", bttf.totalMatchingCount >= 4)
+                val tedLasso = repo.getQueuePage(cefr = null, query = "Ted Lasso", limit = 40, offset = 0)
+                assertTrue("Expected Ted Lasso vertical Shorts via FTS4, got ${tedLasso.totalMatchingCount}", tedLasso.totalMatchingCount >= 3)
+                val veritasium = repo.getQueuePage(cefr = null, query = "Veritasium", limit = 40, offset = 0)
+                assertTrue("Expected Veritasium vertical Shorts via FTS4, got ${veritasium.totalMatchingCount}", veritasium.totalMatchingCount >= 3)
 
                 // 5) Malformed FTS punctuation must never crash SQLite
                 val punctuation = repo.getQueuePage(cefr = null, query = "\"***(((:::", limit = 40, offset = 0)
@@ -177,8 +217,8 @@ class SceneCatalogRoomRobolectricTest {
                     if (!page.hasMore) break
                     offset += page.items.size
                 }
-                assertEquals("All 491 scenes must be visited across seeded-random pages", 491, shuffledAll.size)
-                assertEquals("Seeded-random pagination must have 0 duplicates across pages", 491, shuffledAll.toSet().size)
+                assertEquals("All 999 scenes must be visited across seeded-random pages", 999, shuffledAll.size)
+                assertEquals("Seeded-random pagination must have 0 duplicates across pages", 999, shuffledAll.toSet().size)
                 assertTrue("Page 0 of random Discover should mix multiple CEFR levels, got $firstPageCefrs", firstPageCefrs.size >= 3)
 
                 val altPage0 = repo.getQueuePage(cefr = null, query = "", limit = 40, offset = 0, shuffleSeed = seed2)

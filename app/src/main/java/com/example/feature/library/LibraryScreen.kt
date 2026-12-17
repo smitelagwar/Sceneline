@@ -73,6 +73,7 @@ fun LibraryScreen(
     onToggleWifiOnlyDownloads: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val motion = SceneTheme.motion
     val dictState by dictionaryViewModel.uiState.collectAsStateWithLifecycle()
     var selectedSection by rememberSaveable { mutableIntStateOf(0) }
 
@@ -194,12 +195,24 @@ fun LibraryScreen(
                             contentType = { "dictionary_entry_card" },
                         ) { entry ->
                             val isSaved = savedWordKeys.contains(entry.id)
-                            DictionaryEntryCard(
-                                entry = entry,
-                                isSaved = isSaved,
-                                onClick = { dictionaryViewModel.openEntryDetail(entry.id) },
-                                onToggleSave = { dictionaryViewModel.toggleSaveEntry(entry, isSaved) },
-                            )
+                            Box(
+                                modifier = if (motion.reducedMotion) {
+                                    Modifier
+                                } else {
+                                    Modifier.animateItem(
+                                        fadeInSpec = motion.hudEnterSpec(),
+                                        placementSpec = motion.springCrispSettle(),
+                                        fadeOutSpec = motion.hudExitSpec(),
+                                    )
+                                },
+                            ) {
+                                DictionaryEntryCard(
+                                    entry = entry,
+                                    isSaved = isSaved,
+                                    onClick = { dictionaryViewModel.openEntryDetail(entry.id) },
+                                    onToggleSave = { dictionaryViewModel.toggleSaveEntry(entry, isSaved) },
+                                )
+                            }
                         }
                     }
                 }
@@ -235,19 +248,31 @@ fun LibraryScreen(
                             key = { "saved_word_${it.targetKey}" },
                             contentType = { "saved_word_card" },
                         ) { item ->
-                            SavedLexiconItemCard(
-                                item = item,
-                                reviewState = uiState.reviewStatesByKey[item.targetKey],
-                                onOpenDetail = item.lexiconId?.let { id ->
-                                    { dictionaryViewModel.openEntryDetail(id) }
-                                },
-                                onOpenScene = if (item.sourceClipId != null && item.sourceCueStartMs != null) {
-                                    { onOpenClipAt(item.sourceClipId, item.sourceCueStartMs) }
+                            Box(
+                                modifier = if (motion.reducedMotion) {
+                                    Modifier
                                 } else {
-                                    null
+                                    Modifier.animateItem(
+                                        fadeInSpec = motion.hudEnterSpec(),
+                                        placementSpec = motion.springCrispSettle(),
+                                        fadeOutSpec = motion.hudExitSpec(),
+                                    )
                                 },
-                                onDelete = { onRemoveSavedWord(item.targetKey) },
-                            )
+                            ) {
+                                SavedLexiconItemCard(
+                                    item = item,
+                                    reviewState = uiState.reviewStatesByKey[item.targetKey],
+                                    onOpenDetail = item.lexiconId?.let { id ->
+                                        { dictionaryViewModel.openEntryDetail(id) }
+                                    },
+                                    onOpenScene = if (item.sourceClipId != null && item.sourceCueStartMs != null) {
+                                        { onOpenClipAt(item.sourceClipId, item.sourceCueStartMs) }
+                                    } else {
+                                        null
+                                    },
+                                    onDelete = { onRemoveSavedWord(item.targetKey) },
+                                )
+                            }
                         }
                     }
                 }
@@ -268,11 +293,23 @@ fun LibraryScreen(
                             key = { it.cueId },
                             contentType = { "saved_cue_card" },
                         ) { savedCue ->
-                            SavedCueCard(
-                                cue = savedCue,
-                                onOpen = { onOpenClipAt(savedCue.clipId, savedCue.startMs) },
-                                onDelete = { onRemoveSavedCue(savedCue.cueId) },
-                            )
+                            Box(
+                                modifier = if (motion.reducedMotion) {
+                                    Modifier
+                                } else {
+                                    Modifier.animateItem(
+                                        fadeInSpec = motion.hudEnterSpec(),
+                                        placementSpec = motion.springCrispSettle(),
+                                        fadeOutSpec = motion.hudExitSpec(),
+                                    )
+                                },
+                            ) {
+                                SavedCueCard(
+                                    cue = savedCue,
+                                    onOpen = { onOpenClipAt(savedCue.clipId, savedCue.startMs) },
+                                    onDelete = { onRemoveSavedCue(savedCue.cueId) },
+                                )
+                            }
                         }
                     }
 

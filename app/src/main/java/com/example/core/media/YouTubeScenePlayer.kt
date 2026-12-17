@@ -22,6 +22,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.example.core.network.NetworkQualityTier
 import com.example.domain.youtube.NavigationDecision
 import com.example.domain.youtube.YouTubeErrorMapper
 import com.example.domain.youtube.YouTubePlayerError
@@ -55,7 +56,9 @@ class YouTubeScenePlayer(
     private var currentSource: SceneMediaSource.YouTubeReference? = null
     private var pendingPreloadWindow: List<YouTubePreloadSpec> = emptyList()
     private var pendingSpeed: Float = 1.0f
+    private var pendingMuted: Boolean = false
     private var pendingAutoPlay: Boolean = true
+    private var pendingVerticalMode: Boolean = false
     private var isPlayerReady: Boolean = false
     private var hasLoadedHtml: Boolean = false
     private var released: Boolean = false
@@ -63,6 +66,7 @@ class YouTubeScenePlayer(
         Collections.newSetFromMap(WeakHashMap())
     private var consecutiveRendererCrashes: Int = 0
     private var safeSingleSlotFallback: Boolean = false
+    private var currentNetworkTier: NetworkQualityTier = NetworkQualityTier.BALANCED
     @Volatile
     private var pendingPlayerHtmlBytes: ByteArray = ByteArray(0)
     private var loadSequence: Long = 0L
@@ -207,6 +211,37 @@ class YouTubeScenePlayer(
 
     internal fun isSafeSingleSlotFallbackForTest(): Boolean = safeSingleSlotFallback
 
+    internal fun currentNetworkQualityForTest(): NetworkQualityTier = currentNetworkTier
+
+    internal fun isVerticalModeForTest(): Boolean = pendingVerticalMode
+
+    /**
+     * Switches `#player-deck` between `16:9` cinema mode (`false`) and full-bleed `9:16` vertical
+     * Shorts mode (`true`) in <1 ms via CSS class toggle with ZERO iframe reload or detach.
+     */
+    fun setAspectMode(isVertical: Boolean) {
+        pendingVerticalMode = isVertical
+        runOnMain {
+            if (released || !hasLoadedHtml) return@runOnMain
+            evaluateJs("window.sceneLineSetAspectMode && window.sceneLineSetAspectMode($isVertical);")
+        }
+    }
+
+    /**
+     * Dynamically adapts the multi-slot YouTube preload deck budget to live network conditions
+     * (`HIGH` Wi-Fi/5G → 5 slots / 3 hot, `BALANCED` 4G → 4 / 2, `DATA_SAVER` → 2 / 1,
+     * constrained/emulator/low-RAM/post-crash → `SAFE` 1 / 0) without reloading the WebView.
+     */
+    fun updateNetworkQuality(tier: NetworkQualityTier) {
+        currentNetworkTier = tier
+        runOnMain {
+            if (released || !hasLoadedHtml) return@runOnMain
+            val wv = attachedWebView ?: return@runOnMain
+            if (wv in destroyedWebViews) return@runOnMain
+            pushDeckBudgetToJs(resolveDeckBudget(wv.context, tier))
+        }
+    }
+
     /**
      * Mandatory host lifecycle pause: pauses ALL YouTube deck slots (active + standby pre-warmers)
      * AND freezes WebView timers/rendering so ZERO background audio/video can continue.
@@ -333,7 +368,11 @@ class YouTubeScenePlayer(
     }
 
     override fun togglePlayPause() {
-        if (_state.value.isPlaying) pause() else play()
+        when (_state.value.phase) {
+            PlaybackPhase.PLAYING, PlaybackPhase.BUFFERING -> pause()
+            PlaybackPhase.ENDED -> replaySegmentStart()
+            else -> play()
+        }
     }
 
     override fun seekTo(positionMs: Long) {
@@ -380,6 +419,7 @@ class YouTubeScenePlayer(
     }
 
     override fun setMuted(muted: Boolean) {
+        pendingMuted = muted
         runOnMain {
             evaluateJs("window.sceneLineSetMuted && window.sceneLineSetMuted($muted);")
             _telemetry.update { it.copy(isMuted = muted) }
@@ -442,6 +482,18 @@ class YouTubeScenePlayer(
             } else {
                 current
             }
+        }
+        attachedWebView?.let { wv ->
+            if (wv !in destroyedWebViews) {
+                pushDeckBudgetToJs(resolveDeckBudget(wv.context, currentNetworkTier))
+            }
+        }
+        evaluateJs("window.sceneLineSetAspectMode && window.sceneLineSetAspectMode($pendingVerticalMode);")
+        if (pendingSpeed != 1.0f) {
+            evaluateJs("window.sceneLineSetSpeed && window.sceneLineSetSpeed($pendingSpeed);")
+        }
+        if (pendingMuted) {
+            evaluateJs("window.sceneLineSetMuted && window.sceneLineSetMuted(true);")
         }
         val queued = pendingPreloadWindow
         if (queued.isNotEmpty()) {
@@ -519,13 +571,13 @@ class YouTubeScenePlayer(
     private fun reportError(error: YouTubePlayerError) {
         isPlayerReady = false
         hasLoadedHtml = false
-        _lastError.value = error
         _state.update {
             it.copy(
                 phase = PlaybackPhase.ERROR,
                 errorMessage = error.messageTr,
             )
         }
+        _lastError.value = error
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -792,7 +844,7 @@ class YouTubeScenePlayer(
         autoPlay: Boolean,
     ) {
         if (released || webView in destroyedWebViews) return
-        val budget = resolveDeckBudget(webView.context)
+        val budget = resolveDeckBudget(webView.context, currentNetworkTier)
         val html = YouTubeIFrameHtmlBuilder.build(
             videoId = source.videoId,
             startSeconds = source.startSeconds,
@@ -803,6 +855,9 @@ class YouTubeScenePlayer(
             initialSceneKey = source.clipId,
             maxPoolSlots = budget.maxPoolSlots,
             maxHotStandby = budget.maxHotStandby,
+            initialPreloadDelayMs = budget.initialPreloadDelayMs,
+            standbyStepDelayMs = budget.standbyStepDelayMs,
+            initialVerticalMode = pendingVerticalMode,
         )
         pendingPlayerHtmlBytes = html.toByteArray(Charsets.UTF_8)
         loadSequence += 1L
@@ -814,21 +869,88 @@ class YouTubeScenePlayer(
         webView.loadUrl("${YouTubeIFrameHtmlBuilder.PLAYER_PAGE_URL}?v=$loadSequence")
     }
 
-    private data class DeckBudget(
+    internal data class DeckBudget(
         val maxPoolSlots: Int,
         val maxHotStandby: Int,
+        val initialPreloadDelayMs: Int,
+        val standbyStepDelayMs: Int,
     )
 
-    private fun resolveDeckBudget(context: Context): DeckBudget {
-        if (safeSingleSlotFallback || isConstrainedRuntime(context)) {
+    private fun resolveDeckBudget(
+        context: Context,
+        tier: NetworkQualityTier = currentNetworkTier,
+    ): DeckBudget = resolveDeckBudgetInternal(
+        tier = tier,
+        constrained = safeSingleSlotFallback || isConstrainedRuntime(context),
+        highRam = isHighRamDevice(context),
+    )
+
+    internal fun resolveDeckBudgetForTest(
+        tier: NetworkQualityTier,
+        constrained: Boolean,
+        highRam: Boolean,
+    ): DeckBudget = resolveDeckBudgetInternal(
+        tier = tier,
+        constrained = safeSingleSlotFallback || constrained,
+        highRam = highRam,
+    )
+
+    private fun resolveDeckBudgetInternal(
+        tier: NetworkQualityTier,
+        constrained: Boolean,
+        highRam: Boolean,
+    ): DeckBudget {
+        if (constrained || tier == NetworkQualityTier.OFFLINE) {
             return DeckBudget(
                 maxPoolSlots = YouTubeIFrameHtmlBuilder.SAFE_MAX_POOL_SLOTS,
                 maxHotStandby = YouTubeIFrameHtmlBuilder.SAFE_MAX_HOT_STANDBY,
+                initialPreloadDelayMs = 700,
+                standbyStepDelayMs = 500,
             )
         }
-        return DeckBudget(
-            maxPoolSlots = YouTubeIFrameHtmlBuilder.DEFAULT_MAX_POOL_SLOTS,
-            maxHotStandby = YouTubeIFrameHtmlBuilder.DEFAULT_MAX_HOT_STANDBY,
+        return when (tier) {
+            NetworkQualityTier.DATA_SAVER -> DeckBudget(
+                maxPoolSlots = YouTubeIFrameHtmlBuilder.DATA_SAVER_MAX_POOL_SLOTS,
+                maxHotStandby = YouTubeIFrameHtmlBuilder.DATA_SAVER_MAX_HOT_STANDBY,
+                initialPreloadDelayMs = 550,
+                standbyStepDelayMs = 450,
+            )
+            NetworkQualityTier.BALANCED -> DeckBudget(
+                maxPoolSlots = YouTubeIFrameHtmlBuilder.BALANCED_MAX_POOL_SLOTS,
+                maxHotStandby = YouTubeIFrameHtmlBuilder.BALANCED_MAX_HOT_STANDBY,
+                initialPreloadDelayMs = 280,
+                standbyStepDelayMs = 220,
+            )
+            NetworkQualityTier.HIGH -> if (highRam) {
+                DeckBudget(
+                    maxPoolSlots = YouTubeIFrameHtmlBuilder.HIGH_MAX_POOL_SLOTS,
+                    maxHotStandby = YouTubeIFrameHtmlBuilder.HIGH_MAX_HOT_STANDBY,
+                    initialPreloadDelayMs = 180,
+                    standbyStepDelayMs = 140,
+                )
+            } else {
+                DeckBudget(
+                    maxPoolSlots = YouTubeIFrameHtmlBuilder.BALANCED_MAX_POOL_SLOTS,
+                    maxHotStandby = YouTubeIFrameHtmlBuilder.BALANCED_MAX_HOT_STANDBY,
+                    initialPreloadDelayMs = 240,
+                    standbyStepDelayMs = 180,
+                )
+            }
+            NetworkQualityTier.OFFLINE -> DeckBudget(
+                maxPoolSlots = YouTubeIFrameHtmlBuilder.SAFE_MAX_POOL_SLOTS,
+                maxHotStandby = YouTubeIFrameHtmlBuilder.SAFE_MAX_HOT_STANDBY,
+                initialPreloadDelayMs = 700,
+                standbyStepDelayMs = 500,
+            )
+        }
+    }
+
+    private fun pushDeckBudgetToJs(budget: DeckBudget) {
+        if (released) return
+        evaluateJs(
+            "window.sceneLineSetDeckBudget && window.sceneLineSetDeckBudget(" +
+                "${budget.maxPoolSlots}, ${budget.maxHotStandby}, " +
+                "${budget.initialPreloadDelayMs}, ${budget.standbyStepDelayMs});",
         )
     }
 
@@ -839,6 +961,14 @@ class YouTubeScenePlayer(
         val memInfo = ActivityManager.MemoryInfo()
         runCatching { am.getMemoryInfo(memInfo) }
         return memInfo.totalMem in 1L until LOW_RAM_MULTI_SLOT_THRESHOLD_BYTES
+    }
+
+    private fun isHighRamDevice(context: Context): Boolean {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return true
+        if (am.isLowRamDevice) return false
+        val memInfo = ActivityManager.MemoryInfo()
+        runCatching { am.getMemoryInfo(memInfo) }
+        return memInfo.totalMem == 0L || memInfo.totalMem >= HIGH_RAM_MULTI_SLOT_THRESHOLD_BYTES
     }
 
     private fun isSoftwareEmulatorEnvironment(): Boolean {
@@ -948,8 +1078,9 @@ class YouTubeScenePlayer(
 
     companion object {
         internal const val MAX_AUTO_RENDERER_RECOVERIES = 2
-        internal const val MAX_PRELOAD_WINDOW_SIZE = 11
+        internal const val MAX_PRELOAD_WINDOW_SIZE = 12
         private const val LOW_RAM_MULTI_SLOT_THRESHOLD_BYTES = 3_500_000_000L
+        private const val HIGH_RAM_MULTI_SLOT_THRESHOLD_BYTES = 5_000_000_000L
         private val SCENE_KEY_SANITIZE_REGEX = Regex("[^A-Za-z0-9_-]")
 
         private val DEFAULT_VIDEO_POSTER: Bitmap by lazy {

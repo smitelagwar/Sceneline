@@ -9,20 +9,20 @@ import org.junit.Test
 class LaunchIntroChoreographyTest {
 
     @Test
-    fun motionTokens_useSlowerCinematic3100msAndCollapseForReducedMotion() {
+    fun motionTokens_useCrisp1850msCinematicLaunchAndCollapseForReducedMotion() {
         val standard = SceneMotionTokens(reducedMotion = false)
-        assertEquals(3100, standard.launchIntroTotalMs)
+        assertEquals(1850, standard.launchIntroTotalMs)
         assertEquals(0.70f, standard.launchIntroDissolveStartFraction, 0.0001f)
-        assertEquals(65, standard.tapFeedbackMs)
-        assertEquals(80, standard.cueHighlightMs)
-        assertEquals(110, standard.hudEnterMs)
-        assertEquals(140, standard.hudExitMs)
-        assertEquals(135, standard.screenTransitionMs)
-        assertEquals(165, standard.sceneSwitchMs)
-        assertEquals(180, standard.sheetTransitionMs)
+        assertEquals(55, standard.tapFeedbackMs)
+        assertEquals(75, standard.cueHighlightMs)
+        assertEquals(105, standard.hudEnterMs)
+        assertEquals(130, standard.hudExitMs)
+        assertEquals(160, standard.screenTransitionMs)
+        assertEquals(150, standard.sceneSwitchMs)
+        assertEquals(175, standard.sheetTransitionMs)
 
         val reduced = SceneMotionTokens(reducedMotion = true)
-        assertEquals(280, reduced.launchIntroTotalMs)
+        assertEquals(200, reduced.launchIntroTotalMs)
         assertEquals(0.35f, reduced.launchIntroDissolveStartFraction, 0.0001f)
         assertEquals(0, reduced.tapFeedbackMs)
         assertEquals(0, reduced.cueHighlightMs)

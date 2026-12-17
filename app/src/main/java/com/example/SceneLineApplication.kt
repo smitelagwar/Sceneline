@@ -9,6 +9,7 @@ import com.example.core.network.AndroidNetworkConnectivityMonitor
 import com.example.core.network.NetworkStatusProvider
 import com.example.core.prefs.UserPreferencesRepository
 import com.example.data.catalog.ClipLessonRepository
+import com.example.data.catalog.ComprehensionCatalogRepository
 import com.example.data.catalog.PilotCatalogRepository
 import com.example.data.catalog.YouTubeCatalogRepository
 import com.example.data.learning.LearningEngineRepository
@@ -34,6 +35,9 @@ class SceneLineContainer(application: Application) {
     val sceneCatalogDatabase: SceneCatalogDatabase by lazy { SceneCatalogDatabase.create(application) }
     val catalogRepository: PilotCatalogRepository by lazy { PilotCatalogRepository(application) }
     val clipLessonRepository: ClipLessonRepository by lazy { ClipLessonRepository(application) }
+    val comprehensionCatalogRepository: ComprehensionCatalogRepository by lazy {
+        ComprehensionCatalogRepository(application)
+    }
     val youtubeCatalogRepository: YouTubeCatalogRepository by lazy {
         YouTubeCatalogRepository(sceneCatalogDatabase)
     }
@@ -103,20 +107,24 @@ class SceneLineApplication : Application() {
         if (Build.FINGERPRINT.equals("robolectric", ignoreCase = true)) return
         warmupScope.launch(Dispatchers.IO) {
             runCatching {
-                val repo = container.youtubeCatalogRepository
-                repo.getDeckSummary()
-                val initialWindow = repo.getSceneWindow(
-                    cefr = null,
-                    centerOffset = 0,
-                    radius = 5,
-                )
-                val firstVideoIds = initialWindow.scenesByOffset.values
-                    .asSequence()
-                    .map { it.videoId }
-                    .distinct()
-                    .take(6)
-                    .toList()
-                YouTubePosterCache.prefetch(firstVideoIds, maxCount = 6)
+                val ytRepo = container.youtubeCatalogRepository
+                val homeShowcase = ytRepo.loadHomeShowcase(shuffleSeed = 0L)
+                val comprehensionChallenges = runCatching {
+                    container.comprehensionCatalogRepository.loadChallenges()
+                }.getOrDefault(emptyList())
+
+                val priorityIds = buildList(16) {
+                    homeShowcase.hero?.videoId?.let(::add)
+                    homeShowcase.verticalShorts.take(4).forEach { add(it.videoId) }
+                    comprehensionChallenges.take(4).forEach { add(it.videoId) }
+                    homeShowcase.movies.take(3).forEach { add(it.videoId) }
+                    homeShowcase.series.take(2).forEach { add(it.videoId) }
+                    homeShowcase.animations.take(2).forEach { add(it.videoId) }
+                }.distinct()
+                YouTubePosterCache.prefetch(priorityIds, maxCount = 14)
+
+                // Keep Feed summary warm in background without blocking Home posters
+                ytRepo.getDeckSummary()
             }
         }
     }

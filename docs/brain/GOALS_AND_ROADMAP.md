@@ -29,6 +29,10 @@
 - [x] **"Kalıplar" (Aynı Kelimeyi / Kalıbı Farklı Sahnelerde Duy — Context Chain) & "Bugün" Sekmesinin Kaldırılması (`T-30` — 107/107 Test, 0 Uyarı):**
   - "Bugün" (`Today`) sekmesi tamamen kaldırıldı; alt gezinmeye ölçeklenebilir **`Kalıplar`** (`ContextChainRoute`) sekmesi eklendi.
   - Her biri `4–9` farklı doğrulanmış YouTube videosunda geçen **10 gündelik İngilizce kalıp** + 448 sahnenin tamamında anlık canlı arama; tam replik saniyesine atlama, altyazıda yumuşak kehribar kalıp vurgusu, `±5` komşu konuşmacı ön-yüklemesi, çıkıp geri girildiğinde anında açılan zincir/indeks/poster/NLP + sıcak WebView önbelleği ve tüm oynatıcılardaki sözlük alt sayfasından **`Diğer sahnelerde duy (N sahne)`** tek dokunuş bağlantısı.
+- [x] **50 Kalıplı 2D `Flicks`, 999 Sahnelik Mega Film/Dizi/Animasyon & 78 Dikey `9:16` Shorts Kataloğu (`sceneline_catalog.v11.db`) ve Sade Netflix Tarzı `Anasayfa` (`T-31` → `T-41` — 116/116 Test, 0 Uyarı):**
+  - 50 kalıplı Story × Reels 2D `Flicks` (`Layer 0` sıfır-sökme hız kilidi, ağ-uyarlamalı çok-slot deste, video içi doğal sinema altyazıları, Hata 150 otomatik kurtarma) + soğuk açılışta sıfır otomatik video ile sade `Anasayfa` (`HomeRoute`).
+- [x] **Çok Cümleli Sinema Dinleme Anlama Testi — `Sahne Testi` (`T-42` — 121/121 Test, 0 Uyarı):**
+  - 42 canlı-gömülebilir popüler Film (`14`), Dizi (`14`) ve Çizgi Film (`14`) sahnesi (`3–5` cümle, `A2`–`C1`, `comprehension_challenges.v1.json`) ile kör dinleme → 3 şıklı Türkçe anlama değerlendirmesi → DataStore seri/başarı kalıcılığı → cevap sonrası senkron EN+TR kanıt transkripti & çevrimdışı sözlük + `Anasayfa` Hızlı Mod ve yatay şerit entegrasyonu.
 
 ---
 

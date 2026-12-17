@@ -51,6 +51,7 @@ data class YouTubeReferenceClip(
     val hasLicensedTranscript: Boolean
         get() = transcriptLicenseState == TranscriptLicenseState.VERIFIED_OPEN_LICENSE && licensedCues.isNotEmpty()
     val segmentDurationSeconds: Int get() = (endSeconds - startSeconds).coerceAtLeast(1)
+    val isVerticalShort: Boolean get() = watchUrl.contains("/shorts/")
 }
 
 @Immutable

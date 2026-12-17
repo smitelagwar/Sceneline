@@ -105,6 +105,7 @@ fun YouTubeFeedScreen(
     externalWebViewSlot: (@Composable () -> Unit)? = null,
     onCountWordInOtherScenes: (suspend (phrase: String, excludeReferenceId: String?) -> Int)? = null,
     onOpenPhraseChain: ((phrase: String, meaningTr: String?, excludeReferenceId: String?) -> Unit)? = null,
+    onBack: (() -> Unit)? = null,
 ) {
     val uiState by viewModel.chromeUiState.collectAsStateWithLifecycle()
     val webViewEpoch by viewModel.webViewEpoch.collectAsStateWithLifecycle()
@@ -392,6 +393,7 @@ fun YouTubeFeedScreen(
                                         filteredCount = uiState.filteredSceneCount,
                                         onOpenQueue = onOpenQueueClick,
                                         onOpenSettings = onOpenSettings,
+                                        onBack = onBack,
                                     )
                                     FeedCefrFilterRow(
                                         selectedCefr = uiState.selectedCefr,
@@ -454,6 +456,7 @@ fun YouTubeFeedScreen(
                                     filteredCount = uiState.filteredSceneCount,
                                     onOpenQueue = onOpenQueueClick,
                                     onOpenSettings = onOpenSettings,
+                                    onBack = onBack,
                                     modifier = Modifier.padding(horizontal = SceneTheme.spacing.md, vertical = 6.dp),
                                 )
                                 FeedCefrFilterRow(
@@ -525,13 +528,26 @@ private fun FeedHeaderBar(
     filteredCount: Int,
     onOpenQueue: () -> Unit,
     onOpenSettings: () -> Unit,
+    onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        if (onBack != null) {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.testTag("feed_back_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = stringResource(R.string.player_back_cd),
+                    tint = MaterialTheme.colorScheme.onBackground,
+                )
+            }
+        }
         SceneLineLogoMark(size = 28.dp)
 
         Column(modifier = Modifier.weight(1f)) {

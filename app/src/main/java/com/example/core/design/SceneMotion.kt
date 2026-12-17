@@ -4,15 +4,25 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
@@ -24,29 +34,30 @@ import androidx.compose.ui.node.invalidatePlacement
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
  * Centralized motion tokens for SceneLine (09_TASARIM_MARKA_LOGO_MOTION.md §7).
- * Tuned for ultra-snappy, lightweight tactile transitions that never feel sluggish.
+ * Tuned for flagship speed, crisp spring physics, and zero-recomposition GPU transitions.
  * Every transition respects the user's reduced-motion preference without losing state changes.
  */
 @Immutable
 data class SceneMotionTokens(
     val reducedMotion: Boolean = false,
 ) {
-    val tapFeedbackMs: Int get() = if (reducedMotion) 0 else 65
-    val cueHighlightMs: Int get() = if (reducedMotion) 0 else 80
-    val hudEnterMs: Int get() = if (reducedMotion) 0 else 110
-    val hudExitMs: Int get() = if (reducedMotion) 0 else 140
-    val screenTransitionMs: Int get() = if (reducedMotion) 0 else 135
-    val sceneSwitchMs: Int get() = if (reducedMotion) 0 else 165
-    val sheetTransitionMs: Int get() = if (reducedMotion) 0 else 180
-    val logoMorphTotalMs: Int get() = if (reducedMotion) 0 else 420
-    val launchIntroTotalMs: Int get() = if (reducedMotion) 280 else 3100
+    val tapFeedbackMs: Int get() = if (reducedMotion) 0 else 55
+    val cueHighlightMs: Int get() = if (reducedMotion) 0 else 75
+    val hudEnterMs: Int get() = if (reducedMotion) 0 else 105
+    val hudExitMs: Int get() = if (reducedMotion) 0 else 130
+    val screenTransitionMs: Int get() = if (reducedMotion) 0 else 160
+    val sceneSwitchMs: Int get() = if (reducedMotion) 0 else 150
+    val sheetTransitionMs: Int get() = if (reducedMotion) 0 else 175
+    val logoMorphTotalMs: Int get() = if (reducedMotion) 0 else 360
+    val launchIntroTotalMs: Int get() = if (reducedMotion) 200 else 1850
     val launchIntroDissolveStartFraction: Float get() = if (reducedMotion) 0.35f else 0.70f
 
-    val emphasizedDecelerate: Easing = CubicBezierEasing(0.22f, 1.0f, 0.36f, 1.0f)
+    val emphasizedDecelerate: Easing = CubicBezierEasing(0.20f, 1.0f, 0.34f, 1.0f)
     val cinemaSilkEasing: Easing = CubicBezierEasing(0.16f, 1.0f, 0.30f, 1.0f)
     val standardEasing: Easing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
 
@@ -67,8 +78,20 @@ data class SceneMotionTokens(
 
     fun <T> snappySpring(): FiniteAnimationSpec<T> =
         if (reducedMotion) snap() else spring(
-            dampingRatio = 0.82f,
-            stiffness = 900f,
+            dampingRatio = 0.80f,
+            stiffness = 1050f,
+        )
+
+    fun <T> springBouncyPop(): FiniteAnimationSpec<T> =
+        if (reducedMotion) snap() else spring(
+            dampingRatio = 0.62f,
+            stiffness = 720f,
+        )
+
+    fun <T> springCrispSettle(): FiniteAnimationSpec<T> =
+        if (reducedMotion) snap() else spring(
+            dampingRatio = 0.86f,
+            stiffness = 580f,
         )
 
     fun <T> tactileSpring(): FiniteAnimationSpec<T> =
@@ -88,7 +111,7 @@ data class SceneMotionTokens(
 fun Modifier.snappyPressScale(
     interactionSource: InteractionSource,
     enabled: Boolean = true,
-    pressedScale: Float = 0.94f,
+    pressedScale: Float = 0.95f,
 ): Modifier {
     if (!enabled) return this
     return this then SnappyPressScaleElement(
@@ -215,5 +238,188 @@ private class SnappyPressScaleNode(
     }
 }
 
-val LocalSceneMotion = staticCompositionLocalOf { SceneMotionTokens() }
+/**
+ * Zero-recomposition staggered entrance modifier implemented via [Modifier.Node].
+ * Animates alpha (0 -> 1) and subtle upward glide (`slideDp -> 0`) once on attach or [triggerKey]
+ * change, then drops the `graphicsLayer` completely at rest (`progress >= 0.999f`) for 0 GPU cost.
+ *
+ * - Stagger delay is capped to [maxStaggerSteps] so long lists never feel sluggish.
+ * - Becomes an instant no-op when `reducedMotion == true`.
+ * - NEVER apply to a WebView or any ancestor wrapping a WebView.
+ */
+fun Modifier.staggeredEntrance(
+    index: Int,
+    triggerKey: Any? = Unit,
+    stepDelayMs: Int = 26,
+    maxStaggerSteps: Int = 4,
+    slideDp: Float = 10f,
+    durationMs: Int = 185,
+): Modifier = this then StaggeredEntranceElement(
+    index = index.coerceAtLeast(0),
+    triggerKey = triggerKey,
+    stepDelayMs = stepDelayMs,
+    maxStaggerSteps = maxStaggerSteps,
+    slideDp = slideDp,
+    durationMs = durationMs,
+)
 
+private data class StaggeredEntranceElement(
+    val index: Int,
+    val triggerKey: Any?,
+    val stepDelayMs: Int,
+    val maxStaggerSteps: Int,
+    val slideDp: Float,
+    val durationMs: Int,
+) : ModifierNodeElement<StaggeredEntranceNode>() {
+    override fun create(): StaggeredEntranceNode = StaggeredEntranceNode(
+        index = index,
+        triggerKey = triggerKey,
+        stepDelayMs = stepDelayMs,
+        maxStaggerSteps = maxStaggerSteps,
+        slideDp = slideDp,
+        durationMs = durationMs,
+    )
+
+    override fun update(node: StaggeredEntranceNode) {
+        node.updateParams(index, triggerKey, stepDelayMs, maxStaggerSteps, slideDp, durationMs)
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "staggeredEntrance"
+        properties["index"] = index
+        properties["triggerKey"] = triggerKey
+    }
+}
+
+private class StaggeredEntranceNode(
+    private var index: Int,
+    private var triggerKey: Any?,
+    private var stepDelayMs: Int,
+    private var maxStaggerSteps: Int,
+    private var slideDp: Float,
+    private var durationMs: Int,
+) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
+
+    private var progress: Float = 1f
+    private var animJob: Job? = null
+
+    fun updateParams(
+        newIndex: Int,
+        newTriggerKey: Any?,
+        newStepDelayMs: Int,
+        newMaxStaggerSteps: Int,
+        newSlideDp: Float,
+        newDurationMs: Int,
+    ) {
+        val keyChanged = triggerKey != newTriggerKey
+        index = newIndex
+        triggerKey = newTriggerKey
+        stepDelayMs = newStepDelayMs
+        maxStaggerSteps = newMaxStaggerSteps
+        slideDp = newSlideDp
+        durationMs = newDurationMs
+        if (keyChanged && isAttached) {
+            runEntrance()
+        }
+    }
+
+    override fun onAttach() {
+        runEntrance()
+    }
+
+    override fun onDetach() {
+        animJob?.cancel()
+        animJob = null
+        progress = 1f
+    }
+
+    private fun runEntrance() {
+        animJob?.cancel()
+        val motion = currentValueOf(LocalSceneMotion)
+        if (motion.reducedMotion) {
+            if (progress != 1f) {
+                progress = 1f
+                invalidatePlacement()
+            }
+            return
+        }
+        progress = 0f
+        invalidatePlacement()
+        val delayMs = (index.coerceAtMost(maxStaggerSteps) * stepDelayMs).toLong()
+        animJob = coroutineScope.launch {
+            if (delayMs > 0L) delay(delayMs)
+            val anim = Animatable(0f)
+            anim.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(
+                    durationMillis = durationMs,
+                    easing = motion.emphasizedDecelerate,
+                ),
+            ) {
+                progress = value
+                invalidatePlacement()
+            }
+            progress = 1f
+            invalidatePlacement()
+        }
+    }
+
+    override fun MeasureScope.measure(
+        measurable: Measurable,
+        constraints: Constraints,
+    ): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        val slidePx = slideDp * density
+        return layout(placeable.width, placeable.height) {
+            val p = progress
+            if (p >= 0.999f) {
+                placeable.place(0, 0)
+            } else {
+                placeable.placeWithLayer(0, 0) {
+                    alpha = p.coerceIn(0f, 1f)
+                    translationY = slidePx * (1f - p)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Lightweight GPU-only shimmer placeholder sweep for loading poster cards.
+ * Only allocates an infinite transition while [active] is true and `reducedMotion` is false.
+ */
+@Composable
+fun Modifier.shimmerBackdrop(
+    active: Boolean,
+    baseColor: Color,
+    highlightColor: Color,
+): Modifier {
+    val reducedMotion = SceneTheme.motion.reducedMotion
+    if (!active || reducedMotion) return this
+    val transition = rememberInfiniteTransition(label = "poster_shimmer")
+    val phase = transition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1_050, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "poster_shimmer_phase",
+    )
+    return this.drawWithCache {
+        onDrawBehind {
+            val w = size.width.coerceAtLeast(1f)
+            val h = size.height.coerceAtLeast(1f)
+            val centerX = w * phase.value
+            val band = w * 0.55f
+            val brush = Brush.linearGradient(
+                colors = listOf(baseColor, highlightColor, baseColor),
+                start = Offset(centerX - band, 0f),
+                end = Offset(centerX + band, h * 0.45f),
+            )
+            drawRect(brush = brush)
+        }
+    }
+}
+
+val LocalSceneMotion = staticCompositionLocalOf { SceneMotionTokens() }

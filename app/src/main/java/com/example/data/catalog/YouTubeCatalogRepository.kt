@@ -14,9 +14,16 @@ import com.example.core.model.YouTubeFocusVocab
 import com.example.core.model.YouTubeReferenceCatalog
 import com.example.core.model.YouTubeReferenceClip
 import com.example.domain.youtube.YouTubeUrlValidator
+import com.example.feature.home.HomePatternCard
+import com.example.feature.home.HomeSceneCard
+import com.example.feature.home.HomeSceneCategory
+import com.example.feature.home.HomeShowcaseSnapshot
+import com.example.feature.home.toHomeSceneCard
 import com.example.feature.patterns.ContextChainCatalog
 import com.example.feature.patterns.ContextChainClipItem
 import com.example.feature.patterns.ContextChainMatcher
+import com.example.feature.patterns.FlicksRetentionScheduler
+import com.example.feature.patterns.FlicksVisualGenre
 import com.example.feature.patterns.ResolvedContextChain
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -367,6 +374,154 @@ class YouTubeCatalogRepository(
     }
 
     /**
+     * Builds a diverse, zero-repetition Netflix-style Home showcase directly from lightweight
+     * indexed SQLite rows (< 5 ms, zero full-catalog cue hydration).
+     */
+    suspend fun loadHomeShowcase(shuffleSeed: Long): HomeShowcaseSnapshot = withContext(Dispatchers.IO) {
+        val rng = kotlin.random.Random(shuffleSeed)
+        val summary = getDeckSummary()
+        val verticalRows = dao.getVerticalShortsShowcase(limit = 78)
+        val showcaseRows = dao.getBlockbusterShowcase(limit = 260)
+
+        fun pickDistinctRail(
+            rows: List<CatalogQueueRow>,
+            category: HomeSceneCategory,
+            isVertical: Boolean,
+            maxItems: Int,
+            excludeVideoIds: Set<String> = emptySet(),
+            excludeFamilies: Set<String> = emptySet(),
+        ): List<HomeSceneCard> {
+            val shuffled = rows.shuffled(rng)
+            val usedFamilies = HashSet<String>(excludeFamilies)
+            val usedVideos = HashSet<String>(excludeVideoIds)
+            val picked = ArrayList<HomeSceneCard>(maxItems)
+            for (row in shuffled) {
+                if (picked.size >= maxItems) break
+                if (row.videoId in usedVideos) continue
+                val family = ContextChainMatcher.sourceFamilyOf(row.channelName, row.videoId)
+                if (family in usedFamilies) continue
+                usedFamilies.add(family)
+                usedVideos.add(row.videoId)
+                picked.add(
+                    row.toHomeSceneCard(
+                        category = category,
+                        sourceFamily = family,
+                        isVerticalShort = isVertical,
+                    ),
+                )
+            }
+            return picked
+        }
+
+        val movieCandidates = ArrayList<CatalogQueueRow>()
+        val seriesCandidates = ArrayList<CatalogQueueRow>()
+        val animationCandidates = ArrayList<CatalogQueueRow>()
+        for (row in showcaseRows) {
+            val family = ContextChainMatcher.sourceFamilyOf(row.channelName, row.videoId)
+            when (FlicksRetentionScheduler.visualGenreOf(family)) {
+                FlicksVisualGenre.BLOCKBUSTER_MOVIE,
+                FlicksVisualGenre.FEATURE_FILM,
+                -> movieCandidates.add(row)
+                FlicksVisualGenre.TV_SERIES -> seriesCandidates.add(row)
+                FlicksVisualGenre.ANIMATION_CARTOON -> animationCandidates.add(row)
+                else -> Unit
+            }
+        }
+
+        // Pick one standout blockbuster movie/series hero billboard
+        val heroPool = (movieCandidates.filter { it.referenceId.startsWith("yt_bb") } +
+            seriesCandidates.filter { it.referenceId.startsWith("yt_bb") })
+            .ifEmpty { movieCandidates + seriesCandidates + animationCandidates }
+        val heroRow = heroPool.shuffled(rng).firstOrNull()
+        val heroCard = heroRow?.let { row ->
+            val family = ContextChainMatcher.sourceFamilyOf(row.channelName, row.videoId)
+            val genre = FlicksRetentionScheduler.visualGenreOf(family)
+            val cat = when (genre) {
+                FlicksVisualGenre.TV_SERIES -> HomeSceneCategory.SERIES
+                FlicksVisualGenre.ANIMATION_CARTOON -> HomeSceneCategory.ANIMATION
+                else -> HomeSceneCategory.MOVIE
+            }
+            row.toHomeSceneCard(category = cat, sourceFamily = family, isVerticalShort = false)
+        }
+
+        val heroVideoExcl = heroCard?.let { setOf(it.videoId) }.orEmpty()
+        val heroFamilyExcl = heroCard?.let { setOf(it.sourceFamily) }.orEmpty()
+
+        // Prefer blockbuster movie/series/cartoon vertical Shorts first in the vertical rail
+        val prioritizedShorts = verticalRows.sortedBy { row ->
+            val family = ContextChainMatcher.sourceFamilyOf(row.channelName, row.videoId)
+            if (family.startsWith("blockbuster_")) 0 else 1
+        }
+        val blockbusterShorts = prioritizedShorts.filter {
+            ContextChainMatcher.sourceFamilyOf(it.channelName, it.videoId).startsWith("blockbuster_")
+        }
+        val otherShorts = prioritizedShorts.filterNot {
+            ContextChainMatcher.sourceFamilyOf(it.channelName, it.videoId).startsWith("blockbuster_")
+        }
+        val verticalShortsRail = (
+            pickDistinctRail(
+                rows = blockbusterShorts,
+                category = HomeSceneCategory.SHORT,
+                isVertical = true,
+                maxItems = 8,
+                excludeVideoIds = heroVideoExcl,
+            ) + pickDistinctRail(
+                rows = otherShorts,
+                category = HomeSceneCategory.SHORT,
+                isVertical = true,
+                maxItems = 4,
+                excludeVideoIds = heroVideoExcl,
+            )
+            ).distinctBy { it.videoId }.take(12)
+
+        val moviesRail = pickDistinctRail(
+            rows = movieCandidates,
+            category = HomeSceneCategory.MOVIE,
+            isVertical = false,
+            maxItems = 12,
+            excludeVideoIds = heroVideoExcl,
+            excludeFamilies = heroFamilyExcl,
+        )
+        val seriesRail = pickDistinctRail(
+            rows = seriesCandidates,
+            category = HomeSceneCategory.SERIES,
+            isVertical = false,
+            maxItems = 12,
+            excludeVideoIds = heroVideoExcl,
+            excludeFamilies = heroFamilyExcl,
+        )
+        val animationsRail = pickDistinctRail(
+            rows = animationCandidates,
+            category = HomeSceneCategory.ANIMATION,
+            isVertical = false,
+            maxItems = 12,
+            excludeVideoIds = heroVideoExcl,
+            excludeFamilies = heroFamilyExcl,
+        )
+
+        val patterns = ContextChainCatalog.featuredPatterns
+            .shuffled(rng)
+            .take(10)
+            .map { spec ->
+                HomePatternCard(
+                    normalizedKey = ContextChainCatalog.normalizePhrase(spec.phraseEn),
+                    phrase = spec.phraseEn,
+                    meaningTr = spec.meaningTr,
+                )
+            }
+
+        HomeShowcaseSnapshot(
+            hero = heroCard,
+            verticalShorts = verticalShortsRail,
+            movies = moviesRail,
+            series = seriesRail,
+            animations = animationsRail,
+            featuredPatterns = patterns,
+            availableCefrLevels = summary.orderedCefrLevels,
+        )
+    }
+
+    /**
      * Full catalog read backed directly by Room SQLite (kept for verification tests and explicit full-scan callers).
      * Runtime Feed, Queue, and Discover UI paths use [getDeckSummary], [getSceneWindow], and [getQueuePage]
      * to maintain constant RAM at 10,000+ scenes.
@@ -440,32 +595,36 @@ class YouTubeCatalogRepository(
                 hitsByFamily.getOrPut(family) { ArrayList() }.add(hit)
             }
 
-            // Order distinct source families across varied genres (YouTuber, animation, classic film,
-            // sci-fi short, game, talk, documentary) with a phrase-seeded rotation so consecutive
-            // phrases never start with the exact same creator.
-            val sortedFamilies = hitsByFamily.keys.sortedWith(
+            // Order distinct source families keeping high-retention entertainment genres (cartoons,
+            // 3D animations, feature films, sci-fi shorts, games, viral hits) strictly ahead of
+            // dry talks/explainers — NEVER rotating TED-Ed/Wikipedia/NASA onto Clip #1!
+            val phraseSeed = normalized.hashCode() and Int.MAX_VALUE
+            val orderedFamilies = hitsByFamily.keys.sortedWith(
                 compareBy<String> { ContextChainMatcher.genreDiversityOrder(it) }
-                    .thenBy { it },
+                    .thenBy { family -> ((family.hashCode() xor phraseSeed) and Int.MAX_VALUE) },
             )
-            val rotatedFamilies = if (sortedFamilies.size > 1) {
-                val shift = (normalized.hashCode() and Int.MAX_VALUE) % sortedFamilies.size
-                sortedFamilies.drop(shift) + sortedFamilies.take(shift)
-            } else {
-                sortedFamilies
-            }
 
-            val primaryFamilyHits = ArrayList<com.example.core.db.CatalogCuePhraseHit>(rotatedFamilies.size)
+            val primaryFamilyHits = ArrayList<com.example.core.db.CatalogCuePhraseHit>(orderedFamilies.size)
             val secondaryDistinctVideoHits = ArrayList<com.example.core.db.CatalogCuePhraseHit>()
-            val seenVideos = HashSet<String>(rotatedFamilies.size * 2)
+            val seenVideos = HashSet<String>(orderedFamilies.size * 2)
 
-            for (family in rotatedFamilies) {
+            for (family in orderedFamilies) {
                 val familyList = hitsByFamily[family].orEmpty()
                 if (familyList.isEmpty()) continue
-                val pickIdx = (normalized.hashCode() and Int.MAX_VALUE) % familyList.size
-                val chosen = familyList[pickIdx]
+                // Always pick the highest-retention, punchiest, fastest-hook clip inside this source family!
+                val rankedFamilyHits = familyList.sortedByDescending { hit ->
+                    ContextChainMatcher.scoreCueHitForRetention(
+                        cueStartMs = hit.startMs,
+                        cueEndMs = hit.endMs,
+                        textEn = hit.textEn,
+                        clipStartSeconds = hit.startSeconds,
+                        clipEndSeconds = hit.endSeconds,
+                    )
+                }
+                val chosen = rankedFamilyHits.first()
                 primaryFamilyHits.add(chosen)
                 seenVideos.add(chosen.videoId)
-                for (extra in familyList) {
+                for (extra in rankedFamilyHits) {
                     if (extra.referenceId != chosen.referenceId && seenVideos.add(extra.videoId)) {
                         secondaryDistinctVideoHits.add(extra)
                     }
@@ -488,8 +647,9 @@ class YouTubeCatalogRepository(
                 val matchedCue = clip.licensedCues.firstOrNull { it.cueId == hit.cueId }
                     ?: clip.licensedCues.firstOrNull { ContextChainMatcher.containsWholePhrase(it.textEn, normalized) }
                     ?: continue
-                val anchorSec = ContextChainMatcher.computeCueAnchorStartSeconds(
-                    cueStartMs = matchedCue.startMs,
+                val (anchorStartSec, anchorEndSec) = ContextChainMatcher.computeCueAnchorBounds(
+                    matchedCue = matchedCue,
+                    allCues = clip.licensedCues,
                     clipStartSeconds = clip.startSeconds,
                     clipEndSeconds = clip.endSeconds,
                 )
@@ -497,9 +657,10 @@ class YouTubeCatalogRepository(
                     ContextChainClipItem(
                         clip = clip,
                         matchedCue = matchedCue,
-                        targetStartSeconds = anchorSec,
+                        targetStartSeconds = anchorStartSec,
                         isDistinctVideoPrimary = hit.referenceId in primaryRefIds,
                         sourceFamily = ContextChainMatcher.sourceFamilyOf(clip.channelName, clip.videoId),
+                        targetEndSeconds = anchorEndSec,
                     ),
                 )
             }
@@ -651,8 +812,11 @@ class YouTubeCatalogRepository(
             emptyList()
         }
 
-        val canonicalWatchUrl = YouTubeUrlValidator.buildExternalWatchUrl(videoId, startSeconds)
-            ?: return null
+        val canonicalWatchUrl = if (watchUrl.contains("/shorts/")) {
+            YouTubeUrlValidator.buildExternalShortsUrl(videoId)
+        } else {
+            YouTubeUrlValidator.buildExternalWatchUrl(videoId, startSeconds)
+        } ?: return null
 
         val tips = runCatching {
             if (listeningTipsJson.isBlank()) {

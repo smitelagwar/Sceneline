@@ -8,7 +8,7 @@ Bu dosya, her görevden önce, kod yazarken ve görevi teslim etmeden önce **te
 
 - [ ] `MASTER.md`, **`ISTEMEDIKLERIM.md`** ve `docs/brain/` altındaki tüm 6 beyin dosyası okundu mu?
 - [ ] Yapılacak değişiklik, **`ISTEMEDIKLERIM.md`** içindeki kullanıcının kırmızı çizgilerinden herhangi birini ihlal ediyor mu?
-- [ ] İstenen değişiklik, `MISTAKES_AND_GUARDRAILS.md` içindeki 12 kritik güvenlik duvarından herhangi birini ihlal ediyor mu (yeni `LazyColumn`/`LazyRow` listelerinde `key` + `contentType`, yeni UI/model sınıflarında `@Immutable`, oynatıcıda `chromeUiState` izolasyonu, 0 altyazısız sahne, 0 `Modifier.composed` ve non-wildcard `baselineProfiles/startup-prof.txt` dâhil)?
+- [ ] İstenen değişiklik, `MISTAKES_AND_GUARDRAILS.md` içindeki 14 kritik güvenlik duvarından herhangi birini ihlal ediyor mu (yeni `LazyColumn`/`LazyRow` listelerinde `key` + `contentType`, yeni UI/model sınıflarında `@Immutable`, oynatıcıda `chromeUiState` izolasyonu, 0 altyazısız sahne, 0 `Modifier.composed`, non-wildcard `baselineProfiles/startup-prof.txt`, `WebView` dokunma yalıtımı ve `Flicks` `Layer 0` + `currentPage` + `DeckBudget` hız kilidi dâhil)?
 - [ ] `namespace = "com.example"`, `applicationId = "com.aistudio.sceneline.kxmrqv"`, `signingConfigs`, `debug.keystore` ve `metadata.json` (`MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API`) dokunulmadan korunuyor mu?
 - [ ] Yeni kütüphane eklenecekse gerçekten gerekli mi, yoksa mevcut bağımlılıklarla temizce yapılabilir mi?
 
@@ -24,6 +24,7 @@ Bu dosya, her görevden önce, kod yazarken ve görevi teslim etmeden önce **te
 - [ ] `pause()` yalnızca JS duraklatması yapıyor; `webView.onPause()` yalnızca `onHostPaused()` içinde çağrılıyor; dönüşte `onHostResumed()` çalışıyor.
 - [ ] `AndroidView.onRelease` bloğu çift `destroy()` yapmıyor; tek sahipli `safelyDestroyWebView` kullanılıyor.
 - [ ] Tam ekran geçişinde `WebView` yeniden yüklenmiyor (`movableContentOf` + `MainActivity` `android:configChanges`).
+- [ ] **Flicks Hız Kilidi (`T-35`):** `persistentWebView(webViewEpoch)` `Layer 0`'da `key(uiState.streamRevision)` ve `VerticalPager`/`HorizontalPager` **dışında** tek kez monte ediliyor; pager'lar `currentPage` üzerinden teslim ediyor; `LOADING_SPINNER_DEBOUNCE_MS = 450L` korunuyor; `NetworkQualityTier` → `DeckBudget` (`HIGH 5/3`, `BALANCED 4/2`, `DATA_SAVER 2/1`, kısıtlı/emülatör/çökme sonrası her zaman `SAFE 1/0`) bozulmuyor.
 
 ---
 

@@ -2,8 +2,9 @@
     <string name="app_name">SceneLine</string>
 
     <!-- Bottom navigation -->
+    <string name="nav_home">Anasayfa</string>
     <string name="nav_feed">Akış</string>
-    <string name="nav_patterns">Kalıplar</string>
+    <string name="nav_patterns">Flicks</string>
     <string name="nav_discover">Keşfet</string>
     <string name="nav_library">Kütüphane</string>
     <string name="nav_progress">İlerleme</string>
@@ -342,8 +343,8 @@
     <string name="close_cd">Kapat</string>
     <string name="launch_intro_cd">SceneLine açılıyor</string>
 
-    <!-- Kalıplar (Reels-style Context Chain) -->
-    <string name="patterns_title">Kalıplar</string>
+    <!-- Flicks (2D Story x Reels Context Chain) -->
+    <string name="patterns_title">Flicks</string>
     <string name="patterns_search_placeholder">Kelime veya kalıp ara…</string>
     <string name="patterns_searching_label">Aranıyor…</string>
     <string name="patterns_search_no_match">Eşleşen sahne bulunamadı.</string>
@@ -365,4 +366,65 @@
     <string name="patterns_order_sequential">Sıralı</string>
     <string name="patterns_order_shuffled">Karışık</string>
     <string name="patterns_next_pattern_action">Sonraki Kalıba Geç</string>
+    <string name="patterns_error_skip_next">Sonraki Sahne</string>
+
+    <!-- Netflix-style HomeScreen (Anasayfa) -->
+    <string name="home_search_cd">Ara</string>
+    <string name="home_hero_play">İzle</string>
+    <string name="home_hero_random">Rastgele</string>
+    <string name="home_quick_flicks">Flicks</string>
+    <string name="home_quick_feed">Sahne Akışı</string>
+    <string name="home_quick_review">Tekrar (%1$d)</string>
+    <string name="home_quick_dictionary">Sözlük</string>
+    <string name="home_quick_offline">Çevrimdışı</string>
+    <string name="home_section_continue">Kaldığın Yerden</string>
+    <string name="home_section_vertical_shorts">Dikey Flicks</string>
+    <string name="home_section_patterns">Kalıplar</string>
+    <string name="home_section_movies">Filmler</string>
+    <string name="home_section_series">Diziler</string>
+    <string name="home_section_animation">Animasyon</string>
+    <string name="home_section_levels">Seviyeler</string>
+    <string name="home_section_offline">Çevrimdışı</string>
+    <string name="home_see_all">Tümü</string>
+    <string name="home_level_a1">Temel</string>
+    <string name="home_level_a2">Başlangıç</string>
+    <string name="home_level_b1">Orta</string>
+    <string name="home_level_b2">Üst Orta</string>
+    <string name="home_level_c1">İleri</string>
+    <string name="home_level_c2">Uzman</string>
+    <string name="home_badge_short">Short</string>
+    <string name="home_badge_movie">Film</string>
+    <string name="home_badge_series">Dizi</string>
+    <string name="home_badge_animation">Animasyon</string>
+    <string name="home_offline_tag">Çevrimdışı</string>
+    <string name="home_quick_comprehension">Sahne Testi</string>
+    <string name="home_section_comprehension">Sahne Testi</string>
+
+    <!-- Sahne Testi (Subtitle-Free Multi-Sentence English Listening Challenge) -->
+    <string name="comprehension_title">Sahne Testi</string>
+    <string name="comprehension_question_prompt">Videoda hangisi söylendi?</string>
+    <string name="comprehension_correct_title">Doğru bildin</string>
+    <string name="comprehension_wrong_title">Yanlış — doğrusu:</string>
+    <string name="comprehension_replay">Tekrar İzle</string>
+    <string name="comprehension_show_options">Seçenekler</string>
+    <string name="comprehension_more_cd">Diğer seçenekler</string>
+    <string name="comprehension_more_title">Seçenekler</string>
+    <string name="comprehension_speed_section">Oynatma Hızı</string>
+    <string name="comprehension_mute_action">Sesi Kapat</string>
+    <string name="comprehension_unmute_action">Sesi Aç</string>
+    <string name="comprehension_shuffle_action">Sahneleri Karıştır</string>
+    <string name="comprehension_queue_action">Sahne Listesi ve Filtreler</string>
+    <string name="comprehension_next_scene">Sonraki Sahne</string>
+    <string name="comprehension_queue_title">Sahne Listesi</string>
+    <string name="comprehension_filter_all">Tümü</string>
+    <string name="comprehension_filter_movie">Film</string>
+    <string name="comprehension_filter_series">Dizi</string>
+    <string name="comprehension_filter_animation">Animasyon</string>
+    <string name="comprehension_solved_count">%1$d / %2$d çözüldü</string>
+    <string name="comprehension_streak_summary">%1$d seri</string>
+    <string name="comprehension_sentence_count">%1$d cümle</string>
+    <string name="comprehension_duration_seconds">%1$d sn</string>
+    <string name="comprehension_offline_title">İnternet bağlantısı gerekli</string>
+    <string name="comprehension_offline_desc">Sahne Testi videoları çevrimiçi oynatılır. Bağlantı sağlandığında tekrar dene.</string>
+    <string name="comprehension_retry">Tekrar Dene</string>
 </resources>

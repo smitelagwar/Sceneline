@@ -8,10 +8,12 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.core.design.ThemePreference
 import com.example.core.model.SubtitleMode
 import com.example.core.model.UserPreferences
+import com.example.feature.comprehension.ComprehensionProgress
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -30,6 +32,11 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         val DEFAULT_SUBTITLE_MODE = stringPreferencesKey("default_subtitle_mode")
         val WIFI_ONLY_DOWNLOADS = booleanPreferencesKey("wifi_only_downloads")
         val STORAGE_QUOTA_MB = intPreferencesKey("storage_quota_mb")
+        val COMPREHENSION_SOLVED_IDS = stringSetPreferencesKey("comprehension_solved_ids")
+        val COMPREHENSION_CORRECT_COUNT = intPreferencesKey("comprehension_correct_count")
+        val COMPREHENSION_ATTEMPT_COUNT = intPreferencesKey("comprehension_attempt_count")
+        val COMPREHENSION_CURRENT_STREAK = intPreferencesKey("comprehension_current_streak")
+        val COMPREHENSION_BEST_STREAK = intPreferencesKey("comprehension_best_streak")
     }
 
     val preferences: Flow<UserPreferences> = dataStore.data.map { prefs ->
@@ -52,6 +59,37 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
             wifiOnlyDownloads = wifiOnly,
             storageQuotaMb = quotaMb,
         )
+    }
+
+    val comprehensionProgress: Flow<ComprehensionProgress> = dataStore.data.map { prefs ->
+        ComprehensionProgress(
+            solvedIds = prefs[Keys.COMPREHENSION_SOLVED_IDS] ?: emptySet(),
+            correctCount = (prefs[Keys.COMPREHENSION_CORRECT_COUNT] ?: 0).coerceAtLeast(0),
+            attemptCount = (prefs[Keys.COMPREHENSION_ATTEMPT_COUNT] ?: 0).coerceAtLeast(0),
+            currentStreak = (prefs[Keys.COMPREHENSION_CURRENT_STREAK] ?: 0).coerceAtLeast(0),
+            bestStreak = (prefs[Keys.COMPREHENSION_BEST_STREAK] ?: 0).coerceAtLeast(0),
+        )
+    }
+
+    suspend fun recordComprehensionAttempt(challengeId: String, isCorrect: Boolean) {
+        dataStore.edit { prefs ->
+            val attempts = (prefs[Keys.COMPREHENSION_ATTEMPT_COUNT] ?: 0) + 1
+            val corrects = (prefs[Keys.COMPREHENSION_CORRECT_COUNT] ?: 0) + if (isCorrect) 1 else 0
+            val nextStreak = if (isCorrect) {
+                (prefs[Keys.COMPREHENSION_CURRENT_STREAK] ?: 0) + 1
+            } else {
+                0
+            }
+            val bestStreak = maxOf(prefs[Keys.COMPREHENSION_BEST_STREAK] ?: 0, nextStreak)
+            prefs[Keys.COMPREHENSION_ATTEMPT_COUNT] = attempts
+            prefs[Keys.COMPREHENSION_CORRECT_COUNT] = corrects
+            prefs[Keys.COMPREHENSION_CURRENT_STREAK] = nextStreak
+            prefs[Keys.COMPREHENSION_BEST_STREAK] = bestStreak
+            if (isCorrect && challengeId.isNotBlank()) {
+                val solved = (prefs[Keys.COMPREHENSION_SOLVED_IDS] ?: emptySet()) + challengeId
+                prefs[Keys.COMPREHENSION_SOLVED_IDS] = solved
+            }
+        }
     }
 
     suspend fun setThemePreference(theme: ThemePreference) {

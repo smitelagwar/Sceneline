@@ -89,7 +89,16 @@ class YouTubePolicyUnitTest {
         assertTrue(html.contains("onApiLoadError"))
         // Multi-slot ±5 + random preloaded YouTube deck & clean cinema framing guarantees
         assertTrue(html.contains("id=\"player-deck\""))
+        assertTrue(html.contains("#player-deck.vertical-mode"))
+        assertTrue(html.contains("window.sceneLineSetAspectMode"))
         assertTrue(html.contains("class=\"yt-slot active\""))
+        val verticalHtml = YouTubeIFrameHtmlBuilder.build(
+            videoId = "_cMxraX_5RE",
+            startSeconds = 16,
+            endSeconds = 26,
+            initialVerticalMode = true,
+        )
+        assertTrue(verticalHtml.contains("id=\"player-deck\" class=\"vertical-mode\""))
         assertTrue(html.contains("width: min(100vw, calc(100vh * 16 / 9));"))
         assertTrue(html.contains("height: min(100vh, calc(100vw * 9 / 16));"))
         assertTrue(html.contains("top: -220px !important;"))
@@ -98,11 +107,15 @@ class YouTubePolicyUnitTest {
         assertTrue(html.contains(".yt-slot.active.revealed"))
         assertTrue(html.contains("scheduleSlotReveal"))
         assertTrue(html.contains("revealSlotNow"))
-        assertTrue(html.contains("clean.length < 11"))
+        assertTrue(html.contains("clean.length < 12"))
         assertFalse(nativeHtml.contains("top: -220px !important;"))
         assertTrue(html.contains("MAX_POOL_SLOTS = 3"))
         assertTrue(html.contains("MAX_HOT_STANDBY = 1"))
-        assertTrue(html.contains("INITIAL_PRELOAD_DELAY_MS = 700"))
+        assertTrue(html.contains("INITIAL_PRELOAD_DELAY_MS = 320"))
+        assertTrue(html.contains("STANDBY_STEP_DELAY_MS = 220"))
+        assertTrue(html.contains("window.sceneLineSetDeckBudget"))
+        assertTrue(html.contains("trimExcessStandbySlots"))
+        assertTrue(html.contains("destroyStandbySlot"))
         assertTrue(html.contains("activePlaybackStarted"))
         assertTrue(html.contains("seenVideoIds"))
         assertTrue(html.contains("visibility: hidden;"))
@@ -110,10 +123,11 @@ class YouTubePolicyUnitTest {
         assertFalse(html.contains("will-change: opacity"))
         assertTrue(html.contains("contain: strict;"))
         assertTrue(html.contains("COLD_REVEAL_DELAY_MS = 520"))
-        assertTrue(html.contains("HOT_REVEAL_DELAY_MS = 380"))
+        assertTrue(html.contains("HOT_REVEAL_DELAY_MS = 140"))
         assertTrue(html.contains("hideSlotReveal(activeSlot())"))
         assertTrue(html.contains("state === 2 || state === 0"))
-        assertTrue(html.contains("pState === 1 && t >= segStartSec + 0.60"))
+        assertTrue(html.contains("var revealThresholdSec = (curSlot && curSlot.warmed) ? 0.22 : 0.60;"))
+        assertTrue(html.contains("pState === 1 && t >= segStartSec + revealThresholdSec"))
         assertTrue(html.contains("transition: opacity 95ms"))
         assertTrue(html.contains("lastReportedSec"))
         assertTrue(html.contains("window.sceneLineSetPreloadWindow"))
@@ -128,6 +142,21 @@ class YouTubePolicyUnitTest {
             initialSpeed = 2.0f,
         )
         assertTrue(fastHtml.contains("var targetSpeed = 2.0;"))
+
+        // High-speed Wi-Fi/5G deck budget unlocks 5 slots / 3 hot standby with 180ms/140ms cadence
+        val highTierHtml = YouTubeIFrameHtmlBuilder.build(
+            videoId = "_cMxraX_5RE",
+            startSeconds = 16,
+            endSeconds = 26,
+            maxPoolSlots = YouTubeIFrameHtmlBuilder.HIGH_MAX_POOL_SLOTS,
+            maxHotStandby = YouTubeIFrameHtmlBuilder.HIGH_MAX_HOT_STANDBY,
+            initialPreloadDelayMs = 180,
+            standbyStepDelayMs = 140,
+        )
+        assertTrue(highTierHtml.contains("MAX_POOL_SLOTS = 5"))
+        assertTrue(highTierHtml.contains("MAX_HOT_STANDBY = 3"))
+        assertTrue(highTierHtml.contains("INITIAL_PRELOAD_DELAY_MS = 180"))
+        assertTrue(highTierHtml.contains("STANDBY_STEP_DELAY_MS = 140"))
 
         // Safe single-slot fallback mode (emulators, low-RAM devices, post-crash recovery) keeps clean framing
         val safeHtml = YouTubeIFrameHtmlBuilder.build(

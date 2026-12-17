@@ -88,15 +88,15 @@ data class LaunchIntroFrame(
 )
 
 /**
- * Pure deterministic choreographer for SceneLine's 3.1-second cinema launch sequence.
+ * Pure deterministic choreographer for SceneLine's 1.85-second cinema launch sequence.
  *
- * Timeline (3,100 ms total, zero haptics, no tagline):
- * - 0..560 ms (t = 0.000..0.180): Deep #0E1116 stage awakens with soft breathing dual-tone halo.
- * - 220..1,300 ms (t = 0.071..0.419): Upper teal bar & ~105ms-staggered lower ivory bar glide calmly into lock.
- * - 775..1,490 ms (t = 0.250..0.480): Golden amber focus spark blooms with subtle settle; delicate sheen sweeps mark (1,240..1,860ms).
- * - 1,085..1,735 ms (t = 0.350..0.560): Plus Jakarta Sans "SceneLine" wordmark rises 14dp as letter-spacing settles (4.5sp -> 0.8sp).
- * - 1,735..2,170 ms (t = 0.560..0.700): Calm poised hold so viewer clearly absorbs the logo while cold-start warmups finish silently.
- * - 2,170..3,100 ms (t = 0.700..1.000): Immersive zoom-toward-me finale — logo grows 1.0x -> 2.45x toward viewer & melts cleanly while already-warm Sahne Akışı glides in (0.95x -> 1.0x).
+ * Timeline (1,850 ms total, zero haptics, no tagline):
+ * - 0..335 ms (t = 0.000..0.180): Deep #0E1116 stage awakens with soft breathing dual-tone halo.
+ * - 130..775 ms (t = 0.071..0.419): Upper teal bar & ~65ms-staggered lower ivory bar glide crisply into lock.
+ * - 460..890 ms (t = 0.250..0.480): Golden amber focus spark blooms with subtle settle; delicate sheen sweeps mark (740..1,110ms).
+ * - 645..1,035 ms (t = 0.350..0.560): Plus Jakarta Sans "SceneLine" wordmark rises 14dp as letter-spacing settles (4.5sp -> 0.8sp).
+ * - 1,035..1,295 ms (t = 0.560..0.700): Crisp poised hold so viewer clearly absorbs the logo while cold-start warmups finish silently.
+ * - 1,295..1,850 ms (t = 0.700..1.000): Immersive zoom-toward-me finale — logo grows 1.0x -> 2.45x toward viewer & melts cleanly while already-warm Anasayfa glides in (0.95x -> 1.0x).
  */
 object LaunchIntroChoreography {
     const val STANDARD_POISED_HOLD_START: Float = 0.56f
@@ -358,7 +358,7 @@ fun CinematicLaunchHost(
     }
 }
 
-private const val READY_GATE_MAX_WAIT_MS = 1_200L
+private const val READY_GATE_MAX_WAIT_MS = 650L
 
 @Composable
 private fun CinematicLaunchOverlay(

@@ -101,8 +101,56 @@ class YouTubeIntegrationRobolectricTest {
     fun `verified YouTube reference catalog enforces strict videoIds, A1-C2 ordering, and 100 percent EN+TR subtitles with zero exceptions`() {
         runBlocking {
             val catalog = youtubeCatalogRepository.loadCatalog()
-            assertTrue("Expected >= 440 fully subtitled EN+TR YouTube scenes, got ${catalog.clips.size}", catalog.clips.size >= 440)
-            assertEquals("Expected exact 491 verified 100%-subtitled scenes", 491, catalog.clips.size)
+            assertTrue("Expected >= 950 fully subtitled EN+TR YouTube scenes, got ${catalog.clips.size}", catalog.clips.size >= 950)
+            assertEquals("Expected exact 999 verified 100%-subtitled scenes", 999, catalog.clips.size)
+
+            val flicksCinemaPack = catalog.clips.filter { it.referenceId.startsWith("yt_flk_") }
+            assertEquals("Expected 87 verified Flicks cinema & cartoon clips", 87, flicksCinemaPack.size)
+            assertTrue(
+                "All Flicks cinema & cartoon clips must be crisp 3..13s windows",
+                flicksCinemaPack.all { (it.endSeconds - it.startSeconds) in 3..13 },
+            )
+            assertTrue(
+                "Flicks cinema & cartoon clips must span >= 15 distinct verified movies/cartoons/videos",
+                flicksCinemaPack.map { it.videoId }.toSet().size >= 15,
+            )
+
+            val blockbusterPackV1 = catalog.clips.filter { it.referenceId.startsWith("yt_bb_") }
+            assertEquals("Expected 114 live-verified v1 blockbuster movie, TV series & animation clips", 114, blockbusterPackV1.size)
+            assertTrue(
+                "All v1 blockbuster clips must be crisp 3..10s windows",
+                blockbusterPackV1.all { (it.endSeconds - it.startSeconds) in 3..10 },
+            )
+            assertTrue(
+                "v1 blockbuster clips must span >= 60 distinct verified YouTube videos, got ${blockbusterPackV1.map { it.videoId }.toSet().size}",
+                blockbusterPackV1.map { it.videoId }.toSet().size >= 60,
+            )
+
+            val blockbusterPackV2 = catalog.clips.filter { it.referenceId.startsWith("yt_bb2_") }
+            assertEquals("Expected 204 live-verified v2 mega-diversity movie, TV series, cartoon & anime clips", 204, blockbusterPackV2.size)
+            assertTrue(
+                "All v2 blockbuster clips must be crisp 3..10s windows",
+                blockbusterPackV2.all { (it.endSeconds - it.startSeconds) in 3..10 },
+            )
+            assertTrue(
+                "v2 blockbuster clips must span >= 90 distinct verified YouTube videos, got ${blockbusterPackV2.map { it.videoId }.toSet().size}",
+                blockbusterPackV2.map { it.videoId }.toSet().size >= 90,
+            )
+
+            val verticalShortsPack = catalog.clips.filter { it.referenceId.startsWith("yt_vsh_") }
+            assertEquals("Expected 78 verified 9:16 vertical YouTube Shorts clips", 78, verticalShortsPack.size)
+            assertTrue(
+                "Every yt_vsh_ clip MUST report isVerticalShort == true via /shorts/ watchUrl",
+                verticalShortsPack.all { it.isVerticalShort },
+            )
+            assertTrue(
+                "All vertical Shorts clips must be crisp 3..11s windows",
+                verticalShortsPack.all { (it.endSeconds - it.startSeconds) in 3..11 },
+            )
+            assertTrue(
+                "Vertical Shorts must span >= 45 distinct live-embeddable Shorts videos, got ${verticalShortsPack.map { it.videoId }.toSet().size}",
+                verticalShortsPack.map { it.videoId }.toSet().size >= 45,
+            )
 
             val licensedClips = catalog.clips.filter { it.transcriptLicenseState == TranscriptLicenseState.VERIFIED_OPEN_LICENSE }
             val referenceClips = catalog.clips.filter { it.transcriptLicenseState == TranscriptLicenseState.REFERENCE_ONLY_NO_TRANSCRIPT }
@@ -156,7 +204,19 @@ class YouTubeIntegrationRobolectricTest {
 
             // Core verified open-license cinema & TED-Ed works with paired EN+TR subtitles must all be represented
             val titlesLower = catalog.clips.map { "${it.title} ${it.subtitleTr}".lowercase() }
-            for (film in listOf("ted-ed", "sita sings the blues", "elephants dream", "sintel", "sprite fright", "tears of steel", "night of the living dead")) {
+            for (film in listOf(
+                "lord of the rings",
+                "harry potter",
+                "game of thrones",
+                "friends",
+                "the office",
+                "shrek",
+                "frozen",
+                "star wars",
+                "ted-ed",
+                "sita sings the blues",
+                "sintel",
+            )) {
                 assertTrue("Expected verified EN+TR source '$film' in catalog", titlesLower.any { it.contains(film) })
             }
 
@@ -183,7 +243,14 @@ class YouTubeIntegrationRobolectricTest {
                 assertEquals(MediaProvider.ONLINE_YOUTUBE, clip.provider)
                 assertTrue("Valid 11-char videoId required for ${clip.referenceId}", YouTubeUrlValidator.isValidVideoId(clip.videoId))
                 assertTrue(clip.endSeconds > clip.startSeconds)
-                assertTrue(clip.watchUrl.startsWith("https://www.youtube.com/watch?v=${clip.videoId}"))
+                assertTrue(
+                    "Unexpected watchUrl for ${clip.referenceId}: ${clip.watchUrl}",
+                    if (clip.isVerticalShort) {
+                        clip.watchUrl == "https://www.youtube.com/shorts/${clip.videoId}"
+                    } else {
+                        clip.watchUrl.startsWith("https://www.youtube.com/watch?v=${clip.videoId}")
+                    },
+                )
                 assertTrue("Original study guide required", clip.originalStudyGuideTr.isNotBlank())
                 assertTrue("Focus vocabulary linked to offline lexicon required", clip.focusVocab.isNotEmpty())
                 assertEquals(TranscriptLicenseState.VERIFIED_OPEN_LICENSE, clip.transcriptLicenseState)

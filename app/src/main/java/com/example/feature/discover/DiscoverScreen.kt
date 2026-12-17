@@ -72,6 +72,7 @@ import com.example.R
 import com.example.core.db.CatalogQueueRow
 import com.example.core.design.SceneTheme
 import com.example.core.design.components.EmptyStatePanel
+import com.example.core.design.shimmerBackdrop
 import com.example.core.design.snappyPressScale
 import com.example.core.model.SceneClip
 import com.example.core.model.SceneWordSearchMatch
@@ -525,7 +526,19 @@ fun DiscoverScreen(
                             contentType = { "discover_mixed_pair" },
                         ) { pair ->
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (motion.reducedMotion) {
+                                            Modifier
+                                        } else {
+                                            Modifier.animateItem(
+                                                fadeInSpec = motion.hudEnterSpec(),
+                                                placementSpec = motion.springCrispSettle(),
+                                                fadeOutSpec = motion.hudExitSpec(),
+                                            )
+                                        },
+                                    ),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 pair.forEach { item ->
@@ -555,13 +568,25 @@ fun DiscoverScreen(
                                 }
                             },
                         ) { item ->
-                            DiscoverMixedItemCard(
-                                item = item,
-                                uiState = uiState,
-                                onOpenClip = onOpenClip,
-                                onOpenYouTubeReference = onOpenYouTubeReference,
-                                onOpenPreClipDeck = onOpenPreClipDeck,
-                            )
+                            Box(
+                                modifier = if (motion.reducedMotion) {
+                                    Modifier
+                                } else {
+                                    Modifier.animateItem(
+                                        fadeInSpec = motion.hudEnterSpec(),
+                                        placementSpec = motion.springCrispSettle(),
+                                        fadeOutSpec = motion.hudExitSpec(),
+                                    )
+                                },
+                            ) {
+                                DiscoverMixedItemCard(
+                                    item = item,
+                                    uiState = uiState,
+                                    onOpenClip = onOpenClip,
+                                    onOpenYouTubeReference = onOpenYouTubeReference,
+                                    onOpenPreClipDeck = onOpenPreClipDeck,
+                                )
+                            }
                         }
                     }
 
@@ -627,14 +652,31 @@ private fun DiscoverOnlineSceneCard(
     isOnline: Boolean,
     onClick: () -> Unit,
 ) {
+    val motion = SceneTheme.motion
     val cardInteraction = remember(reference.referenceId) { MutableInteractionSource() }
+    val cachedInitially = remember(reference.videoId) { YouTubePosterCache.getCached(reference.videoId) }
     val posterBitmap by produceState<ImageBitmap?>(
-        initialValue = YouTubePosterCache.getCached(reference.videoId),
+        initialValue = cachedInitially,
         key1 = reference.videoId,
         key2 = isOnline,
     ) {
         if (value == null && isOnline && reference.videoId.isNotBlank()) {
             value = YouTubePosterCache.getOrFetch(reference.videoId)
+        }
+    }
+    val posterAlpha = remember(reference.videoId) {
+        Animatable(if (cachedInitially != null || motion.reducedMotion) 1f else 0f)
+    }
+    LaunchedEffect(reference.videoId, posterBitmap != null, motion.reducedMotion) {
+        if (posterBitmap != null && posterAlpha.value < 1f) {
+            if (motion.reducedMotion) {
+                posterAlpha.snapTo(1f)
+            } else {
+                posterAlpha.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(durationMillis = 140, easing = motion.emphasizedDecelerate),
+                )
+            }
         }
     }
 
@@ -660,7 +702,12 @@ private fun DiscoverOnlineSceneCard(
                 modifier = Modifier
                     .size(width = 92.dp, height = 58.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(DiscoverPosterFallbackBrush),
+                    .background(DiscoverPosterFallbackBrush)
+                    .shimmerBackdrop(
+                        active = posterBitmap == null && isOnline,
+                        baseColor = Color(0xFF151C28),
+                        highlightColor = Color(0xFF232E42),
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 val bmp = posterBitmap
@@ -669,7 +716,9 @@ private fun DiscoverOnlineSceneCard(
                         bitmap = bmp,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { alpha = posterAlpha.value },
                     )
                     Box(
                         modifier = Modifier

@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-12-16T10:29:09Z",
+  "addedClips": 95,
+  "totalClips": 586,
+  "distinctVideos": 212,
+  "distinctChannels": 34,
+  "cefrDistribution": {
+    "A1": 245,
+    "A2": 145,
+    "B1": 162,
+    "B2": 25,
+    "C1": 5,
+    "C2": 4
+  },
+  "addedBySource": {
+    "the_chase_1946": 20,
+    "mclintock_1963": 16,
+    "creature_1961": 8,
+    "psych2go_hsp": 7,
+    "duck_and_cover_1951": 6,
+    "tedx_sydney": 3,
+    "star_packer_1934": 5,
+    "math_prank": 3,
+    "all_quiet_1930": 7,
+    "esocast_87": 1,
+    "aoe4_multiplayer": 4,
+    "scp_veil_1": 1,
+    "fidias_celeb": 4,
+    "carnival_1962": 3,
+    "captain_kidd_1945": 3,
+    "engineerguy_fiber": 1,
+    "fidias_musk": 1,
+    "mrklay_096": 1,
+    "tedx_happiness": 1
+  },
+  "readyPatternsCount": 25,
+  "readyPatterns": [
+    {
+      "phraseEn": "actually",
+      "meaningTr": "Aslında",
+      "distinctSourceFamilies": 8
+    },
+    {
+      "phraseEn": "of course",
+      "meaningTr": "Tabii ki",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "you know",
+      "meaningTr": "Bilirsin · Yani",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "kind of",
+      "meaningTr": "Bir nevi · Gibi",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "come on",
+      "meaningTr": "Hadi · Yapma",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "I mean",
+      "meaningTr": "Yani · Demek istediğim",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "have to",
+      "meaningTr": "Zorunda olmak",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "so much",
+      "meaningTr": "Çok fazla",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "want to",
+      "meaningTr": "İstemek",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "right now",
+      "meaningTr": "Şu anda",
+      "distinctSourceFamilies": 8
+    },
+    {
+      "phraseEn": "going to",
+      "meaningTr": "Yapacak · -ecek",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "really",
+      "meaningTr": "Gerçekten",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "I think",
+      "meaningTr": "Bence · Sanırım",
+      "distinctSourceFamilies": 11
+    },
+    {
+      "phraseEn": "at least",
+      "meaningTr": "En azından",
+      "distinctSourceFamilies": 6
+    },
+    {
+      "phraseEn": "a lot of",
+      "meaningTr": "Bir sürü · Çok fazla",
+      "distinctSourceFamilies": 7
+    },
+    {
+      "phraseEn": "let me",
+      "meaningTr": "İzin ver · Bir bakayım",
+      "distinctSourceFamilies": 8
+    },
+    {
+      "phraseEn": "look at",
+      "meaningTr": "Şuna bak",
+      "distinctSourceFamilies": 9
+    },
+    {
+      "phraseEn": "find out",
+      "meaningTr": "Öğrenmek · Ortaya çıkarmak",
+      "distinctSourceFamilies": 6
+    },
+    {
+      "phraseEn": "try to",
+      "meaningTr": "Denemek · Çalışmak",
+      "distinctSourceFamilies": 6
+    },
+    {
+      "phraseEn": "used to",
+      "meaningTr": "Eskiden yapardı",
+      "distinctSourceFamilies": 6
+    },
+    {
+      "phraseEn": "all right",
+      "meaningTr": "Pekâlâ · Tamam",
+      "distinctSourceFamilies": 9
+    },
+    {
+      "phraseEn": "thank you",
+      "meaningTr": "Teşekkür ederim",
+      "distinctSourceFamilies": 7
+    },
+    {
+      "phraseEn": "don't know",
+      "meaningTr": "Bilmiyorum",
+      "distinctSourceFamilies": 10
+    },
+    {
+      "phraseEn": "get out",
+      "meaningTr": "Dışarı çık · Kurtulmak",
+      "distinctSourceFamilies": 6
+    },
+    {
+      "phraseEn": "take care",
+      "meaningTr": "İlgilenmek · Kendine iyi bak",
+      "distinctSourceFamilies": 5
+    }
+  ]
+}

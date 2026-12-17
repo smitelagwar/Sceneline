@@ -373,6 +373,7 @@ class YouTubeFeedViewModel(
 
     init {
         loadFeed()
+        observeNetworkQuality()
         observeNetworkDrops()
         observeSegmentCompletion()
     }
@@ -479,6 +480,73 @@ class YouTubeFeedViewModel(
         }
     }
 
+    /**
+     * Enters the Scene Feed explicitly from Home ("Anasayfa"), releasing the cold-start auto-play
+     * block and opening either a specific scene, a CEFR level filter, a random scene, or resuming
+     * the active feed scene immediately.
+     */
+    fun openFromHome(
+        referenceId: String? = null,
+        cefrFilter: String? = null,
+        startRandom: Boolean = false,
+    ) {
+        autoPlayGateOpen = true
+        pendingDeferredAutoPlay = false
+        youTubePlayer.enablePendingAutoPlay()
+
+        when {
+            !referenceId.isNullOrBlank() -> {
+                selectSceneById(referenceId = referenceId, autoPlay = true)
+            }
+
+            !cefrFilter.isNullOrBlank() -> {
+                val normalized = cefrFilter.trim().uppercase()
+                val current = deckFlow.value
+                if (current.selectedCefr == normalized && current.currentScene != null) {
+                    activateScene(current.currentScene, autoPlay = true)
+                } else {
+                    selectCefrFilter(normalized)
+                }
+            }
+
+            startRandom -> {
+                val current = deckFlow.value
+                if (current.filteredSceneCount > 1) {
+                    randomScene(autoPlay = true)
+                } else {
+                    navigationJob?.cancel()
+                    navigationJob = viewModelScope.launch {
+                        val picked = youtubeCatalogRepository.pickRandomScene(
+                            cefr = null,
+                            excludeIds = emptySet(),
+                            currentId = null,
+                            rng = rng,
+                        )
+                        if (picked != null) {
+                            selectSceneById(picked.second.referenceId, autoPlay = true)
+                        } else {
+                            loadFeed()
+                        }
+                    }
+                }
+            }
+
+            else -> {
+                val current = deckFlow.value.currentScene
+                if (current != null) {
+                    val phase = youTubePlayer.state.value.phase
+                    if (phase == PlaybackPhase.READY) {
+                        youTubePlayer.play()
+                    } else if (phase != PlaybackPhase.PLAYING && phase != PlaybackPhase.BUFFERING) {
+                        activateScene(current, autoPlay = true)
+                    }
+                } else if (!isLoadingFlow.value) {
+                    loadFeed()
+                }
+            }
+        }
+    }
+
     fun selectCefrFilter(cefr: String?) {
         val normalizedCefr = cefr?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }
         val currentDeck = deckFlow.value
@@ -520,6 +588,11 @@ class YouTubeFeedViewModel(
             )
             if (changedScene) {
                 activeLookupFlow.value = null
+                activateScene(targetScene, autoPlay = true)
+            } else if (autoPlayGateOpen &&
+                youTubePlayer.state.value.phase != PlaybackPhase.PLAYING &&
+                youTubePlayer.state.value.phase != PlaybackPhase.BUFFERING
+            ) {
                 activateScene(targetScene, autoPlay = true)
             }
             prefetchPostersForWindow(targetScene, window.scenesByOffset, window.centerOffset)
@@ -1446,6 +1519,16 @@ class YouTubeFeedViewModel(
 
     internal fun isSceneAnalysisCachedForTest(referenceId: String): Boolean =
         analyzedSceneCache.containsKey(referenceId)
+
+    private fun observeNetworkQuality() {
+        youTubePlayer.updateNetworkQuality(networkStatusProvider.currentNetworkQualityNow())
+        viewModelScope.launch {
+            networkStatusProvider.networkQuality
+                .collect { tier ->
+                    youTubePlayer.updateNetworkQuality(tier)
+                }
+        }
+    }
 
     private fun observeNetworkDrops() {
         viewModelScope.launch {

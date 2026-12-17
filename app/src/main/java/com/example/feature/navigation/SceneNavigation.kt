@@ -5,6 +5,8 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,7 +54,11 @@ import androidx.navigation.toRoute
 import com.example.R
 import com.example.SceneLineContainer
 import com.example.core.design.SceneTheme
+import com.example.feature.comprehension.ComprehensionScreen
+import com.example.feature.comprehension.ComprehensionViewModel
 import com.example.feature.discover.DiscoverScreen
+import com.example.feature.home.HomeScreen
+import com.example.feature.home.HomeViewModel
 import com.example.feature.library.DictionaryViewModel
 import com.example.feature.library.LibraryScreen
 import com.example.feature.main.MainAppViewModel
@@ -73,8 +80,10 @@ import com.example.feature.youtube.YouTubeFeedScreen
 import com.example.feature.youtube.YouTubeFeedViewModel
 import com.example.feature.youtube.YouTubeStudyScreen
 import com.example.feature.youtube.YouTubeStudyViewModel
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
+@Serializable data object HomeRoute
 @Serializable data object FeedRoute
 @Serializable data object ContextChainRoute
 @Serializable data object DiscoverRoute
@@ -85,6 +94,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class LessonRoute(val clipId: String)
 @Serializable data class ShadowingRoute(val clipId: String, val cueId: String? = null)
 @Serializable data object ReviewRoute
+@Serializable data class ComprehensionRoute(val challengeId: String? = null)
 
 private data class TopDestination(
     val route: Any,
@@ -96,11 +106,11 @@ private data class TopDestination(
 
 private val TopDestinations = listOf(
     TopDestination(
-        route = FeedRoute,
-        labelRes = R.string.nav_feed,
-        selectedIconRes = R.drawable.ic_nav_feed_filled,
-        unselectedIconRes = R.drawable.ic_nav_feed_outline,
-        testTag = "nav_feed",
+        route = HomeRoute,
+        labelRes = R.string.nav_home,
+        selectedIconRes = R.drawable.ic_nav_home_filled,
+        unselectedIconRes = R.drawable.ic_nav_home_outline,
+        testTag = "nav_home",
     ),
     TopDestination(
         route = ContextChainRoute,
@@ -134,12 +144,21 @@ private val TopDestinations = listOf(
 
 private fun NavDestination?.topTabIndex(): Int = when {
     this == null -> -1
-    hasRoute<FeedRoute>() -> 0
+    hasRoute<HomeRoute>() -> 0
     hasRoute<ContextChainRoute>() -> 1
     hasRoute<DiscoverRoute>() -> 2
     hasRoute<LibraryRoute>() -> 3
     hasRoute<ProgressRoute>() -> 4
     else -> -1
+}
+
+private fun NavDestination?.hostsLiveWebView(): Boolean = when {
+    this == null -> false
+    hasRoute<ContextChainRoute>() -> true
+    hasRoute<FeedRoute>() -> true
+    hasRoute<ComprehensionRoute>() -> true
+    hasRoute<YouTubeStudyRoute>() -> true
+    else -> false
 }
 
 @Composable
@@ -153,15 +172,17 @@ fun SceneLineApp(
     val activeDeck by mainViewModel.activePreClipDeckFlow.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    val isInFeed = currentDestination?.hasRoute<FeedRoute>() == true
     val isInPlayer = currentDestination?.hasRoute<PlayerRoute>() == true ||
         currentDestination?.hasRoute<YouTubeStudyRoute>() == true ||
         currentDestination?.hasRoute<LessonRoute>() == true ||
         currentDestination?.hasRoute<ShadowingRoute>() == true ||
-        currentDestination?.hasRoute<ReviewRoute>() == true
+        currentDestination?.hasRoute<ReviewRoute>() == true ||
+        currentDestination?.hasRoute<ComprehensionRoute>() == true
     var isFeedFullscreen by remember { mutableStateOf(false) }
     var isPatternsFullscreen by remember { mutableStateOf(false) }
     val hideChrome = isInPlayer ||
-        (isFeedFullscreen && currentDestination?.hasRoute<FeedRoute>() == true) ||
+        isInFeed ||
         (isPatternsFullscreen && currentDestination?.hasRoute<ContextChainRoute>() == true)
     var showSettings by remember { mutableStateOf(false) }
 
@@ -180,8 +201,16 @@ fun SceneLineApp(
         }
     }
 
-    // Hoisted to Activity scope so Room catalog load + HD poster prefetch begin at t=0ms
-    // behind the launch veil AND the retained WebView stays warm across all tab switches (<2ms return).
+    // Hoisted to Activity scope so Home ("Anasayfa") keeps curated rails and prefetched posters warm.
+    val homeViewModel: HomeViewModel = viewModel(
+        factory = HomeViewModel.factory(
+            youtubeCatalogRepository = container.youtubeCatalogRepository,
+            comprehensionCatalogRepository = container.comprehensionCatalogRepository,
+        ),
+    )
+
+    // Hoisted to Activity scope with initialAutoPlayAllowed = false so cold boot lands silently
+    // on Home ("Anasayfa") with ZERO auto-playing video until the user taps a scene or mode.
     val feedViewModel: YouTubeFeedViewModel = viewModel(
         factory = YouTubeFeedViewModel.factory(
             youtubeCatalogRepository = container.youtubeCatalogRepository,
@@ -190,11 +219,11 @@ fun SceneLineApp(
             wordLookupService = container.wordLookupService,
             savedLexiconRepository = container.savedLexiconRepository,
             onOpenExternalUrl = openHttpsExternal,
-            initialAutoPlayAllowed = canAutoPlayFeed,
+            initialAutoPlayAllowed = false,
         ),
     )
-    // Hoisted to Activity scope so "Kalıplar" keeps resolved chains, posters, and retained WebView warm
-    // across Hub ↔ Player and across tab switches, AND supports instant deep-links from WordLookupBottomSheet.
+    // Hoisted to Activity scope so Flicks keeps resolved chains, posters, and retained WebView warm
+    // across tab switches, AND supports instant deep-links from Home and WordLookupBottomSheet.
     val contextChainViewModel: ContextChainViewModel = viewModel(
         factory = ContextChainViewModel.factory(
             youtubeCatalogRepository = container.youtubeCatalogRepository,
@@ -205,9 +234,22 @@ fun SceneLineApp(
             onOpenExternalUrl = openHttpsExternal,
         ),
     )
+    // Hoisted to Activity scope with initialAutoPlay = false so cold boot remains silent on Home
+    // while re-entering Sahne Testi keeps the retained WebView and catalog instant (< 2 ms).
+    val comprehensionViewModel: ComprehensionViewModel = viewModel(
+        factory = ComprehensionViewModel.factory(
+            initialChallengeId = null,
+            catalogRepository = container.comprehensionCatalogRepository,
+            networkStatusProvider = container.networkStatusProvider,
+            preferencesRepository = container.preferencesRepository,
+            onOpenExternalUrl = openHttpsExternal,
+            initialAutoPlay = false,
+        ),
+    )
     LaunchedEffect(canAutoPlayFeed) {
         if (canAutoPlayFeed) {
-            feedViewModel.releaseAutoPlayGate()
+            delay(450L)
+            contextChainViewModel.prewarmCatalogSilently()
         }
     }
 
@@ -323,7 +365,13 @@ fun SceneLineApp(
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavRail = maxWidth >= 600.dp
         val selectedTabIndex = currentDestination.topTabIndex()
+        val isHomeEdgeToEdge = currentDestination?.hasRoute<HomeRoute>() == true
         val isPatternsEdgeToEdge = currentDestination?.hasRoute<ContextChainRoute>() == true
+        val isFeedFullscreenActive = isInFeed && isFeedFullscreen
+        val useZeroContentInsets = isInPlayer ||
+            isHomeEdgeToEdge ||
+            isPatternsEdgeToEdge ||
+            isFeedFullscreenActive
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -332,7 +380,7 @@ fun SceneLineApp(
             } else {
                 MaterialTheme.colorScheme.background
             },
-            contentWindowInsets = if (hideChrome || isPatternsEdgeToEdge) {
+            contentWindowInsets = if (useZeroContentInsets) {
                 WindowInsets(0, 0, 0, 0)
             } else {
                 WindowInsets.safeDrawing
@@ -361,17 +409,22 @@ fun SceneLineApp(
                 val tabEnterFade = if (motion.reducedMotion) {
                     snap<Float>()
                 } else {
-                    tween<Float>(durationMillis = 95, easing = motion.emphasizedDecelerate)
+                    tween<Float>(durationMillis = 90, easing = motion.emphasizedDecelerate)
                 }
                 val tabExitFade = if (motion.reducedMotion) {
                     snap<Float>()
                 } else {
-                    tween<Float>(durationMillis = 70, easing = motion.standardEasing)
+                    tween<Float>(durationMillis = 65, easing = motion.standardEasing)
+                }
+                val depthScaleIn = if (motion.reducedMotion) {
+                    snap<Float>()
+                } else {
+                    tween<Float>(durationMillis = 155, easing = motion.emphasizedDecelerate)
                 }
                 val fastExitFloat = if (motion.reducedMotion) {
                     snap<Float>()
                 } else {
-                    tween<Float>(durationMillis = 90, easing = motion.standardEasing)
+                    tween<Float>(durationMillis = 95, easing = motion.standardEasing)
                 }
                 val enterSlideSpec = if (motion.reducedMotion) {
                     snap<androidx.compose.ui.unit.IntOffset>()
@@ -385,13 +438,13 @@ fun SceneLineApp(
                     snap<androidx.compose.ui.unit.IntOffset>()
                 } else {
                     tween<androidx.compose.ui.unit.IntOffset>(
-                        durationMillis = 95,
+                        durationMillis = 115,
                         easing = motion.standardEasing,
                     )
                 }
                 NavHost(
                     navController = navController,
-                    startDestination = FeedRoute,
+                    startDestination = HomeRoute,
                     modifier = Modifier.weight(1f),
                     enterTransition = {
                         if (motion.reducedMotion) {
@@ -399,11 +452,13 @@ fun SceneLineApp(
                         } else {
                             val fromTab = initialState.destination.topTabIndex()
                             val toTab = targetState.destination.topTabIndex()
+                            val targetHasWebView = targetState.destination.hostsLiveWebView()
                             when {
-                                // Crisp GPU crossfade between top-level tabs avoids sliding live WebView Surface horizontally
-                                fromTab >= 0 && toTab >= 0 -> fadeIn(tabEnterFade)
-                                toTab < 0 -> slideInHorizontally(enterSlideSpec) { it / 12 } + fadeIn(motion.screenSpec())
-                                else -> fadeIn(tabEnterFade)
+                                // Never scale/translate live WebView routes; pure GPU alpha crossfade keeps Chromium zero-jank
+                                targetHasWebView -> fadeIn(tabEnterFade)
+                                fromTab >= 0 && toTab >= 0 -> fadeIn(tabEnterFade) + scaleIn(depthScaleIn, initialScale = 0.985f)
+                                toTab < 0 -> slideInHorizontally(enterSlideSpec) { it / 9 } + fadeIn(motion.screenSpec())
+                                else -> fadeIn(tabEnterFade) + scaleIn(depthScaleIn, initialScale = 0.985f)
                             }
                         }
                     },
@@ -413,8 +468,11 @@ fun SceneLineApp(
                         } else {
                             val fromTab = initialState.destination.topTabIndex()
                             val toTab = targetState.destination.topTabIndex()
+                            val sourceHasWebView = initialState.destination.hostsLiveWebView()
                             when {
+                                sourceHasWebView -> fadeOut(tabExitFade)
                                 fromTab >= 0 && toTab >= 0 -> fadeOut(tabExitFade)
+                                toTab < 0 -> scaleOut(fastExitFloat, targetScale = 0.975f) + fadeOut(fastExitFloat)
                                 else -> fadeOut(fastExitFloat)
                             }
                         }
@@ -422,8 +480,10 @@ fun SceneLineApp(
                     popEnterTransition = {
                         if (motion.reducedMotion) {
                             fadeIn(snap())
-                        } else {
+                        } else if (targetState.destination.hostsLiveWebView()) {
                             fadeIn(tabEnterFade)
+                        } else {
+                            scaleIn(depthScaleIn, initialScale = 0.975f) + fadeIn(tabEnterFade)
                         }
                     },
                     popExitTransition = {
@@ -431,14 +491,115 @@ fun SceneLineApp(
                             fadeOut(snap())
                         } else {
                             val fromTab = initialState.destination.topTabIndex()
-                            if (fromTab < 0) {
-                                slideOutHorizontally(exitSlideSpec) { it / 12 } + fadeOut(fastExitFloat)
-                            } else {
-                                fadeOut(tabExitFade)
+                            val sourceHasWebView = initialState.destination.hostsLiveWebView()
+                            when {
+                                sourceHasWebView -> fadeOut(fastExitFloat)
+                                fromTab < 0 -> slideOutHorizontally(exitSlideSpec) { it / 9 } + fadeOut(fastExitFloat)
+                                else -> fadeOut(tabExitFade)
                             }
                         }
                     },
                 ) {
+                    composable<HomeRoute> {
+                        val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
+                        val mainState by mainViewModel.uiState.collectAsStateWithLifecycle()
+                        val navigateToFeed = remember(navController) {
+                            {
+                                navController.navigate(FeedRoute) {
+                                    launchSingleTop = true
+                                }
+                            }
+                        }
+                        val onOpenSceneFromHome: (String) -> Unit = remember(feedViewModel, navigateToFeed) {
+                            { referenceId ->
+                                feedViewModel.openFromHome(referenceId = referenceId)
+                                navigateToFeed()
+                            }
+                        }
+                        val onOpenFeedFromHome: () -> Unit = remember(feedViewModel, navigateToFeed) {
+                            {
+                                feedViewModel.openFromHome()
+                                navigateToFeed()
+                            }
+                        }
+                        val onOpenRandomFromHome: () -> Unit = remember(feedViewModel, navigateToFeed) {
+                            {
+                                feedViewModel.openFromHome(startRandom = true)
+                                navigateToFeed()
+                            }
+                        }
+                        val onOpenLevelFromHome: (String) -> Unit = remember(feedViewModel, navigateToFeed) {
+                            { cefr ->
+                                feedViewModel.openFromHome(cefrFilter = cefr)
+                                navigateToFeed()
+                            }
+                        }
+                        val onOpenFlicksFromHome: () -> Unit = remember(contextChainViewModel, selectTopTab) {
+                            {
+                                contextChainViewModel.exitCustomFocusStream()
+                                selectTopTab(ContextChainRoute)
+                            }
+                        }
+                        val onOpenVerticalShortFromHome: (String, List<String>) -> Unit =
+                            remember(contextChainViewModel, selectTopTab) {
+                                { refId, allIds ->
+                                    contextChainViewModel.openVerticalShortShowcase(
+                                        startReferenceId = refId,
+                                        showcaseReferenceIds = allIds,
+                                        autoPlay = true,
+                                    )
+                                    selectTopTab(ContextChainRoute)
+                                }
+                            }
+                        val onOpenPatternFromHome: (String, String?) -> Unit =
+                            remember(openPhraseChainFromAnywhere) {
+                                { phrase, meaningTr ->
+                                    openPhraseChainFromAnywhere(phrase, meaningTr, null)
+                                }
+                            }
+                        val onOpenSearchFromHome: () -> Unit = remember(selectTopTab) {
+                            { selectTopTab(DiscoverRoute) }
+                        }
+                        val onOpenLibraryFromHome: () -> Unit = remember(selectTopTab) {
+                            { selectTopTab(LibraryRoute) }
+                        }
+                        val onOpenSettingsFromHome: () -> Unit = remember(mainViewModel) {
+                            {
+                                mainViewModel.refreshRecordingStats()
+                                showSettings = true
+                            }
+                        }
+                        val onOpenComprehensionFromHome: (String?) -> Unit =
+                            remember(navController, comprehensionViewModel, canAutoPlayFeed) {
+                                { challengeId ->
+                                    comprehensionViewModel.openChallenge(
+                                        challengeId = challengeId,
+                                        autoPlay = canAutoPlayFeed,
+                                    )
+                                    navController.navigate(ComprehensionRoute(challengeId = challengeId)) {
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
+                        HomeScreen(
+                            homeUiState = homeState,
+                            mainUiState = mainState,
+                            onOpenScene = onOpenSceneFromHome,
+                            onOpenFeed = onOpenFeedFromHome,
+                            onOpenRandomScene = onOpenRandomFromHome,
+                            onOpenLevel = onOpenLevelFromHome,
+                            onOpenFlicks = onOpenFlicksFromHome,
+                            onOpenVerticalShort = onOpenVerticalShortFromHome,
+                            onOpenPattern = onOpenPatternFromHome,
+                            onOpenOfflineClip = openClip,
+                            onOpenSearch = onOpenSearchFromHome,
+                            onOpenLibrary = onOpenLibraryFromHome,
+                            onOpenFsrsReview = openFsrsReview,
+                            onOpenSettings = onOpenSettingsFromHome,
+                            onOpenComprehension = onOpenComprehensionFromHome,
+                        )
+                    }
+
                     composable<FeedRoute> {
                         val onOpenSettingsFromFeed = remember(mainViewModel) {
                             {
@@ -461,6 +622,12 @@ fun SceneLineApp(
                         val onFullscreenToggle: (Boolean) -> Unit = remember {
                             { fullscreen -> isFeedFullscreen = fullscreen }
                         }
+                        val onBackFromFeed: () -> Unit = remember(navController) {
+                            {
+                                isFeedFullscreen = false
+                                navController.popBackStack()
+                            }
+                        }
                         YouTubeFeedScreen(
                             viewModel = feedViewModel,
                             onOpenSettings = onOpenSettingsFromFeed,
@@ -470,6 +637,7 @@ fun SceneLineApp(
                             canMountWebView = canMountWebView,
                             onCountWordInOtherScenes = countWordInOtherScenes,
                             onOpenPhraseChain = openPhraseChainFromAnywhere,
+                            onBack = onBackFromFeed,
                         )
                     }
 
@@ -650,6 +818,17 @@ fun SceneLineApp(
                             onOpenPhraseChain = openPhraseChainFromAnywhere,
                         )
                     }
+
+                    composable<ComprehensionRoute> {
+                        ComprehensionScreen(
+                            viewModel = comprehensionViewModel,
+                            onBack = {
+                                comprehensionViewModel.onHostPaused()
+                                navController.popBackStack()
+                            },
+                            canMountWebView = canMountWebView,
+                        )
+                    }
                 }
             }
         }
@@ -662,6 +841,7 @@ private fun SceneBottomNavBar(
     onSelectTab: (Any) -> Unit,
 ) {
     val motion = SceneTheme.motion
+    val liftPx = with(LocalDensity.current) { (-2).dp.toPx() }
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
@@ -670,9 +850,14 @@ private fun SceneBottomNavBar(
         TopDestinations.forEachIndexed { index, dest ->
             val selected = index == selectedTabIndex
             val iconScale by animateFloatAsState(
-                targetValue = if (selected) 1.08f else 1.0f,
-                animationSpec = motion.snappySpring(),
+                targetValue = if (selected) 1.12f else 1.0f,
+                animationSpec = motion.springBouncyPop(),
                 label = "nav_bar_icon_scale_${dest.testTag}",
+            )
+            val iconLift by animateFloatAsState(
+                targetValue = if (selected && !motion.reducedMotion) liftPx else 0f,
+                animationSpec = motion.springBouncyPop(),
+                label = "nav_bar_icon_lift_${dest.testTag}",
             )
             NavigationBarItem(
                 selected = selected,
@@ -686,6 +871,7 @@ private fun SceneBottomNavBar(
                         modifier = Modifier.graphicsLayer {
                             scaleX = iconScale
                             scaleY = iconScale
+                            translationY = iconLift
                         },
                     )
                 },
@@ -714,15 +900,21 @@ private fun SceneNavRail(
     onSelectTab: (Any) -> Unit,
 ) {
     val motion = SceneTheme.motion
+    val liftPx = with(LocalDensity.current) { (-2).dp.toPx() }
     NavigationRail(
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
         TopDestinations.forEachIndexed { index, dest ->
             val selected = index == selectedTabIndex
             val iconScale by animateFloatAsState(
-                targetValue = if (selected) 1.08f else 1.0f,
-                animationSpec = motion.snappySpring(),
+                targetValue = if (selected) 1.12f else 1.0f,
+                animationSpec = motion.springBouncyPop(),
                 label = "nav_rail_icon_scale_${dest.testTag}",
+            )
+            val iconLift by animateFloatAsState(
+                targetValue = if (selected && !motion.reducedMotion) liftPx else 0f,
+                animationSpec = motion.springBouncyPop(),
+                label = "nav_rail_icon_lift_${dest.testTag}",
             )
             NavigationRailItem(
                 selected = selected,
@@ -736,6 +928,7 @@ private fun SceneNavRail(
                         modifier = Modifier.graphicsLayer {
                             scaleX = iconScale
                             scaleY = iconScale
+                            translationY = iconLift
                         },
                     )
                 },

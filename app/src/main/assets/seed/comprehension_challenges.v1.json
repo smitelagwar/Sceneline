@@ -1,0 +1,2296 @@
+{
+  "catalogVersion": "2.0.0",
+  "verifiedAt": "2026-12-17",
+  "challengeCount": 42,
+  "challenges": [
+    {
+      "challengeId": "cmp_hp_leviosa",
+      "videoId": "Qgr4dcsY-60",
+      "franchise": "Harry Potter",
+      "category": "MOVIE",
+      "cefrLevel": "A2",
+      "accent": "EN-GB",
+      "startSeconds": 4,
+      "endSeconds": 19,
+      "sentenceCount": 3,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Stop, stop, stop. You're going to take someone's eye out. Besides, you're saying it wrong. It's Levi-o-sa, not Levio-saa. You do it then, if you're so clever. Go on, go on!"
+        },
+        {
+          "optionId": "B",
+          "textEn": "Stop, stop, stop. You're going to break someone's wand off. Besides, you're holding it wrong. It's Levi-o-sa, not Levio-saa. You show me then, if you're so sure. Go on, go on!"
+        },
+        {
+          "optionId": "C",
+          "textEn": "Wait, wait, wait. You're going to knock someone's hat off. Besides, you're rushing it now. It's Levio-saa, not Levi-o-sa. You try it then, if you're so smart. Come on, come on!"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 4000,
+          "endMs": 8000,
+          "textEn": "Stop, stop, stop. You're going to take someone's eye out.",
+          "textTr": "Dur, dur, dur. Birinin gözünü çıkaracaksın."
+        },
+        {
+          "index": 1,
+          "startMs": 8000,
+          "endMs": 14800,
+          "textEn": "Besides, you're saying it wrong. It's Levi-o-sa, not Levio-saa.",
+          "textTr": "Üstelik yanlış söylüyorsun. Levio-saa değil, Levi-o-sa."
+        },
+        {
+          "index": 2,
+          "startMs": 15000,
+          "endMs": 18400,
+          "textEn": "You do it then, if you're so clever. Go on, go on!",
+          "textTr": "Madem o kadar akıllısın, o zaman sen yap. Hadi, devam et!"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_bttf2_roads",
+      "videoId": "fCjsUxbNmIs",
+      "franchise": "Back to the Future Part II",
+      "category": "MOVIE",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 94,
+      "endSeconds": 115,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Oh, no, no, no. You and Jennifer both move out west. It's your house, Marty. Something's got to be done about your house. Hey, Doc, you better slow down. We don't have enough fuel to get up to 88. Fuel? Where we're going, we don't need fuel."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Oh, no, no, no. You and Jennifer both turn out fine. It's your kids, Marty. Something's got to be done about your kids. Hey, Doc, you better back up. We don't have enough road to get up to 88. Roads? Where we're going, we don't need roads."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Oh, no, no, no. You and Jennifer both split up soon. It's your job, Marty. Something's got to be done about your job. Hey, Doc, you better turn around. We don't have enough street to get up to 88. Streets? Where we're going, we don't need streets."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 94000,
+          "endMs": 98000,
+          "textEn": "Oh, no, no, no. You and Jennifer both turn out fine.",
+          "textTr": "Ah, hayır, hayır. Sen de Jennifer da gayet iyi oluyorsunuz."
+        },
+        {
+          "index": 1,
+          "startMs": 98000,
+          "endMs": 102200,
+          "textEn": "It's your kids, Marty. Something's got to be done about your kids.",
+          "textTr": "Mesele çocuklarınız, Marty. Çocuklarınızla ilgili bir şeyler yapılmalı."
+        },
+        {
+          "index": 2,
+          "startMs": 106000,
+          "endMs": 110000,
+          "textEn": "Hey, Doc, you better back up. We don't have enough road to get up to 88.",
+          "textTr": "Hey Doktor, geri çıksan iyi olur. 88'e ulaşacak kadar yolumuz yok."
+        },
+        {
+          "index": 3,
+          "startMs": 110000,
+          "endMs": 114500,
+          "textEn": "Roads? Where we're going, we don't need roads.",
+          "textTr": "Yol mu? Gideceğimiz yerde yola ihtiyacımız yok."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_bttf_gigawatts",
+      "videoId": "f-77xulkB_U",
+      "franchise": "Back to the Future",
+      "category": "MOVIE",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 13,
+      "endSeconds": 26,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Thank God I've still got my watch! What on earth is this suit I'm wearing? Well, this is an astronaut suit. Astronaut suit? Of course. Because of all the rockets from the space wars."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Thank God I've still got my keys! What on earth is this coat I'm wearing? Well, this is a diving suit. Diving suit? Of course. Because of all the flooding from the ocean storms."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Thank God I've still got my hair! What on earth is this thing I'm wearing? Well, this is a radiation suit. Radiation suit? Of course. Because of all the fallout from the atomic wars."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 13000,
+          "endMs": 15000,
+          "textEn": "Thank God I've still got my hair!",
+          "textTr": "Çok şükür hâlâ saçlarım duruyor!"
+        },
+        {
+          "index": 1,
+          "startMs": 15000,
+          "endMs": 17000,
+          "textEn": "What on earth is this thing I'm wearing?",
+          "textTr": "Üstümde giydiğim bu şey de neyin nesi?"
+        },
+        {
+          "index": 2,
+          "startMs": 17000,
+          "endMs": 19200,
+          "textEn": "Well, this is a radiation suit.",
+          "textTr": "Şey, bu bir radyasyon kıyafeti."
+        },
+        {
+          "index": 3,
+          "startMs": 19200,
+          "endMs": 25000,
+          "textEn": "Radiation suit? Of course. Because of all the fallout from the atomic wars.",
+          "textTr": "Radyasyon kıyafeti mi? Elbette. Atom savaşlarının serpintisi yüzünden."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_lotr_balrog",
+      "videoId": "1tNWTJxLMXs",
+      "franchise": "The Lord of the Rings",
+      "category": "MOVIE",
+      "cefrLevel": "B2",
+      "accent": "EN-GB",
+      "startSeconds": 50,
+      "endSeconds": 69,
+      "sentenceCount": 3,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You cannot pass! I am a servant of the Secret Fire, wielder of the flame of Anor. The dark fire will not avail you, flame of Udûn!"
+        },
+        {
+          "optionId": "B",
+          "textEn": "You shall not stay! I am a guardian of the Ancient Fire, keeper of the blade of Anor. The dark blade will not protect you, shadow of Udûn!"
+        },
+        {
+          "optionId": "C",
+          "textEn": "You may not climb! I am a herald of the Hidden Fire, bearer of the shield of Anor. The pale fire will not defeat you, master of Udûn!"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 50000,
+          "endMs": 52000,
+          "textEn": "You cannot pass!",
+          "textTr": "Geçemezsin!"
+        },
+        {
+          "index": 1,
+          "startMs": 54000,
+          "endMs": 62000,
+          "textEn": "I am a servant of the Secret Fire, wielder of the flame of Anor.",
+          "textTr": "Ben Gizli Ateş'in hizmetkârı, Anor alevinin taşıyıcısıyım."
+        },
+        {
+          "index": 2,
+          "startMs": 63000,
+          "endMs": 67500,
+          "textEn": "The dark fire will not avail you, flame of Udûn!",
+          "textTr": "Karanlık ateş sana fayda etmeyecek, Udûn alevi!"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_matrix_red_dress",
+      "videoId": "kZCS3VMgCaA",
+      "franchise": "The Matrix",
+      "category": "MOVIE",
+      "cefrLevel": "C1",
+      "accent": "EN-US",
+      "startSeconds": 33,
+      "endSeconds": 56,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You have to understand, most of these people are now waiting to be unplugged. And many of them are so tired, so completely broken by the system, that they will fight to destroy it. Are you listening to me, Neo? Or were you watching the woman in the dark coat? I was. — Look again."
+        },
+        {
+          "optionId": "B",
+          "textEn": "You have to understand, most of these people are not ready to be unplugged. And many of them are so inert, so hopelessly dependent on the system, that they will fight to protect it. Are you listening to me, Neo? Or were you looking at the woman in the red dress? I was. — Look again."
+        },
+        {
+          "optionId": "C",
+          "textEn": "You have to understand, most of these people are still trying to stay unplugged. And many of them are so afraid, so quietly trapped inside the system, that they will run to escape it. Are you following me, Neo? Or were you staring at the man in the gray suit? I was. — Look away."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 33000,
+          "endMs": 39920,
+          "textEn": "You have to understand, most of these people are not ready to be unplugged.",
+          "textTr": "Anlaman gerek, bu insanların çoğu sistemden koparılmaya hazır değil."
+        },
+        {
+          "index": 1,
+          "startMs": 39920,
+          "endMs": 46280,
+          "textEn": "And many of them are so inert, so hopelessly dependent on the system, that they will fight to protect it.",
+          "textTr": "Ve birçoğu öylesine uyuşuk, sisteme öylesine umutsuzca bağımlı ki onu korumak için savaşırlar."
+        },
+        {
+          "index": 2,
+          "startMs": 46280,
+          "endMs": 52640,
+          "textEn": "Are you listening to me, Neo? Or were you looking at the woman in the red dress?",
+          "textTr": "Beni dinliyor musun Neo? Yoksa kırmızı elbiseli kadına mı bakıyordun?"
+        },
+        {
+          "index": 3,
+          "startMs": 52640,
+          "endMs": 54800,
+          "textEn": "I was. — Look again.",
+          "textTr": "Ona bakıyordum. — Tekrar bak."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_zorro_circle",
+      "videoId": "Du8HRf6pRVY",
+      "franchise": "The Mask of Zorro",
+      "category": "MOVIE",
+      "cefrLevel": "B2",
+      "accent": "EN-GB",
+      "startSeconds": 15,
+      "endSeconds": 35,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "This is called a dueling circle, the captain's ring. This circle will be your prison, your whole test. Until I let you leave, there is nothing worthy outside of it. Captain Love does not matter until I say he matters."
+        },
+        {
+          "optionId": "B",
+          "textEn": "This is called a fighting circle, the soldier's path. This circle will be your shelter, your whole home. Until I call you back, there is nothing waiting outside of it. Captain Love does not attack until I say he attacks."
+        },
+        {
+          "optionId": "C",
+          "textEn": "This is called a training circle, the master's wheel. This circle will be your world, your whole life. Until I tell you otherwise, there is nothing outside of it. Captain Love does not exist until I say he exists."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 15000,
+          "endMs": 19000,
+          "textEn": "This is called a training circle, the master's wheel.",
+          "textTr": "Buna eğitim çemberi, ustanın çarkı denir."
+        },
+        {
+          "index": 1,
+          "startMs": 19000,
+          "endMs": 23000,
+          "textEn": "This circle will be your world, your whole life.",
+          "textTr": "Bu çember senin dünyan, tüm hayatın olacak."
+        },
+        {
+          "index": 2,
+          "startMs": 23000,
+          "endMs": 27000,
+          "textEn": "Until I tell you otherwise, there is nothing outside of it.",
+          "textTr": "Ben aksini söyleyene kadar, bunun dışında hiçbir şey yok."
+        },
+        {
+          "index": 3,
+          "startMs": 31000,
+          "endMs": 34000,
+          "textEn": "Captain Love does not exist until I say he exists.",
+          "textTr": "Ben var diyene kadar Yüzbaşı Love diye biri yok."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_princess_bride_colossus",
+      "videoId": "D9MS2y2YU_o",
+      "franchise": "The Princess Bride",
+      "category": "MOVIE",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 34,
+      "endSeconds": 59,
+      "sentenceCount": 5,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Faster! — I thought I was going faster. You were supposed to be this colossus, this great legendary thing, and yet he gains. Well, I'm carrying three people, and he's got only himself. I do not accept excuses. I'm just going to have to find myself a new giant, that's all. Don't say that, Vizzini, please. — Did I make it clear that your job is at stake?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "Faster! — I thought I was climbing faster. You were supposed to be this champion, this great fearless fighter, and yet he waits. Well, I'm pulling three people, and he's got only a rope. I do not accept delays. I'm just going to have to hire myself a new climber, that's all. Don't say that, Vizzini, please. — Did I make it clear that your pay is at stake?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "Slower! — I thought I was moving slower. You were supposed to be this monster, this great unstoppable force, and yet he slips. Well, I'm lifting four people, and he's got only a sword. I do not accept mistakes. I'm just going to have to bring myself a new guard, that's all. Don't say that, Vizzini, please. — Did I make it clear that your life is at stake?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 34000,
+          "endMs": 37000,
+          "textEn": "Faster! — I thought I was going faster.",
+          "textTr": "Daha hızlı! — Daha hızlı gittiğimi sanıyordum."
+        },
+        {
+          "index": 1,
+          "startMs": 37000,
+          "endMs": 42000,
+          "textEn": "You were supposed to be this colossus, this great legendary thing, and yet he gains.",
+          "textTr": "Sözde efsanevi bir dev olacaktın ama yine de bize yetişiyor."
+        },
+        {
+          "index": 2,
+          "startMs": 42000,
+          "endMs": 46000,
+          "textEn": "Well, I'm carrying three people, and he's got only himself.",
+          "textTr": "Ama ben üç kişi taşıyorum, o ise sadece kendisini."
+        },
+        {
+          "index": 3,
+          "startMs": 46000,
+          "endMs": 50000,
+          "textEn": "I do not accept excuses. I'm just going to have to find myself a new giant, that's all.",
+          "textTr": "Bahane kabul etmiyorum. Kendime yeni bir dev bulmam gerekecek, o kadar."
+        },
+        {
+          "index": 4,
+          "startMs": 50000,
+          "endMs": 58000,
+          "textEn": "Don't say that, Vizzini, please. — Did I make it clear that your job is at stake?",
+          "textTr": "Öyle deme Vizzini, lütfen. — İşinin tehlikede olduğunu açıkça belirttim mi?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_spiderman_drivers_test",
+      "videoId": "X1v0wqLazk0",
+      "franchise": "Spider-Man: Homecoming",
+      "category": "MOVIE",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 24,
+      "endSeconds": 43,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Nice car for a sixteen-year-old kid. It's actually my uncle Tony's. It's a rental. — We should all have an uncle named Tony. Put your hands at eight and four. I thought it was ten and two. — It was ten and two, but now it's eight and four. You're going to lose ten points for that."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Sweet ride for a fifteen-year-old kid. It's actually my friend Tony's. It's a prototype. — We should all have a friend named Tony. Put your hands at nine and three. I thought it was ten and two. — It was ten and two, but now it's nine and three. You're going to lose five points for that."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Cool ride for a seventeen-year-old kid. It's actually my cousin Tony's. It's a classic. — We should all have a cousin named Tony. Keep your hands at ten and two. I thought it was nine and three. — It was nine and three, but now it's ten and two. You're going to fail the test for that."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 24880,
+          "endMs": 27400,
+          "textEn": "Sweet ride for a fifteen-year-old kid.",
+          "textTr": "On beş yaşında bir çocuk için harika araba."
+        },
+        {
+          "index": 1,
+          "startMs": 27920,
+          "endMs": 32200,
+          "textEn": "It's actually my friend Tony's. It's a prototype. — We should all have a friend named Tony.",
+          "textTr": "Aslında arkadaşım Tony'nin. Bir prototip. — Hepimizin Tony adında bir arkadaşı olmalı."
+        },
+        {
+          "index": 2,
+          "startMs": 34120,
+          "endMs": 36200,
+          "textEn": "Put your hands at nine and three.",
+          "textTr": "Ellerini dokuz ve üç konumuna koy."
+        },
+        {
+          "index": 3,
+          "startMs": 36880,
+          "endMs": 41700,
+          "textEn": "I thought it was ten and two. — It was ten and two, but now it's nine and three. You're going to lose five points for that.",
+          "textTr": "On ve iki sanıyordum. — Eskiden on ve ikiydi ama artık dokuz ve üç. Bunun için beş puan kaybedeceksin."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_pirates_black_pearl",
+      "videoId": "ebw0-MzYvaM",
+      "franchise": "Pirates of the Caribbean",
+      "category": "MOVIE",
+      "cefrLevel": "B2",
+      "accent": "EN-GB",
+      "startSeconds": 21,
+      "endSeconds": 40,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "The Black Pearl? — It's the Pearl. I've read letters. She's been chasing down ships and harbors for near five years. Always takes new prisoners. New prisoners? Then why do the rumors stop there, I wonder?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "The Black Pearl? — It's the Pearl. I've heard rumors. She's been guarding the ports and islands for near twenty years. Never sinks any vessels. No vessels? Then where did the wreckage come from, I wonder?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "The Black Pearl? — It's the Pearl. I've heard stories. She's been preying on ships and settlements for near ten years. Never leaves any survivors. No survivors? Then where do the stories come from, I wonder?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 23000,
+          "endMs": 27000,
+          "textEn": "The Black Pearl? — It's the Pearl.",
+          "textTr": "Siyah İnci mi? — O, İnci."
+        },
+        {
+          "index": 1,
+          "startMs": 27000,
+          "endMs": 32000,
+          "textEn": "I've heard stories. She's been preying on ships and settlements for near ten years.",
+          "textTr": "Hikâyelerini duydum. Neredeyse on yıldır gemilere ve yerleşimlere saldırıyor."
+        },
+        {
+          "index": 2,
+          "startMs": 33000,
+          "endMs": 35000,
+          "textEn": "Never leaves any survivors.",
+          "textTr": "Asla sağ kalan bırakmaz."
+        },
+        {
+          "index": 3,
+          "startMs": 35000,
+          "endMs": 39200,
+          "textEn": "No survivors? Then where do the stories come from, I wonder?",
+          "textTr": "Sağ kalan yok mu? O hâlde bu hikâyeler nereden çıkıyor, merak ediyorum doğrusu?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_spiderman3_specimen",
+      "videoId": "rDGRAHBojWE",
+      "franchise": "Spider-Man 3",
+      "category": "MOVIE",
+      "cefrLevel": "B2",
+      "accent": "EN-US",
+      "startSeconds": 24,
+      "endSeconds": 40,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "It amplifies characteristics of its host. Hey, give me another cookie. Especially aggression. This could be dangerous. Peter, you didn't keep any, did you?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "It weakens the reflexes of its host. Hey, pass me another sandwich. Especially memory. This could be priceless. Peter, you didn't lose any, did you?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "It mirrors the emotions of its host. Hey, hand me another coffee. Especially patience. This could be harmless. Peter, you didn't touch any, did you?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 26000,
+          "endMs": 29000,
+          "textEn": "It amplifies characteristics of its host.",
+          "textTr": "Taşıyıcısının özelliklerini şiddetlendiriyor."
+        },
+        {
+          "index": 1,
+          "startMs": 29000,
+          "endMs": 31000,
+          "textEn": "Hey, give me another cookie.",
+          "textTr": "Hey, bana bir kurabiye daha ver."
+        },
+        {
+          "index": 2,
+          "startMs": 31000,
+          "endMs": 33000,
+          "textEn": "Especially aggression.",
+          "textTr": "Özellikle de saldırganlığı."
+        },
+        {
+          "index": 3,
+          "startMs": 35000,
+          "endMs": 39200,
+          "textEn": "This could be dangerous. Peter, you didn't keep any, did you?",
+          "textTr": "Bu tehlikeli olabilir. Peter, elinde hiç tutmadın, değil mi?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_moneyball_billy_beane",
+      "videoId": "vyvu1nWjOlI",
+      "franchise": "Moneyball",
+      "category": "MOVIE",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 29,
+      "endSeconds": 47,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Scott? — Yes? — It's Billy Beane of the Boston Red Sox. Can we meet? — Uh, sure. You want to call us back? — Pardon me? We're at work. — What?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "Scott? — Yes? — It's Billy Beane of the Oakland A's. Can we talk? — Uh, yeah. You want to let us in? — Pardon me? We're out front. — What?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "Scott? — Yeah? — It's Billy Beane from the Oakland office. Can we chat? — Uh, fine. You want to head inside? — Excuse me? We're upstairs. — What?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 30000,
+          "endMs": 34200,
+          "textEn": "Scott? — Yes? — It's Billy Beane of the Oakland A's.",
+          "textTr": "Scott? — Evet? — Ben Oakland A's'ten Billy Beane."
+        },
+        {
+          "index": 1,
+          "startMs": 35000,
+          "endMs": 38000,
+          "textEn": "Can we talk? — Uh, yeah.",
+          "textTr": "Konuşabilir miyiz? — Şey, evet."
+        },
+        {
+          "index": 2,
+          "startMs": 38000,
+          "endMs": 42000,
+          "textEn": "You want to let us in? — Pardon me?",
+          "textTr": "Bizi içeri almak ister misin? — Efendim?"
+        },
+        {
+          "index": 3,
+          "startMs": 42000,
+          "endMs": 46000,
+          "textEn": "We're out front. — What?",
+          "textTr": "Ön kapıdayız. — Ne?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_lotr_theoden",
+      "videoId": "m_mPE9gcQJo",
+      "franchise": "The Lord of the Rings",
+      "category": "MOVIE",
+      "cefrLevel": "C1",
+      "accent": "EN-GB",
+      "startSeconds": 25,
+      "endSeconds": 57,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "The honor of your throne is somewhat shaken of late, Théoden King. He's not trusted. Why should I pardon you, Gandalf Stormcrow? Dark is the day in which this traveler chooses to return."
+        },
+        {
+          "optionId": "B",
+          "textEn": "The strength of your guard is somewhat weakened of late, Théoden King. He's not invited. Why should I listen to you, Gandalf Stormcrow? Cold is the night in which this messenger chooses to speak."
+        },
+        {
+          "optionId": "C",
+          "textEn": "The courtesy of your hall is somewhat lessened of late, Théoden King. He's not welcome. Why should I welcome you, Gandalf Stormcrow? Late is the hour in which this conjurer chooses to appear."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 25000,
+          "endMs": 32200,
+          "textEn": "The courtesy of your hall is somewhat lessened of late, Théoden King.",
+          "textTr": "Son zamanlarda salonunun nezaketi biraz azalmış, Kral Théoden."
+        },
+        {
+          "index": 1,
+          "startMs": 33000,
+          "endMs": 34500,
+          "textEn": "He's not welcome.",
+          "textTr": "Hoş karşılanmıyor."
+        },
+        {
+          "index": 2,
+          "startMs": 36000,
+          "endMs": 45000,
+          "textEn": "Why should I welcome you, Gandalf Stormcrow?",
+          "textTr": "Seni neden hoş karşılayayım, Gandalf Fırtınakargası?"
+        },
+        {
+          "index": 3,
+          "startMs": 49000,
+          "endMs": 56200,
+          "textEn": "Late is the hour in which this conjurer chooses to appear.",
+          "textTr": "Bu büyücünün ortaya çıkmayı seçtiği saat epey geç."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_bttf2_take_for_a_spin",
+      "videoId": "fCjsUxbNmIs",
+      "franchise": "Back to the Future Part II",
+      "category": "MOVIE",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 76,
+      "endSeconds": 93,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Get in the car. — No, no, no, Doc, I just got here. Okay, Jennifer's here. We're going to take the new truck for a spin. Well, bring her along. This concerns her, too. Wait a minute, Doc. What are you talking about? What happens to us in the future?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "Get in the van. — No, no, no, Doc, I just woke up. Okay, Jennifer's inside. We're going to drive the new car to the lake. Well, leave her here. This doesn't involve her. Wait a minute, Doc. What are you hiding now? What happened to us last summer?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "Step in the car. — No, no, no, Doc, I just got home. Okay, Jennifer's waiting. We're going to test the old truck on the hill. Well, tell her to wait. This can wait till later. Hold on a second, Doc. What are you planning? What happens to us next Friday?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 76000,
+          "endMs": 80000,
+          "textEn": "Get in the car. — No, no, no, Doc, I just got here.",
+          "textTr": "Arabaya bin. — Hayır, hayır Doktor, daha yeni geldim."
+        },
+        {
+          "index": 1,
+          "startMs": 80000,
+          "endMs": 84000,
+          "textEn": "Okay, Jennifer's here. We're going to take the new truck for a spin.",
+          "textTr": "Bak, Jennifer burada. Yeni kamyonetle bir tura çıkacağız."
+        },
+        {
+          "index": 2,
+          "startMs": 84000,
+          "endMs": 88000,
+          "textEn": "Well, bring her along. This concerns her, too.",
+          "textTr": "Öyleyse onu da getir. Bu onu da ilgilendiriyor."
+        },
+        {
+          "index": 3,
+          "startMs": 88000,
+          "endMs": 92000,
+          "textEn": "Wait a minute, Doc. What are you talking about? What happens to us in the future?",
+          "textTr": "Bir dakika Doktor. Neden bahsediyorsun? Gelecekte bize ne oluyor?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_matrix_sentient_programs",
+      "videoId": "kZCS3VMgCaA",
+      "franchise": "The Matrix",
+      "category": "MOVIE",
+      "cefrLevel": "C1",
+      "accent": "EN-US",
+      "startSeconds": 66,
+      "endSeconds": 96,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "It's another rescue mission designed to show you one thing: if you are not ahead of us, you are behind them. Hidden programs. They can slip in and out of any network still linked to their towers. That means that anyone we haven't trained is potentially an ally. Inside the Matrix, they are everywhere, and they are nowhere."
+        },
+        {
+          "optionId": "B",
+          "textEn": "It's another training program designed to teach you one thing: if you are not one of us, you are one of them. Sentient programs. They can move in and out of any software still hardwired to their system. That means that anyone we haven't unplugged is potentially an agent. Inside the Matrix, they are everyone, and they are no one."
+        },
+        {
+          "optionId": "C",
+          "textEn": "It's another combat exercise designed to prove one thing: if you are not fighting with us, you are hiding with them. Rogue programs. They can jump in and out of any machine still plugged into the city. That means that anyone we haven't rescued is permanently an agent. Outside the Matrix, they are everyone, and they are no one."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 66440,
+          "endMs": 73840,
+          "textEn": "It's another training program designed to teach you one thing: if you are not one of us, you are one of them.",
+          "textTr": "Bu sana tek bir şeyi öğretmek için tasarlanmış başka bir eğitim programı: bizden değilsen, onlardansın."
+        },
+        {
+          "index": 1,
+          "startMs": 74840,
+          "endMs": 82040,
+          "textEn": "Sentient programs. They can move in and out of any software still hardwired to their system.",
+          "textTr": "Bilinçli programlar. Sistemlerine hâlâ bağlı olan herhangi bir yazılıma girip çıkabilirler."
+        },
+        {
+          "index": 2,
+          "startMs": 82040,
+          "endMs": 90640,
+          "textEn": "That means that anyone we haven't unplugged is potentially an agent.",
+          "textTr": "Bu da sistemden koparmadığımız herkesin potansiyel bir ajan olduğu anlamına gelir."
+        },
+        {
+          "index": 3,
+          "startMs": 90640,
+          "endMs": 94640,
+          "textEn": "Inside the Matrix, they are everyone, and they are no one.",
+          "textTr": "Matrix'in içinde onlar hem herkestir hem de hiç kimse."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_office_bears_beets",
+      "videoId": "l6EZ1lYYmXg",
+      "franchise": "The Office",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 18,
+      "sentenceCount": 5,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Question. What kind of bear is fastest? That's a pointless question. False. Brown bear. Well, that's arguable. There are basically three schools of thought. Fact. Bears hate beets. Bears. Beets. Star Wars Galactica."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Question. What kind of bear is biggest? That's an obvious question. Wrong. Polar bear. Well, that's uncertain. There are basically four schools of thought. Fact. Bears love beans. Bears. Beans. Battlestar Galactica."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Question. What kind of bear is best? That's a ridiculous question. False. Black bear. Well, that's debatable. There are basically two schools of thought. Fact. Bears eat beets. Bears. Beets. Battlestar Galactica."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 4000,
+          "textEn": "Question. What kind of bear is best?",
+          "textTr": "Soru. Hangi ayı türü en iyisidir?"
+        },
+        {
+          "index": 1,
+          "startMs": 4000,
+          "endMs": 6000,
+          "textEn": "That's a ridiculous question.",
+          "textTr": "Bu saçma bir soru."
+        },
+        {
+          "index": 2,
+          "startMs": 6000,
+          "endMs": 8000,
+          "textEn": "False. Black bear.",
+          "textTr": "Yanlış. Siyah ayı."
+        },
+        {
+          "index": 3,
+          "startMs": 8000,
+          "endMs": 11000,
+          "textEn": "Well, that's debatable. There are basically two schools of thought.",
+          "textTr": "Aslında bu tartışılır. Temelde iki farklı görüş var."
+        },
+        {
+          "index": 4,
+          "startMs": 11000,
+          "endMs": 17000,
+          "textEn": "Fact. Bears eat beets. Bears. Beets. Battlestar Galactica.",
+          "textTr": "Gerçek. Ayılar pancar yer. Ayılar. Pancar. Battlestar Galactica."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_friends_high_school_crush",
+      "videoId": "5EuqYVGz_ow",
+      "franchise": "Friends",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 23,
+      "endSeconds": 40,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You know, you probably didn't know this, but back in high school, I had a major crush on you. I knew. — You did? Oh. I always figured you just thought I was Monica's geeky older brother. I did. — Oh."
+        },
+        {
+          "optionId": "B",
+          "textEn": "You know, you probably didn't notice this, but back in college, I had a secret crush on you. I guessed. — You did? Oh. I always assumed you just saw me as Monica's quiet younger brother. I did. — Oh."
+        },
+        {
+          "optionId": "C",
+          "textEn": "You know, you probably forgot about this, but back in high school, I had a tiny crush on you. I didn't. — Really? Oh. I always figured you just thought I was Monica's boring older cousin. I didn't. — Oh."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 23100,
+          "endMs": 28900,
+          "textEn": "You know, you probably didn't know this, but back in high school, I had a major crush on you.",
+          "textTr": "Biliyor musun, muhtemelen bunu bilmiyordun ama lisedeyken sana fena hâlde âşıktım."
+        },
+        {
+          "index": 1,
+          "startMs": 29400,
+          "endMs": 32400,
+          "textEn": "I knew. — You did? Oh.",
+          "textTr": "Biliyordum. — Biliyor muydun? Ah."
+        },
+        {
+          "index": 2,
+          "startMs": 33700,
+          "endMs": 37400,
+          "textEn": "I always figured you just thought I was Monica's geeky older brother.",
+          "textTr": "Ben hep beni sadece Monica'nın inek ağabeyi sandığını düşünürdüm."
+        },
+        {
+          "index": 3,
+          "startMs": 37400,
+          "endMs": 39200,
+          "textEn": "I did. — Oh.",
+          "textTr": "Öyle sanıyordum. — Ah."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_friends_rachel_dad",
+      "videoId": "t_0aE0VBJzQ",
+      "franchise": "Friends",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 5,
+      "endSeconds": 28,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "What are you doing here? — What, a father can't stop by to take his daughter out for dinner? Oh, no, no, the father can. But since I am the neighbor, I can tell you that she's asleep, and I'll leave her a note, okay? So, goodnight. You're hiding a guest! — No, no, not a guest. Just a quiet dinner with a few friends from work."
+        },
+        {
+          "optionId": "B",
+          "textEn": "What are you doing here? — What, a father can't drop by to see his daughter on her birthday? Oh, no, no, the father can. But since I am the roommate, I can tell you that she's not here, and I'll pass along the message, okay? So, buh-bye. You're having a party! — No, no, not a party. Just a surprise gathering of some people together."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Why did you come here? — What, a father can't show up to surprise his daughter on Sunday? Oh, no, no, the father can. But since I am the landlord, I can tell you that she stepped out, and I'll give her your card, okay? So, goodbye. You're throwing a concert! — No, no, not a concert. Just a small rehearsal with some neighbors upstairs."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 5000,
+          "endMs": 10000,
+          "textEn": "What are you doing here? — What, a father can't drop by to see his daughter on her birthday?",
+          "textTr": "Burada ne işiniz var? — Ne yani, bir baba doğum gününde kızını görmeye uğrayamaz mı?"
+        },
+        {
+          "index": 1,
+          "startMs": 10000,
+          "endMs": 16000,
+          "textEn": "Oh, no, no, the father can. But since I am the roommate, I can tell you that she's not here,",
+          "textTr": "Ah, hayır, baba uğrayabilir. Ama ev arkadaşı olduğum için onun burada olmadığını söyleyebilirim,"
+        },
+        {
+          "index": 2,
+          "startMs": 16000,
+          "endMs": 19000,
+          "textEn": "and I'll pass along the message, okay? So, buh-bye.",
+          "textTr": "ve mesajınızı iletirim, tamam mı? Hadi hoşça kalın."
+        },
+        {
+          "index": 3,
+          "startMs": 20000,
+          "endMs": 27000,
+          "textEn": "You're having a party! — No, no, not a party. Just a surprise gathering of some people together.",
+          "textTr": "Parti veriyorsunuz! — Hayır, hayır, parti değil. Sadece birkaç kişinin bir araya geldiği sürpriz bir buluşma."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_got_cersei_tywin",
+      "videoId": "_W27o1nOlxY",
+      "franchise": "Game of Thrones",
+      "category": "SERIES",
+      "cefrLevel": "C1",
+      "accent": "EN-GB",
+      "startSeconds": 22,
+      "endSeconds": 38,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Did it ever occur to you that I might be the one who deserves your kingdom and your crown? Not your brothers, not Jaime or Tyrion, but me. Did it ever occur to you that your daughter might be the only one fighting for you, that she might have the most to protect in your castle? All right. Protect it."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Did it ever occur to you that I might be the one who earned your respect and your patience? Not your generals, not Jaime or Tyrion, but me. Did it ever occur to you that your daughter might be the only one standing beside you, that she might have the least to lose from your legacy? All right. Leave us."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Did it ever occur to you that I might be the one who deserves your confidence and your trust? Not your sons, not Jaime or Tyrion, but me. Did it ever occur to you that your daughter might be the only one listening to you, that she might have the most to contribute to your legacy? All right. Contribute."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 22440,
+          "endMs": 26280,
+          "textEn": "Did it ever occur to you that I might be the one who deserves your confidence and your trust?",
+          "textTr": "Güvenini ve itimadını hak eden kişinin ben olabileceğim hiç aklına geldi mi?"
+        },
+        {
+          "index": 1,
+          "startMs": 26280,
+          "endMs": 28960,
+          "textEn": "Not your sons, not Jaime or Tyrion, but me.",
+          "textTr": "Oğulların değil, Jaime ya da Tyrion değil; ben."
+        },
+        {
+          "index": 2,
+          "startMs": 29040,
+          "endMs": 34680,
+          "textEn": "Did it ever occur to you that your daughter might be the only one listening to you, that she might have the most to contribute to your legacy?",
+          "textTr": "Seni dinleyen tek kişinin kızın olabileceği, mirasına en çok katkıyı onun sağlayabileceği hiç aklına geldi mi?"
+        },
+        {
+          "index": 3,
+          "startMs": 34680,
+          "endMs": 37400,
+          "textEn": "All right. Contribute.",
+          "textTr": "Pekâlâ. Katkı sağla."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_got_robb_edmure",
+      "videoId": "Ps0Ld0xDo6Q",
+      "franchise": "Game of Thrones",
+      "category": "SERIES",
+      "cefrLevel": "B2",
+      "accent": "EN-GB",
+      "startSeconds": 30,
+      "endSeconds": 49,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "It's not about glory. Your instructions were to wait for him to come to you. I seized an opportunity. — What value was the mill? The Mountain was garrisoned across the river from it. — Is he there now? — Of course not. We took the fight to him. He could not withstand us."
+        },
+        {
+          "optionId": "B",
+          "textEn": "It's not about honor. Your orders were to march north and cut him off. I followed an instinct. — What value was the bridge? The Mountain was camping across the valley from it. — Is he there now? — Of course not. We drove his scouts away. He could not outrun us."
+        },
+        {
+          "optionId": "C",
+          "textEn": "It's not about courage. Your instructions were to hold the castle till winter. I saw a weakness. — What value was the village? The Mountain was marching along the hillside near it. — Is he there now? — Probably not. We burned the bridge behind him. He could not find us."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 30560,
+          "endMs": 32000,
+          "textEn": "It's not about glory.",
+          "textTr": "Mesele şan şöhret değil."
+        },
+        {
+          "index": 1,
+          "startMs": 34240,
+          "endMs": 36400,
+          "textEn": "Your instructions were to wait for him to come to you.",
+          "textTr": "Aldığın talimat, onun sana gelmesini beklemekti."
+        },
+        {
+          "index": 2,
+          "startMs": 37040,
+          "endMs": 39600,
+          "textEn": "I seized an opportunity. — What value was the mill?",
+          "textTr": "Bir fırsatı değerlendirdim. — Değirmenin ne değeri vardı?"
+        },
+        {
+          "index": 3,
+          "startMs": 40560,
+          "endMs": 47800,
+          "textEn": "The Mountain was garrisoned across the river from it. — Is he there now? — Of course not. We took the fight to him. He could not withstand us.",
+          "textTr": "Dağ nehrin karşısında konuşlanmıştı. — Şimdi orada mı? — Elbette hayır. Savaşı ona götürdük. Bize dayanamadı."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_office_still_have_a_job",
+      "videoId": "TOB2vzPfxNA",
+      "franchise": "The Office",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 8,
+      "endSeconds": 26,
+      "sentenceCount": 3,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You have a choice. Frankly, you have a job because Ryan and Pam are leaving our team as interns. Wait, what? How is that going to help? It's going to help very quickly because Pam and Ryan are handing back a list of leads from Michael Scott Paper Company. — I mean, the leads you bought from us."
+        },
+        {
+          "optionId": "B",
+          "textEn": "You have a job. Frankly, you have a job because Ryan and Pam are starting with us as salesmen. Wait, what? How is that going to work? It's going to work very smoothly because Pam and Ryan are bringing over a ton of clients from Michael Scott Paper Company. — I mean, the clients you stole from us."
+        },
+        {
+          "optionId": "C",
+          "textEn": "You have a desk. Honestly, you have a job because Ryan and Pam are staying on with us as managers. Wait, what? How is that going to pay? It's going to pay very easily because Pam and Ryan are signing up a bunch of vendors for Michael Scott Paper Company. — I mean, the accounts you lost to us."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 8000,
+          "endMs": 15000,
+          "textEn": "You have a job. Frankly, you have a job because Ryan and Pam are starting with us as salesmen.",
+          "textTr": "İşin var. Açıkçası işin var çünkü Ryan ve Pam bizde satış temsilcisi olarak başlıyor."
+        },
+        {
+          "index": 1,
+          "startMs": 15000,
+          "endMs": 17200,
+          "textEn": "Wait, what? How is that going to work?",
+          "textTr": "Bir dakika, ne? Bu nasıl yürüyecek?"
+        },
+        {
+          "index": 2,
+          "startMs": 17200,
+          "endMs": 25000,
+          "textEn": "It's going to work very smoothly because Pam and Ryan are bringing over a ton of clients from Michael Scott Paper Company. — I mean, the clients you stole from us.",
+          "textTr": "Çok sorunsuz yürüyecek çünkü Pam ve Ryan, Michael Scott Kâğıt Şirketi'nden bir sürü müşteri getiriyor. — Yani bizden çaldığınız müşterileri."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_b99_drum_roll",
+      "videoId": "0zJLltYWtNA",
+      "franchise": "Brooklyn Nine-Nine",
+      "category": "SERIES",
+      "cefrLevel": "B2",
+      "accent": "EN-US",
+      "startSeconds": 14,
+      "endSeconds": 28,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Drum roll, please. That's your drum roll? When a rhythm isn't requested, any sensible person would default to presto. Well, it's awful, and you broke a nice desk."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Drum roll, please. That's your drum roll? When a volume isn't mentioned, any trained musician would default to piano. Well, it's boring, and you skipped the best part."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Drum roll, please. That's your drum roll? When a tempo isn't specified, any reasonable person would default to lento. Well, it's terrible, and you ruined a fun thing."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 14300,
+          "endMs": 15800,
+          "textEn": "Drum roll, please.",
+          "textTr": "Davul sesi lütfen."
+        },
+        {
+          "index": 1,
+          "startMs": 20300,
+          "endMs": 21200,
+          "textEn": "That's your drum roll?",
+          "textTr": "Senin davul rulon bu mu?"
+        },
+        {
+          "index": 2,
+          "startMs": 21200,
+          "endMs": 24200,
+          "textEn": "When a tempo isn't specified, any reasonable person would default to lento.",
+          "textTr": "Tempo belirtilmediğinde, aklı başında her insan varsayılan olarak lento (yavaş tempo) seçer."
+        },
+        {
+          "index": 3,
+          "startMs": 24200,
+          "endMs": 26600,
+          "textEn": "Well, it's terrible, and you ruined a fun thing.",
+          "textTr": "Eh, berbat oldu ve eğlenceli bir şeyi mahvettin."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_b99_store_robbery",
+      "videoId": "GbtF3oA7NMM",
+      "franchise": "Brooklyn Nine-Nine",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 40,
+      "endSeconds": 63,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Get it together, man. Okay, so the store was hit about two hours ago. They took mostly tablets, laptops, and cameras. I'd like a list of all your employees who ever had access to the store. I'd also like to apologize for my partner. His parents didn't give him enough attention."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Pull it together, man. Okay, so the shop was robbed about four hours ago. They took mostly watches, phones, and speakers. I'd like a list of all your customers who ever asked about the vault. I'd also like to apologize for my captain. His neighbors didn't give him enough quiet."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Calm it down, man. Okay, so the warehouse was hit about ten minutes ago. They took mostly monitors, cables, and printers. I'd like a list of all your managers who ever held keys to the office. I'd also like to apologize for my partner. His teachers didn't give him enough homework."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 40960,
+          "endMs": 46040,
+          "textEn": "Get it together, man. Okay, so the store was hit about two hours ago.",
+          "textTr": "Kendini toparla dostum. Tamam, demek mağaza yaklaşık iki saat önce soyuldu."
+        },
+        {
+          "index": 1,
+          "startMs": 46040,
+          "endMs": 49360,
+          "textEn": "They took mostly tablets, laptops, and cameras.",
+          "textTr": "Çoğunlukla tablet, dizüstü bilgisayar ve kamera almışlar."
+        },
+        {
+          "index": 2,
+          "startMs": 54160,
+          "endMs": 57600,
+          "textEn": "I'd like a list of all your employees who ever had access to the store.",
+          "textTr": "Mağazaya erişimi olmuş tüm çalışanlarınızın bir listesini istiyorum."
+        },
+        {
+          "index": 3,
+          "startMs": 57800,
+          "endMs": 61700,
+          "textEn": "I'd also like to apologize for my partner. His parents didn't give him enough attention.",
+          "textTr": "Ayrıca ortağım adına özür dilemek isterim. Anne babası ona yeterince ilgi göstermemiş."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_modern_family_shopping",
+      "videoId": "t1c9_dILdsI",
+      "franchise": "Modern Family",
+      "category": "SERIES",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 19,
+      "sentenceCount": 5,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Oh, there you are. I thought you'd left already. Oh, I'm sorry. I may have spent a few minutes testing out a recliner. Where do we stand? — I think we have everything. Except the dinosaur lamp for Lily. Okay, great. I'll meet you outside."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Oh, there you are. I thought I'd lost you. Oh, I'm sorry. I may have taken a few minutes to try out a futon. Where do we stand? — I think we have everything. Except the ladybug nightlight for Lily. Okay, great. I'll see you in line."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Oh, there you are. I thought you'd gone upstairs. Oh, I'm sorry. I may have taken ten minutes picking out a mattress. How are we doing? — I think we got almost everything. Except the butterfly pillow for Lily. Okay, cool. I'll wait by the car."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 2200,
+          "textEn": "Oh, there you are. I thought I'd lost you.",
+          "textTr": "Ah, işte buradasın. Seni kaybettim sandım."
+        },
+        {
+          "index": 1,
+          "startMs": 2200,
+          "endMs": 5000,
+          "textEn": "Oh, I'm sorry. I may have taken a few minutes to try out a futon.",
+          "textTr": "Ah, kusura bakma. Bir çekyatı denemek için birkaç dakika oyalanmış olabilirim."
+        },
+        {
+          "index": 2,
+          "startMs": 7000,
+          "endMs": 9500,
+          "textEn": "Where do we stand? — I think we have everything.",
+          "textTr": "Ne durumdayız? — Sanırım her şeyi aldık."
+        },
+        {
+          "index": 3,
+          "startMs": 11000,
+          "endMs": 12500,
+          "textEn": "Except the ladybug nightlight for Lily.",
+          "textTr": "Lily için uğur böcekli gece lambası hariç."
+        },
+        {
+          "index": 4,
+          "startMs": 16000,
+          "endMs": 18000,
+          "textEn": "Okay, great. I'll see you in line.",
+          "textTr": "Tamam, harika. Kasa sırasında görüşürüz."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_modern_family_phil_day",
+      "videoId": "-KDS_NuXYHI",
+      "franchise": "Modern Family",
+      "category": "SERIES",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 25,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Hey kids, how was your week? I already knew the answer to that. I'd had kind of a quiet morning driving around fixing everyone's sprinklers. I started by going to see my neighbor, Stavros the baker. I just wanted to invite you to the barbecue. — Well, thank you. — Yeah, I baked you some muffins, by the way."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Hey kids, how was school today? I wasn't sure about that answer. I'd had kind of a wild afternoon running around answering everyone's calls. I started by going to visit my cousin, Stavros the barber. I just wanted to welcome you to the street. — Well, thanks. — Yeah, I brought you some coffee, by the way."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Hey kids, how was your day? I knew the answer to that question. I'd had kind of a busy day going around solving everyone's problems. I started by going to see my buddy, Stavros the florist. I just wanted to welcome you to the neighborhood. — Well, thank you. — Yeah, I brought you some sandwiches, by the way."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 4000,
+          "textEn": "Hey kids, how was your day?",
+          "textTr": "Hey çocuklar, gününüz nasıl geçti?"
+        },
+        {
+          "index": 1,
+          "startMs": 4000,
+          "endMs": 10000,
+          "textEn": "I knew the answer to that question. I'd had kind of a busy day going around solving everyone's problems.",
+          "textTr": "O sorunun cevabını biliyordum. Etrafı dolaşıp herkesin sorunlarını çözmekle epey yoğun bir gün geçirmiştim."
+        },
+        {
+          "index": 2,
+          "startMs": 10000,
+          "endMs": 14000,
+          "textEn": "I started by going to see my buddy, Stavros the florist.",
+          "textTr": "İşe ahbabım çiçekçi Stavros'u görmeye giderek başladım."
+        },
+        {
+          "index": 3,
+          "startMs": 18000,
+          "endMs": 24000,
+          "textEn": "I just wanted to welcome you to the neighborhood. — Well, thank you. — Yeah, I brought you some sandwiches, by the way.",
+          "textTr": "Sadece mahalleye hoş geldin demek istedim. — Çok teşekkürler. — Evet, bu arada sana biraz sandviç getirdim."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_seinfeld_puffy_shirt",
+      "videoId": "3qWFSBqAxR4",
+      "franchise": "Seinfeld",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 24,
+      "endSeconds": 40,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "See, I'm glad I ironed it. It's perfect. Look at it, it's fantastic. Kramer, how am I going to wear this? I can't wear this. Hey, this looks better than anything you own. You know, in two months' time, everybody's going to be wearing the pirate look."
+        },
+        {
+          "optionId": "B",
+          "textEn": "See, I'm glad I washed it. It's awesome. Look at it, it's gorgeous. Kramer, why am I supposed to buy this? I can't buy this. Hey, this fits better than anything you own. You know, in two weeks' time, everybody's going to be wearing the cowboy look."
+        },
+        {
+          "optionId": "C",
+          "textEn": "See, I'm glad I steamed it. It's stunning. Look at it, it's brilliant. Kramer, where am I going to wear this? I won't wear this. Hey, this costs less than anything you own. You know, in six months' time, everybody's going to be wearing the sailor look."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 24000,
+          "endMs": 29000,
+          "textEn": "See, I'm glad I ironed it. It's perfect. Look at it, it's fantastic.",
+          "textTr": "Bak, ütülediğime sevindim. Mükemmel. Şuna bak, harika."
+        },
+        {
+          "index": 1,
+          "startMs": 29000,
+          "endMs": 33000,
+          "textEn": "Kramer, how am I going to wear this? I can't wear this.",
+          "textTr": "Kramer, bunu nasıl giyeceğim? Bunu giyemem."
+        },
+        {
+          "index": 2,
+          "startMs": 33000,
+          "endMs": 35000,
+          "textEn": "Hey, this looks better than anything you own.",
+          "textTr": "Hey, bu sahip olduğun her şeyden daha iyi görünüyor."
+        },
+        {
+          "index": 3,
+          "startMs": 35000,
+          "endMs": 39200,
+          "textEn": "You know, in two months' time, everybody's going to be wearing the pirate look.",
+          "textTr": "Biliyor musun, iki aya kalmaz herkes bu korsan tarzını giyecek."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_seinfeld_clicked",
+      "videoId": "JVte31KnZis",
+      "franchise": "Seinfeld",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 3,
+      "endSeconds": 17,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You've been keeping her a secret. You must really miss her. Oh, Jerry, the minute I met this girl, we just laughed. She's got such a warm smile. Her cheeks, her chin, her ears. We know what a smile looks like."
+        },
+        {
+          "optionId": "B",
+          "textEn": "You've been hiding her from us. You must really like her. Oh, Jerry, the minute I saw this girl, we just clicked. She's got such a nice face. Her eyes, her mouth, her nose. We know what a face consists of."
+        },
+        {
+          "optionId": "C",
+          "textEn": "You've been avoiding us all week. You must really love her. Oh, Jerry, the second I called this girl, we just talked. She's got such a bright voice. Her tone, her laugh, her words. We know what a voice sounds like."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 3000,
+          "endMs": 5000,
+          "textEn": "You've been hiding her from us. You must really like her.",
+          "textTr": "Onu bizden saklıyordun. Ondan gerçekten çok hoşlanıyor olmalısın."
+        },
+        {
+          "index": 1,
+          "startMs": 5000,
+          "endMs": 8000,
+          "textEn": "Oh, Jerry, the minute I saw this girl, we just clicked.",
+          "textTr": "Ah Jerry, bu kızı gördüğüm anda hemen enerjimiz tuttu."
+        },
+        {
+          "index": 2,
+          "startMs": 8000,
+          "endMs": 13000,
+          "textEn": "She's got such a nice face. Her eyes, her mouth, her nose.",
+          "textTr": "Öyle güzel bir yüzü var ki. Gözleri, ağzı, burnu."
+        },
+        {
+          "index": 3,
+          "startMs": 13000,
+          "endMs": 16000,
+          "textEn": "We know what a face consists of.",
+          "textTr": "Bir yüzün nelerden oluştuğunu biliyoruz."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_himym_boy_scout",
+      "videoId": "FIbj1eDv0HQ",
+      "franchise": "How I Met Your Mother",
+      "category": "SERIES",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 19,
+      "sentenceCount": 5,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Guys, guys, guys, this blackout is serious. Luckily, you are living with a former Boy Scout, and a Boy Scout is always what? Lost in woods? Selling cookies? Camping in the yard with his dad? A Boy Scout is always ready. Ready for anything."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Guys, guys, guys, this blizzard is dangerous. Luckily, you are hanging out with an Eagle Scout, and a Boy Scout is always what? Too polite? Tying knots? Eating dinner with his mom? A Boy Scout is always brave. Brave during hurricanes."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Guys, guys, guys, this storm is serious. Luckily, you are friends with a former Boy Scout, and a Boy Scout is always what? Unpopular? Beaten up? Going to the movies with his mom? A Boy Scout is always prepared. Prepared for emergencies."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 3260,
+          "textEn": "Guys, guys, guys, this storm is serious.",
+          "textTr": "Arkadaşlar, arkadaşlar, bu fırtına ciddi."
+        },
+        {
+          "index": 1,
+          "startMs": 3260,
+          "endMs": 7000,
+          "textEn": "Luckily, you are friends with a former Boy Scout, and a Boy Scout is always what?",
+          "textTr": "Neyse ki eski bir izciyle arkadaşsınız, peki bir izci her zaman nedir?"
+        },
+        {
+          "index": 2,
+          "startMs": 7000,
+          "endMs": 9500,
+          "textEn": "Unpopular? Beaten up? Going to the movies with his mom?",
+          "textTr": "Popüler olmayan mı? Dayak yiyen mi? Annesiyle sinemaya giden mi?"
+        },
+        {
+          "index": 3,
+          "startMs": 9500,
+          "endMs": 11500,
+          "textEn": "A Boy Scout is always prepared.",
+          "textTr": "Bir izci her zaman hazırlıklıdır."
+        },
+        {
+          "index": 4,
+          "startMs": 15800,
+          "endMs": 18200,
+          "textEn": "Prepared for emergencies.",
+          "textTr": "Acil durumlara hazırlıklı."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_friends_love_toast",
+      "videoId": "VwMhgN0GtUc",
+      "franchise": "Friends",
+      "category": "SERIES",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 58,
+      "endSeconds": 76,
+      "sentenceCount": 2,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "E is for how extremely normal I find it that you two are together. And that one day you might get married."
+        },
+        {
+          "optionId": "B",
+          "textEn": "E is for how genuinely thrilled I feel that you two moved in together. And that one day you might elope."
+        },
+        {
+          "optionId": "C",
+          "textEn": "E is for how totally shocked I feel that you two are still together. And that one day you might move away."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 58000,
+          "endMs": 69000,
+          "textEn": "E is for how extremely normal I find it that you two are together.",
+          "textTr": "E harfi, ikinizin birlikte olmasını ne kadar son derece normal bulduğum için."
+        },
+        {
+          "index": 1,
+          "startMs": 71000,
+          "endMs": 74500,
+          "textEn": "And that one day you might get married.",
+          "textTr": "Ve bir gün evlenebilecek olmanız için."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_lion_king_kingdom",
+      "videoId": "JawCb15MWLc",
+      "franchise": "The Lion King",
+      "category": "ANIMATION",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 34,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Look, Simba. Everything the river reaches is our kingdom. A king's time as leader comes and goes like the wind. One day, Simba, the moon will set on my time here, and will rise with you as the new king. Everything the river reaches? What about that rocky valley? That's outside our trails. You must never hunt there, Simba."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Look, Simba. Everything the light touches is our kingdom. A king's time as ruler rises and falls like the sun. One day, Simba, the sun will set on my time here, and will rise with you as the new king. Everything the light touches? What about that shadowy place? That's beyond our borders. You must never go there, Simba."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Look, Simba. Everything the mountain shades is our kingdom. A king's reign as ruler waxes and wanes like the tide. One day, Simba, the sun will fade on my watch here, and will shine with you as the new king. Everything the sun touches? What about that grassy meadow? That's near our borders. You should always guard there, Simba."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 8000,
+          "textEn": "Look, Simba. Everything the light touches is our kingdom.",
+          "textTr": "Bak Simba. Işığın dokunduğu her yer bizim krallığımız."
+        },
+        {
+          "index": 1,
+          "startMs": 10000,
+          "endMs": 22000,
+          "textEn": "A king's time as ruler rises and falls like the sun. One day, Simba, the sun will set on my time here, and will rise with you as the new king.",
+          "textTr": "Bir kralın hükümdarlık zamanı güneş gibi doğar ve batar. Bir gün Simba, güneş benim zamanım için batacak ve yeni kral olarak seninle doğacak."
+        },
+        {
+          "index": 2,
+          "startMs": 25000,
+          "endMs": 29000,
+          "textEn": "Everything the light touches? What about that shadowy place?",
+          "textTr": "Işığın dokunduğu her yer mi? Peki ya şu gölgeli yer?"
+        },
+        {
+          "index": 3,
+          "startMs": 29000,
+          "endMs": 33000,
+          "textEn": "That's beyond our borders. You must never go there, Simba.",
+          "textTr": "Orası sınırlarımızın ötesinde. Oraya asla gitmemelisin, Simba."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_lion_king_circle_of_life",
+      "videoId": "JawCb15MWLc",
+      "franchise": "The Lion King",
+      "category": "ANIMATION",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 44,
+      "endSeconds": 72,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Everything you hear moves together in a fragile rhythm. As king, you need to protect that rhythm and study all the creatures, from the tiny beetle to the running gazelle. Dad, don't we chase the gazelle? Yes, Simba, but let me show you. When we rest, our tracks return to the dust, and the gazelle crosses the plains. And so we are all guided by the great laws of the wild."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Everything you see lives together in a quiet harmony. As king, you need to defend that harmony and feed all the creatures, from the creeping spider to the leaping zebra. Dad, don't we hunt the zebra? No, Simba, let me explain. When we leave, our dens become the shade, and the zebra sleeps in the shade. And so we are all linked inside the great story of the pride."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Everything you see exists together in a delicate balance. As king, you need to understand that balance and respect all the creatures, from the crawling ant to the leaping antelope. Dad, don't we eat the antelope? Yes, Simba, but let me explain. When we die, our bodies become the grass, and the antelope eat the grass. And so we are all connected in the great circle of life."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 44000,
+          "endMs": 48000,
+          "textEn": "Everything you see exists together in a delicate balance.",
+          "textTr": "Gördüğün her şey hassas bir denge içinde bir arada var olur."
+        },
+        {
+          "index": 1,
+          "startMs": 48000,
+          "endMs": 56000,
+          "textEn": "As king, you need to understand that balance and respect all the creatures, from the crawling ant to the leaping antelope.",
+          "textTr": "Kral olarak bu dengeyi anlaman ve sürünen karıncadan sıçrayan antiloba kadar tüm canlılara saygı duyman gerekir."
+        },
+        {
+          "index": 2,
+          "startMs": 56000,
+          "endMs": 58000,
+          "textEn": "Dad, don't we eat the antelope?",
+          "textTr": "Baba, biz antilopları yemiyor muyuz?"
+        },
+        {
+          "index": 3,
+          "startMs": 58000,
+          "endMs": 71000,
+          "textEn": "Yes, Simba, but let me explain. When we die, our bodies become the grass, and the antelope eat the grass. And so we are all connected in the great circle of life.",
+          "textTr": "Evet Simba, ama bırak açıklayayım. Biz öldüğümüzde bedenlerimiz ota dönüşür ve antiloplar o otları yer. Böylece hepimiz büyük yaşam döngüsünde birbirimize bağlıyız."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_nemo_shark_pledge",
+      "videoId": "c6mVl6fAxLw",
+      "franchise": "Finding Nemo",
+      "category": "ANIMATION",
+      "cefrLevel": "A2",
+      "accent": "EN-AU",
+      "startSeconds": 0,
+      "endSeconds": 22,
+      "sentenceCount": 3,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Right then. The meeting has officially come to order. Let us all say the pledge. I am a nice shark, not a mindless eating machine. If I am to change this image, I must first change myself. Fish are friends, not food."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Right then. The session has officially come to order. Let us all read the promise. I am a gentle shark, not a hungry ocean hunter. If I am to earn this trust, I must first calm myself. Fish are neighbors, not dinner."
+        },
+        {
+          "optionId": "C",
+          "textEn": "All right. The club has officially come to order. Let us all speak the oath. I am a friendly shark, not a reckless reef monster. If I am to keep this peace, I must first train myself. Fish are partners, not prey."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 9800,
+          "textEn": "Right then. The meeting has officially come to order. Let us all say the pledge.",
+          "textTr": "Pekâlâ o zaman. Toplantı resmen başlamıştır. Hep birlikte yemini okuyalım."
+        },
+        {
+          "index": 1,
+          "startMs": 9800,
+          "endMs": 17560,
+          "textEn": "I am a nice shark, not a mindless eating machine. If I am to change this image, I must first change myself.",
+          "textTr": "Ben iyi bir köpekbalığıyım, düşüncesiz bir yeme makinesi değilim. Bu algıyı değiştireceksem, önce kendimi değiştirmeliyim."
+        },
+        {
+          "index": 2,
+          "startMs": 17560,
+          "endMs": 21360,
+          "textEn": "Fish are friends, not food.",
+          "textTr": "Balıklar arkadaştır, yemek değil."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_spiderverse_leap_of_faith",
+      "videoId": "yoS74R-qKIY",
+      "franchise": "Spider-Man: Into the Spider-Verse",
+      "category": "ANIMATION",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 19,
+      "endSeconds": 46,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "I see this talent in you. It's wonderful. Whatever you decide to build with it, you'll be fine. Our family doesn't hide from trouble. You're the strongest of all of us, Miles. How do I prove I'm Spider-Man? — You can't. That's all it is, Miles. A test of nerve."
+        },
+        {
+          "optionId": "B",
+          "textEn": "I see this spark in you. It's amazing. Whatever you choose to do with it, you'll be great. Our family doesn't run from things. You're the best of all of us, Miles. When do I know I'm Spider-Man? — You won't. That's all it is, Miles. A leap of faith."
+        },
+        {
+          "optionId": "C",
+          "textEn": "I see this fire in you. It's incredible. Wherever you choose to go with it, you'll be safe. Our family doesn't quit on people. You're the brightest of all of us, Miles. When do I feel like Spider-Man? — Tomorrow. That's all it is, Miles. A matter of time."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 19000,
+          "endMs": 27000,
+          "textEn": "I see this spark in you. It's amazing. Whatever you choose to do with it, you'll be great.",
+          "textTr": "Sende bu kıvılcımı görüyorum. İnanılmaz. Onunla ne yapmayı seçersen seç, harika olacaksın."
+        },
+        {
+          "index": 1,
+          "startMs": 27000,
+          "endMs": 32500,
+          "textEn": "Our family doesn't run from things. You're the best of all of us, Miles.",
+          "textTr": "Bizim ailemiz işlerden kaçmaz. Hepimizin en iyisi sensin, Miles."
+        },
+        {
+          "index": 2,
+          "startMs": 33000,
+          "endMs": 39000,
+          "textEn": "When do I know I'm Spider-Man? — You won't.",
+          "textTr": "Örümcek Adam olduğumu ne zaman anlayacağım? — Anlamayacaksın."
+        },
+        {
+          "index": 3,
+          "startMs": 41000,
+          "endMs": 45000,
+          "textEn": "That's all it is, Miles. A leap of faith.",
+          "textTr": "Bütün mesele bu, Miles. Bir inanç sıçrayışı."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_shrek_do_the_roar",
+      "videoId": "6I5B0jyLBUg",
+      "franchise": "Shrek Forever After",
+      "category": "ANIMATION",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 14,
+      "endSeconds": 32,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Excuse me, Mr. Shrek, could you do that funny dance of yours for my boy? He's a huge, huge fan. Do the dance. You know, I'd rather not. It's my wife's anniversary dinner. Uh, honey, why don't you go check on the pie? — Sure. — And don't forget the napkins."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Pardon me, Mr. Shrek, could you do that scary face of yours for my kid? He's a big, big fan. Make the face. You know, I really shouldn't. It's my kids' graduation party. Uh, honey, why don't you go check on the punch? — Okay. — And don't forget the balloons."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Excuse me, Mr. Shrek, could you do that ogre roar of yours for my son? He's a big, big fan. Do the roar. You know, I'd rather not. It's my kids' birthday party. Uh, honey, why don't you go check on the cake? — Sure. — And don't forget the candles."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 14000,
+          "endMs": 20000,
+          "textEn": "Excuse me, Mr. Shrek, could you do that ogre roar of yours for my son? He's a big, big fan.",
+          "textTr": "Afedersiniz Bay Shrek, oğlum için şu dev kükremenizi yapabilir misiniz? Sizin çok büyük bir hayranınız."
+        },
+        {
+          "index": 1,
+          "startMs": 20000,
+          "endMs": 21200,
+          "textEn": "Do the roar.",
+          "textTr": "Kükremeyi yap."
+        },
+        {
+          "index": 2,
+          "startMs": 21200,
+          "endMs": 24200,
+          "textEn": "You know, I'd rather not. It's my kids' birthday party.",
+          "textTr": "Biliyor musunuz, yapmasam daha iyi. Çocuklarımın doğum günü partisi."
+        },
+        {
+          "index": 3,
+          "startMs": 25000,
+          "endMs": 31000,
+          "textEn": "Uh, honey, why don't you go check on the cake? — Sure. — And don't forget the candles.",
+          "textTr": "Şey, hayatım, gidip pastaya bir baksana? — Tabii. — Mumları da unutma."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_frozen_sky_is_awake",
+      "videoId": "WKaIjiGrpfY",
+      "franchise": "Frozen",
+      "category": "ANIMATION",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 3,
+      "endSeconds": 21,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Elsa! Wake up! Wake up! Wake up! Anna, go back to sleep. I just can't. The sky's awake, so I'm awake, so we have to play. Go play by yourself."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Elsa! Get up! Get up! Get up! Anna, go back to bed. I just won't. The snow is falling, so I'm ready, so we have to skate. Go skate by yourself."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Elsa! Wake up! Come on! Wake up! Anna, stay in your room. I can't sleep. The sun is shining, so I'm hungry, so we have to eat. Go eat by yourself."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 3000,
+          "endMs": 7000,
+          "textEn": "Elsa! Wake up! Wake up! Wake up!",
+          "textTr": "Elsa! Uyan! Uyan! Uyan!"
+        },
+        {
+          "index": 1,
+          "startMs": 8000,
+          "endMs": 10000,
+          "textEn": "Anna, go back to sleep.",
+          "textTr": "Anna, geri uyu."
+        },
+        {
+          "index": 2,
+          "startMs": 11000,
+          "endMs": 18000,
+          "textEn": "I just can't. The sky's awake, so I'm awake, so we have to play.",
+          "textTr": "Yapamıyorum. Gökyüzü uyandı, o yüzden ben de uyandım, demek ki oynamalıyız."
+        },
+        {
+          "index": 3,
+          "startMs": 18000,
+          "endMs": 20000,
+          "textEn": "Go play by yourself.",
+          "textTr": "Git kendi başına oyna."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_spongebob_krabby_patty",
+      "videoId": "HOBDzc1ME5M",
+      "franchise": "SpongeBob SquarePants",
+      "category": "ANIMATION",
+      "cefrLevel": "A2",
+      "accent": "EN-US",
+      "startSeconds": 4,
+      "endSeconds": 27,
+      "sentenceCount": 4,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Nice try, Squidward. Everyone orders Krabby Patties. Yeah, well, except me. — You know what they say: the only people who avoid a Krabby Patty have never smelled one. That's right. Never bought one. Never will. Well, you've got to buy one right now. No wonder you're always so grumpy."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Good one, Squidward. Everyone loves Krabby Patties. Yeah, well, not me. — You know what we say: the only people who don't like a Krabby Patty have never tasted one. That's me. Never had one. Never will. Well, you've got to have one right now. No wonder you're always so miserable."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Funny joke, Squidward. Everyone craves Krabby Patties. Yeah, well, not today. — You know what we say: the only folks who hate a Krabby Patty have only eaten one. That's me. Only tried one. Never again. Well, you've got to cook one right now. No wonder you're always so exhausted."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 4000,
+          "endMs": 8000,
+          "textEn": "Good one, Squidward. Everyone loves Krabby Patties.",
+          "textTr": "İyi şakaydı Squidward. Herkes Yengeç Burger'i sever."
+        },
+        {
+          "index": 1,
+          "startMs": 8000,
+          "endMs": 16000,
+          "textEn": "Yeah, well, not me. — You know what we say: the only people who don't like a Krabby Patty have never tasted one.",
+          "textTr": "Evet ama ben sevmiyorum. — Ne derler bilirsin: Yengeç Burger'i sevmeyen tek insanlar onu hiç tatmamış olanlardır."
+        },
+        {
+          "index": 2,
+          "startMs": 16000,
+          "endMs": 20000,
+          "textEn": "That's me. Never had one. Never will.",
+          "textTr": "İşte o benim. Hiç yemedim. Asla da yemeyeceğim."
+        },
+        {
+          "index": 3,
+          "startMs": 22000,
+          "endMs": 26000,
+          "textEn": "Well, you've got to have one right now. No wonder you're always so miserable.",
+          "textTr": "Öyleyse hemen şimdi bir tane yemelisin. Hep bu kadar mutsuz olmana şaşmamalı."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_spongebob_shell_city",
+      "videoId": "7nUDA-4vD9g",
+      "franchise": "SpongeBob SquarePants",
+      "category": "ANIMATION",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 0,
+      "endSeconds": 19,
+      "sentenceCount": 4,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Listen, you guys, the road to Shell City is super crowded. There's sharks, pirates, and bandits everywhere. And what's worse, there's a giant octopus who guards the harbor of the city and traps any lost sea creatures. Don't let him spot you, because if he does, he'll lock you inside his cave and you'll never swim home again."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Listen, my friends, the trail to Shell City is totally frozen. There's storms, whirlpools, and boulders everywhere. And what's worse, there's a metal dragon who patrols the gates of the city and chases brave sea creatures. Don't let him hear you, because if he does, he'll drag you down to his ship and you'll never find the crown."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Listen, you guys, the road to Shell City is really dangerous. There's crooks, killers, and monsters everywhere. And what's worse, there's a giant cyclops who guards the outskirts of the city and preys on innocent sea creatures. Don't let him catch you, because if he does, he'll take you back to his lair and you'll never be seen again."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "endMs": 4000,
+          "textEn": "Listen, you guys, the road to Shell City is really dangerous.",
+          "textTr": "Dinleyin çocuklar, Kabuk Şehri'ne giden yol gerçekten tehlikeli."
+        },
+        {
+          "index": 1,
+          "startMs": 4000,
+          "endMs": 7000,
+          "textEn": "There's crooks, killers, and monsters everywhere.",
+          "textTr": "Her yerde dolandırıcılar, katiller ve canavarlar var."
+        },
+        {
+          "index": 2,
+          "startMs": 7000,
+          "endMs": 12000,
+          "textEn": "And what's worse, there's a giant cyclops who guards the outskirts of the city and preys on innocent sea creatures.",
+          "textTr": "Daha da kötüsü, şehrin dışını koruyan ve masum deniz canlılarını avlayan dev bir tepegöz var."
+        },
+        {
+          "index": 3,
+          "startMs": 12000,
+          "endMs": 18000,
+          "textEn": "Don't let him catch you, because if he does, he'll take you back to his lair and you'll never be seen again.",
+          "textTr": "Sizi yakalamasına izin vermeyin, çünkü yakalarsa sizi inine götürür ve bir daha asla görülmezsiniz."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_avatar_sozin_comet",
+      "videoId": "yRfG-l_HRoE",
+      "franchise": "Avatar: The Last Airbender",
+      "category": "ANIMATION",
+      "cefrLevel": "B2",
+      "accent": "EN-US",
+      "startSeconds": 196,
+      "endSeconds": 226,
+      "sentenceCount": 4,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "But that happened a hundred years ago. What does the comet have to do with the war now? Listen carefully. Sozin's Comet will return by the end of this summer, and Fire Lord Ozai will use its power to finish the war once and for all. If he succeeds, even the Avatar won't be able to restore balance to the world. Aang, you must defeat the Fire Lord before the comet arrives."
+        },
+        {
+          "optionId": "B",
+          "textEn": "But that happened fifty years ago. What does the eclipse have to do with the truce now? Listen closely. Sozin's Comet will vanish by the start of this winter, and Fire Lord Ozai will use its heat to end the siege once and for all. If he fails, even the Avatar won't be able to save the capital of the world. Aang, you must confront the Fire Lord after the comet passes."
+        },
+        {
+          "optionId": "C",
+          "textEn": "But that happened two centuries ago. What does the comet have to do with our journey now? Listen carefully. Sozin's Comet will arrive by the middle of this autumn, and Fire Lord Ozai will steal its flame to rebuild the fleet once and for all. If he wins, even the spirits won't be able to restore peace to the nations. Aang, you must escape the Fire Lord before the comet returns."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 196440,
+          "endMs": 200920,
+          "textEn": "But that happened a hundred years ago. What does the comet have to do with the war now?",
+          "textTr": "Ama o yüz yıl önce oldu. Kuyrukluyıldızın şimdiki savaşla ne ilgisi var?"
+        },
+        {
+          "index": 1,
+          "startMs": 200920,
+          "endMs": 211000,
+          "textEn": "Listen carefully. Sozin's Comet will return by the end of this summer, and Fire Lord Ozai will use its power to finish the war once and for all.",
+          "textTr": "Dikkatle dinle. Sozin'in Kuyrukluyıldızı bu yazın sonunda geri dönecek ve Ateş Lordu Ozai onun gücünü savaşı temelli bitirmek için kullanacak."
+        },
+        {
+          "index": 2,
+          "startMs": 211000,
+          "endMs": 218040,
+          "textEn": "If he succeeds, even the Avatar won't be able to restore balance to the world.",
+          "textTr": "Eğer başarırsa, Avatar bile dünyadaki dengeyi yeniden kuramayacak."
+        },
+        {
+          "index": 3,
+          "startMs": 218040,
+          "endMs": 224800,
+          "textEn": "Aang, you must defeat the Fire Lord before the comet arrives.",
+          "textTr": "Aang, kuyrukluyıldız gelmeden önce Ateş Lordu'nu yenmelisin."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_avatar_enemy_birds",
+      "videoId": "9EXdomrJLcE",
+      "franchise": "Avatar: The Last Airbender",
+      "category": "ANIMATION",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 41,
+      "endSeconds": 56,
+      "sentenceCount": 3,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Nice try with the fog trick, but next time let's disguise ourselves as the kind of cloud that knows how to stay off the ground. Yeah, we wouldn't want a guard to hear us laughing up here and shoot us down. Hey, we're in enemy airspace. Those are enemy scouts."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Great job with the cloud camo, but next time let's disguise ourselves as the kind of cloud who knows how to keep its mouth shut. Yeah, we wouldn't want a bird to hear us chatting up there and turn us in. Hey, we're in enemy territory. Those are enemy birds."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Great work with the cloud cover, but next time let's pretend to be the kind of storm that knows how to move much faster. Yeah, we wouldn't want a hawk to see us flying up there and follow us home. Hey, we're over enemy mountains. Those are enemy hawks."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 41000,
+          "endMs": 47000,
+          "textEn": "Great job with the cloud camo, but next time let's disguise ourselves as the kind of cloud who knows how to keep its mouth shut.",
+          "textTr": "Bulut kamuflajında harika iş çıkardın, ama bir dahaki sefere çenesini kapalı tutmayı bilen bir bulut kılığına girelim."
+        },
+        {
+          "index": 1,
+          "startMs": 47000,
+          "endMs": 51000,
+          "textEn": "Yeah, we wouldn't want a bird to hear us chatting up there and turn us in.",
+          "textTr": "Evet, yukarıda sohbet ettiğimizi bir kuşun duyup bizi ihbar etmesini istemeyiz."
+        },
+        {
+          "index": 2,
+          "startMs": 51000,
+          "endMs": 55000,
+          "textEn": "Hey, we're in enemy territory. Those are enemy birds.",
+          "textTr": "Hey, düşman topraklarındayız. Onlar düşman kuşları."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_tangled_satchel",
+      "videoId": "DNx2PHGpPwQ",
+      "franchise": "Tangled",
+      "category": "ANIMATION",
+      "cefrLevel": "B1",
+      "accent": "EN-US",
+      "startSeconds": 115,
+      "endSeconds": 129,
+      "sentenceCount": 2,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "So what do you want with my crown? To hide it? Trade it? — No! Listen, the only thing I want to do with your crown is to get away from it. Seriously."
+        },
+        {
+          "optionId": "B",
+          "textEn": "So what do you want with my tower? To rob it? Burn it? — No! Listen, the only thing I want to do with your hair is to climb down from it. Honestly."
+        },
+        {
+          "optionId": "C",
+          "textEn": "So what do you want with my hair? To cut it? Sell it? — No! Listen, the only thing I want to do with your hair is to get out of it. Literally."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 115040,
+          "endMs": 120760,
+          "textEn": "So what do you want with my hair? To cut it? Sell it? — No!",
+          "textTr": "Peki saçımla ne yapmak istiyorsun? Kesmek mi? Satmak mı? — Hayır!"
+        },
+        {
+          "index": 1,
+          "startMs": 121600,
+          "endMs": 127640,
+          "textEn": "Listen, the only thing I want to do with your hair is to get out of it. Literally.",
+          "textTr": "Dinle, saçınla yapmak istediğim tek şey ondan kurtulmak. Kelimenin tam anlamıyla."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_kung_fu_panda_destiny",
+      "videoId": "b8e5dT7-q-Q",
+      "franchise": "Kung Fu Panda",
+      "category": "ANIMATION",
+      "cefrLevel": "B2",
+      "accent": "EN-US",
+      "startSeconds": 37,
+      "endSeconds": 51,
+      "sentenceCount": 2,
+      "correctOptionId": "A",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "You were not meant to be the Dragon Warrior. That was not my fault! Not your fault? Who filled my head with dreams? Who drove me to train until my bones cracked? Who denied me my destiny?"
+        },
+        {
+          "optionId": "B",
+          "textEn": "You were never chosen to be the Dragon Warrior. That was not my choice! Not your choice? Who filled my mind with stories? Who pushed me to fight until my knuckles bled? Who stole away my victory?"
+        },
+        {
+          "optionId": "C",
+          "textEn": "You were not ready to be the Dragon Warrior. That was not my doing! Not your doing? Who filled my heart with pride? Who forced me to climb until my spirit broke? Who promised me my destiny?"
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 37440,
+          "endMs": 42360,
+          "textEn": "You were not meant to be the Dragon Warrior. That was not my fault!",
+          "textTr": "Ejderha Savaşçısı olman kaderinde yoktu. Bu benim hatam değildi!"
+        },
+        {
+          "index": 1,
+          "startMs": 42480,
+          "endMs": 49640,
+          "textEn": "Not your fault? Who filled my head with dreams? Who drove me to train until my bones cracked? Who denied me my destiny?",
+          "textTr": "Senin hatan değil mi? Kafamı hayallerle kim doldurdu? Kemiklerim çatlayana kadar beni kim çalıştırdı? Kaderimi benden kim esirgedi?"
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_lego_batman_gotham",
+      "videoId": "UaS4i1mP-fs",
+      "franchise": "The LEGO Batman Movie",
+      "category": "ANIMATION",
+      "cefrLevel": "B2",
+      "accent": "EN-US",
+      "startSeconds": 9,
+      "endSeconds": 37,
+      "sentenceCount": 3,
+      "correctOptionId": "B",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "However, despite all the brave work Batman has done for us, Gotham City is still the most expensive city in the world. He hasn't stopped Riddler. He hasn't stopped Penguin, or Scarecrow, or Two-Face, or any of Gotham's other crooks. He's too slow at his job. — Including the Joker. — She's got a really good point."
+        },
+        {
+          "optionId": "B",
+          "textEn": "However, despite all the great work Batman has done for us, Gotham City is still the most crime-ridden city in the world. He hasn't captured Riddler. He hasn't captured Bane, or Catwoman, or Two-Face, or any of Gotham's other villains. He's not good at his job. — Including the Joker. — She's making a lot of sense."
+        },
+        {
+          "optionId": "C",
+          "textEn": "However, despite all the hard work Batman has done for us, Gotham City is still the most chaotic city on the map. He hasn't caught Freeze. He hasn't caught Bane, or Poison Ivy, or Clayface, or any of Gotham's other gangs. He's not trying at his job. — Especially the Joker. — She's making way too much sense."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 9700,
+          "endMs": 18600,
+          "textEn": "However, despite all the great work Batman has done for us, Gotham City is still the most crime-ridden city in the world.",
+          "textTr": "Ancak, Batman'in bizim için yaptığı tüm harika çalışmalara rağmen Gotham hâlâ dünyanın en çok suç işlenen şehri."
+        },
+        {
+          "index": 1,
+          "startMs": 21900,
+          "endMs": 31100,
+          "textEn": "He hasn't captured Riddler. He hasn't captured Bane, or Catwoman, or Two-Face, or any of Gotham's other villains.",
+          "textTr": "Riddler'ı yakalamadı. Bane'i, Kedi Kadın'ı, İki Yüz'ü ya da Gotham'ın diğer kötülerinden hiçbirini yakalamadı."
+        },
+        {
+          "index": 2,
+          "startMs": 31100,
+          "endMs": 35700,
+          "textEn": "He's not good at his job. — Including the Joker. — She's making a lot of sense.",
+          "textTr": "İşinde iyi değil. — Joker de dâhil. — Çok mantıklı konuşuyor."
+        }
+      ]
+    },
+    {
+      "challengeId": "cmp_rick_morty_science",
+      "videoId": "hQdp7rN6vUs",
+      "franchise": "Rick and Morty",
+      "category": "ANIMATION",
+      "cefrLevel": "C1",
+      "accent": "EN-US",
+      "startSeconds": 10,
+      "endSeconds": 27,
+      "sentenceCount": 3,
+      "correctOptionId": "C",
+      "options": [
+        {
+          "optionId": "A",
+          "textEn": "Listen, Morty, I hate to tell you this, but what people call luck is just a random pattern that tricks humans into hoping. It starts bright, Morty, then it quickly dies, leaving you trapped in a boring routine. I tried it. Your sister is going to try it. Leave the cycle, Morty. Walk away. Focus on portals."
+        },
+        {
+          "optionId": "B",
+          "textEn": "Listen, Morty, I hate to ruin it for you, but what people call fate is just a biological habit that forces people to settle. It feels real, Morty, then it quietly fades, leaving you stuck in a tiny apartment. I lived it. Your neighbors are going to live it. Break the habit, Morty. Look ahead. Focus on physics."
+        },
+        {
+          "optionId": "C",
+          "textEn": "Listen, Morty, I hate to break it to you, but what people call love is just a chemical reaction that compels animals to breed. It hits hard, Morty, then it slowly fades, leaving you stranded in a failing marriage. I did it. Your parents are going to do it. Break the cycle, Morty. Rise above. Focus on science."
+        }
+      ],
+      "cues": [
+        {
+          "index": 0,
+          "startMs": 10040,
+          "endMs": 15800,
+          "textEn": "Listen, Morty, I hate to break it to you, but what people call love is just a chemical reaction that compels animals to breed.",
+          "textTr": "Dinle Morty, bunu sana söylemek istemezdim ama insanların aşk dediği şey, canlıları üremeye iten kimyasal bir tepkimeden ibaret."
+        },
+        {
+          "index": 1,
+          "startMs": 15800,
+          "endMs": 20560,
+          "textEn": "It hits hard, Morty, then it slowly fades, leaving you stranded in a failing marriage.",
+          "textTr": "Sert vurur Morty, sonra yavaşça solar ve seni çöken bir evlilikte mahsur bırakır."
+        },
+        {
+          "index": 2,
+          "startMs": 20560,
+          "endMs": 25700,
+          "textEn": "I did it. Your parents are going to do it. Break the cycle, Morty. Rise above. Focus on science.",
+          "textTr": "Ben yaptım. Anne baban da yapacak. Döngüyü kır Morty. Bunun üstüne çık. Bilime odaklan."
+        }
+      ]
+    }
+  ]
+}

@@ -147,8 +147,52 @@ Bu dosya, proje boyunca gerçekten yaşanan ve kullanıcıyı etkileyen hatalar�
   2. Dikeyde `Scaffold(WindowInsets.safeDrawing)` obsidyen `Kalıplar` üstünde parlak beyaz durum çubuğu bırakıyordu; yataya çevrilince `ContextChainScreen` `onFullscreenChange(false)` sabitlediği için solda parlak beyaz `NavigationRail` görünüyor ve `padding(bottom = 44.dp)` + `aspectRatio(16/9)` videoyu kırpıp alt sayfayı sızdırıyordu.
 - **Kalıcı Çözüm & Yasak:**
   - `WebViewHostContainer` (`HardenedWebViewHost.kt`) varsayılan `blockTouchInput = true` ile `dispatchTouchEvent = false`, `onInterceptTouchEvent = true`, `isClickable/isLongClickable/isFocusable = false` ve `FOCUS_BLOCK_DESCENDANTS` uygular (`YouTubeIntegrationRobolectricTest` ile kilitli).
-  - `YouTubeIFrameHtmlBuilder` özel kontrol modunda `COLD_REVEAL_DELAY_MS = 520` / `HOT_REVEAL_DELAY_MS = 380` + polling sigortası `pState === 1 && t >= segStartSec + 0.60` ve duraklatma/bitişte `hideSlotReveal` uygular (`YouTubePolicyUnitTest` ile kilitli).
+  - `YouTubeIFrameHtmlBuilder` özel kontrol modunda soğuk açılışta `COLD_REVEAL_DELAY_MS = 520`, önceden ısıtılmış sıcak slotta `HOT_REVEAL_DELAY_MS = 140` + polling sigortası (`curSlot.warmed ? 0.22 : 0.60`) ve duraklatma/bitişte `hideSlotReveal` uygular (`YouTubePolicyUnitTest` ile kilitli).
   - `ContextChainScreen` hem doğal yatay çevirmede (telefon & tablet) hem manuel Tam Ekran tuşunda `onFullscreenChange(true)` ile `NavigationRail`/sistem çubuklarını gizler, `clipToBounds()` + matematiksel `16:9` aspect-fit kullanır ve dikeyde `WindowInsets(0)` + `DarkStatusBarIconsEffect` ile sıfır beyaz şerit garanti eder.
 
+---
 
+## 14. KRİTİK HATA #14: Flicks'te `WebView`'in Pager İçinde Sökülüp Duraklatılması, `settledPage` Gecikmesi, 0 ms Spinner Flaşı ve Ağ-Duyarsız 2D Önbellek Darlığı (`T-35`)
 
+- **Ne Oldu?** Gerçek telefonda `Flicks` sekmesinde sağa-sola Story ve aşağı-yukarı Reels geçişleri önbelleğe alınmamış gibi yavaş hissettiriyor ve her geçişte yükleme ekranına düşüyordu.
+- **Kök Nedenler:**
+  1. `persistentWebView(webViewEpoch)` iç `HorizontalPager` hücresinde yalnızca `(isSettledPattern && isSettledClip)` iken monte ediliyordu → her kaydırma başladığı anda Compose `AndroidView`'i ağaçtan söküp `parkRetainedWebView` çağırıyor, Chromium tüm slotları ve zamanlayıcıları duraklatıyor, kaydırma bitince yeniden bağlayıp ısıtmayı sıfırdan başlatıyordu. Ayrıca `key(uiState.streamRevision)` de `WebView`'i sarıyordu.
+  2. Dikey ve yatay sayfa teslimleri `settledPage` (animasyon tamamen bitene dek +250–350 ms gecikme) üzerinden yapılıyordu.
+  3. `ReelPosterCurtain` `isLoading` anında `0 ms` gecikmesiz dönen `CircularProgressIndicator` gösteriyor ve `fadeIn(140 ms)` / `fadeOut(180 ms)` geçişiyle sıcak değişimlerde bile yükleme ekranı flaşı üretiyordu.
+  4. `#player-deck` sabit `3` slot / `1` sıcak bekleme + `700/500 ms` bekleme ile çalışıyor ve `(P+1, C+1)` (sonraki kalıbın 2. videosu) pencere önceliğinde yoktu; internet hızı veya Veri Tasarrufu da dikkate alınmıyordu.
+- **Kalıcı Çözüm & Yasak (Testle Kilitli — Asla Bozma):**
+  - **Layer 0 Kalıcı Oynatıcı (`ContextChainPlayerScreen.kt`):** `persistentWebView(webViewEpoch)` **HER ZAMAN `Layer 0`'da, `key(uiState.streamRevision)`, `VerticalPager` ve `HorizontalPager` DIŞINDA tek kez** yaşar. Yatay Story, dikey Reels, Sıralı/Karışık değişimi veya Kalıp seçimi sırasında Chromium **asla sökülmez veya duraklatılmaz** (`Layer 1` kartları sürükleme sırasında tam ekran opak kapak görevi görür, sabitlenip oynatım başlayınca yalnızca `16:9` pencerede şeffaflaşır).
+  - **Erken `currentPage` Teslimi & 450 ms Gecikmeli Spinner:** Dikey ve yatay pager değişimleri `settledPage` yerine **`currentPage`** ile 250–350 ms erken ateşlenir; `ReelPosterCurtain` yalnızca `LOADING_SPINNER_DEBOUNCE_MS = 450L` sonrasında (gerçek soğuk ağ beklemesinde) spinner gösterir ve `enter = EnterTransition.None` + `exit = fadeOut(tween(90))` uygular.
+  - **Ağ-Uyarlamalı Çok-Slot Bütçesi & 12-Hedefli 2D Graf (`NetworkConnectivityMonitor.kt`, `YouTubeScenePlayer.kt`, `YouTubeIFrameHtmlBuilder.kt`, `ContextChainViewModel.kt`):**
+    - `NetworkQualityTier` (`HIGH` / `BALANCED` / `DATA_SAVER` / `OFFLINE`) canlı `window.sceneLineSetDeckBudget(...)` ile HTML yenilemeden bütçeyi ölçekler (`HIGH` + `≥5 GB` RAM → `5 slot / 3 sıcak`, `180/140 ms`; `BALANCED` → `4 / 2`, `280/220 ms`; `DATA_SAVER` → `2 / 1`, `550/450 ms`). **Kural #8 dokunulmazdır:** emülatör, `<3.5 GB` RAM, `OFFLINE` veya tek bir `onRenderProcessGone` sonrası her zaman **`SAFE (1 / 0)`** + tekil seri `warmingSlotId` + `LAYER_TYPE_NONE` + sıfır `will-change: opacity` korunur.
+    - 12-hedefli 2D öncelik sırası: `#1 (P, C+1)`, `#2 (P+1, nextClip)`, `#3 (P, C+2)`, **`#4 (P+1, nextClip+1)`**, `#5 (P, C-1)`, `#6 (P-1, prevClip)`, **`#7 (P+1, nextClip+2)`**, `#8 (P+2, next2Clip)`… Böylece aşağı kaydırıp sonraki kalıba geçildiği anda sağa/sola 1–2 Story geçişi de önceden hazır olur.
+    - `SceneNavigation` açılıştan `1.6 sn` sonra sıfır-WebView `prewarmCatalogSilently()` ile Flicks kataloğunu ve ilk 2D poster/NLP kümesini sessizce ısıtır.
+  - **Otomatik Regresyon Kilidi:** `PerformanceGuardrailRobolectricTest` (`flicksPlayerUsesLayer0ZeroDetachCurrentPageAndDebouncedSpinner`, `deckBudgetScalesWithNetworkQualityAndPreservesRule8SafeFallback`), `ContextChainRobolectricTest` ve `YouTubePolicyUnitTest` bu kurallardan herhangi biri bozulursa derlemeyi kırar.
+
+---
+
+## 15. KRİTİK HATA #15: `oEmbed 200` Yanılgısı (`Error 150`), `watchUrl` `/shorts/` Ezilmesi ve `reportError()` Reaktif Yarış Durumu (`T-40`)
+
+- **Ne Oldu?**
+  1. Kullanıcının gerçek cihaz ekran görüntüsünde `EDicZrBgB_M` (`@harrypotter` kanalı) **`Gömülü oynatma kısıtlı (Hata 150)`** hatası verdi: video `oEmbed HTTP 200` dönse bile Android WebView gömülü oynatmasını kısıtlayabiliyor veya katalogdaki bazı eski videolar sonradan `UNPLAYABLE` hâle gelebiliyordu.
+  2. `YouTubeCatalogRepository.toDomainOrNull()` satır 660 `entity.watchUrl` içindeki `/shorts/` bilgisini yok sayıp her satırı `/watch?v=...` olarak yeniden kurduğu için `YouTubeReferenceClip.isVerticalShort` çalışma zamanında `false` dönme riski taşıyordu (Robolectric testiyle yakalandı).
+  3. `YouTubeScenePlayer.reportError()` önce `_lastError.value = error`, sonra `_state.update { ERROR }` yaptığı için `observeEmbedRestrictedAutoSkip()` reaktif olarak `prepare(...)` (`LOADING`) çağırdığında hemen ardından gelen `_state.update` `LOADING`'i tekrar `ERROR` ile ezebiliyordu (Robolectric testiyle yakalandı).
+- **Kalıcı Çözüm & Yasak:**
+  - Yeni video/Shorts eklerken yalnızca `oEmbed 200` yetmez; **`/embed/<videoId>` `previewPlayabilityStatus == OK` & `playableInEmbed == True`** doğrulanır ve `@harrypotter` gibi Android WebView gömme kısıtı koyan kanalların yasaklı ID'leri (`EDicZrBgB_M` vb.) katalogdan temiz tutulur.
+  - Çalışma zamanında da `ContextChainViewModel.observeEmbedRestrictedAutoSkip()` `Error 150/101/100` geldiğinde bozuk `videoId`'yi karantinaya alıp kullanıcıyı kilitlemeden anında yedek sahneye/sonraki klibe geçer (`YouTubeScenePlayer.reportError()` her zaman önce `_state`, sonra `_lastError` günceller).
+  - `YouTubeCatalogRepository.toDomainOrNull()` `/shorts/` URL'lerini `YouTubeUrlValidator.buildExternalShortsUrl(videoId)` ile korur; `YouTubeIntegrationRobolectricTest` ve `ContextChainRobolectricTest` tüm bu kuralları kilitler.
+
+---
+
+## 16. KRİTİK HATA #16: `Sahne Testi` Şık Uzunluğu Yanlılığı, Kesit Sonu Siyah Kutu / 0.1 sn Bitiş, 60 Hz JS Seek & 10 Hz Recomposition, Açık Tema Hero Kontrastı ve Odak Kilidi (`T-43`)
+
+- **Ne Oldu?** Kapsamlı hata denetiminde `Sahne Testi` (`T-42`), `YouTubeScenePlayer`/`YouTubeIFrameHtmlBuilder`, `SceneNavigation` ve `Anasayfa` (`T-41`) üzerinde gerçek kullanıcı deneyimini bozan 20 ayrı hata tespit edildi:
+  1. **Quiz Uzunluk Yanlılığı & Klip Zamanlaması:** 42 sahnenin 42'sinde (%100) doğru Türkçe şık en uzun seçenekti; 9 sahnede `endSeconds` son cümlenin `endMs` değerinden önce/sıfır payda kesiliyor, 5 sahnede `5.8–12.3 sn` sessiz boşluk bulunuyordu.
+  2. **Oynatma, Köprü & Siyah Ekran Hataları:** Kesit bittikten sonra Play'e basınca `window.sceneLinePlay()` son noktada oynatıp `0.1 sn`'de tekrar bitiriyordu; köprü hazır olmadan basılan `Sessiz` durumu kayboluyordu; duraklatma/bitişte poster perdesi kalkıp `#0B1018` boş siyah kutu gösteriyordu; scrubber parmak sürüklerken saniyede 60 kez `seekTo` JS çağrısı fırlatıyordu; hata ekranında yalnızca `"Tekrar Dene"` vardı ve `840.dp` ekran dönüşünde WebView yok edilip yeniden yükleniyordu.
+  3. **Durum, Performans & Gezinme Hataları:** `ComprehensionViewModel.loadCatalog()` DataStore yüklenmeden önce ilk sahneyi sabit seçtiği için geri dönen kullanıcı hep 1. sahneden başlıyordu; `10 Hz` konum akışı video kartı ve cevap sonrası transkripti saniyede 10 kez yeniden oluşturuyordu; boş Kategori+CEFR kombinasyonu filtre durumunu listeden koparıyordu; cevap sonrası transkript cümleleri `onWordTap` yüzünden `T-25` zıplama kuralını bozuyordu; `Anasayfa`'dan `Flicks` açılınca önceki dikey-Short odak modundan çıkılmıyordu; `ComprehensionViewModel` her girişte yeniden oluşturulup WebView'i soğuk açıyordu.
+  4. **Düzen & Açık Tema Kontrastı:** 360dp telefonda 5'li dinleme kontrol çubuğu etiketleri kırpıyor, kalıcı üst scrim oyuncuların yüzünü örtüyor, Açık Temada `HomeHeroBillboard` alt geçişi beyaz arka plana eriyerek beyaz başlığı okunmaz kılıyor ve sistem durum çubuğu ikonları koyu hero üstünde siyah kalıyordu.
+- **Kalıcı Çözüm & Yasak (Testle Kilitli):**
+  - `build_comprehension_pack.py` ve `ComprehensionRobolectricTest`: doğru şık en uzun/en kısa oranı `<= %45`, şık uzunluk farkı `<= 28` karakter, `endSeconds * 1000 >= lastCue.endMs + 300 ms`, cümleler arası boşluk `<= 5.0 sn` üretimde ve testte zorunludur.
+  - `YouTubeIFrameHtmlBuilder.sceneLinePlay()` ve `YouTubeScenePlayer`: `ENDED` / `segEndSec - 0.35` sınırında Play otomatik olarak `segStartSec`'ten başlatır; `pendingMuted` + `pendingSpeed` köprü açılışında birlikte uygulanır.
+  - `ComprehensionViewModel` / `ComprehensionComponents` / `ComprehensionScreen`: DataStore `first()` ile ilk çözülmemiş sahneden devam edilir; `activeCueOrdinal` `10 Hz` tikleri video/kanıt ağaçlarından yalıtır; scrubber sürüklemesi yalnızca bırakınca (`onDragEnd`) tek sefer seek eder; poster perdesi oynatım durunca siyah kutuyu örter; hata ekranında `Sonraki Sahne` bulunur; `movableContentOf` WebView'i rotasyonda korur; `SceneNavigation` `ComprehensionViewModel`'i Activity kapsamında sıcak tutar ve `Anasayfa → Flicks` geçişinde `exitCustomFocusStream()` çağırır.
+  - `HomeComponents` / `HomeScreen`: Hero alt scrim'i `SceneTheme.colors.videoStageBackdrop`'a sabitlenir ve koyu hero görünürken durum çubuğu ikonları Açık Temada da beyaz korunur.

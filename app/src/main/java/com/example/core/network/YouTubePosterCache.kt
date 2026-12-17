@@ -27,14 +27,14 @@ import java.util.concurrent.ConcurrentHashMap
  * seamlessly the moment playback reveals.
  *
  * Strict compliance & efficiency guarantees:
- * - Ephemeral RAM-only [LruCache] (max 24 entries, decoded in [Bitmap.Config.RGB_565] for 50% less RAM).
+ * - Ephemeral RAM-only [LruCache] (max 72 entries, decoded in [Bitmap.Config.RGB_565] for 50% less RAM).
  * - Never writes YouTube assets to disk and never touches video/audio streams.
  * - Validates every `videoId` through [YouTubeUrlValidator.isValidVideoId] before any HTTPS request.
  * - Deduplicates concurrent fetches for the same `videoId`.
  */
 object YouTubePosterCache {
 
-    private const val MAX_CACHED_POSTERS = 24
+    internal const val MAX_CACHED_POSTERS = 72
     private const val CONNECT_TIMEOUT_MS = 2_200
     private const val READ_TIMEOUT_MS = 2_800
 
