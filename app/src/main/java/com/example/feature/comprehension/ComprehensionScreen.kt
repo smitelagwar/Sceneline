@@ -276,7 +276,7 @@ fun ComprehensionScreen(
                     onToggleFullscreen = toggleFullscreen,
                     onOpenMore = { showMoreSheet = true },
                     onOpenLandscapeOptions = {
-                        viewModel.onHostPaused()
+                        viewModel.pausePlayback()
                         manualOpenLandscapeOptions = true
                     },
                     onRetry = viewModel::retryPlayback,

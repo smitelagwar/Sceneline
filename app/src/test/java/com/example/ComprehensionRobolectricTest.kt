@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -261,7 +262,7 @@ class ComprehensionRobolectricTest {
     }
 
     @Test
-    fun filtersQueueJumpAndError150AutoSkipWorkReliably() = runBlocking {
+    fun filtersQueueJumpAndPlaybackErrorStaysCalmlyOnSameSceneWithoutAutoSkip() = runBlocking {
         val viewModel = createViewModel()
         withTimeout(5_000L) {
             viewModel.uiState.first { !it.isLoading && it.currentChallenge != null }
@@ -286,15 +287,60 @@ class ComprehensionRobolectricTest {
         assertEquals(ComprehensionCategory.ALL, jumped.selectedCategory)
         assertEquals(null, jumped.selectedCefr)
 
+        // Error 150 must NOT auto-skip to another scene; stays stably on the current scene
         val failingId = jumped.currentChallenge!!.challengeId
         viewModel.simulateBridgeErrorForTest(150)
-        val recovered = withTimeout(5_000L) {
-            viewModel.uiState.first {
-                it.currentChallenge != null && it.currentChallenge!!.challengeId != failingId
+        val errored = withTimeout(5_000L) {
+            viewModel.uiState.first { it.playbackChrome.errorMessage != null }
+        }
+        assertEquals(
+            "Playback error must keep current scene instead of auto-skipping",
+            failingId,
+            errored.currentChallenge?.challengeId,
+        )
+        assertEquals(null, errored.statusBannerTr)
+    }
+
+    @Test
+    fun offlineShowsSimpleVideoUnavailableAndAutoRecoversWhenOnline() {
+        val onlineFlow = MutableStateFlow(false)
+        val toggleNetwork = object : NetworkStatusProvider {
+            override val isOnline: StateFlow<Boolean> = onlineFlow.asStateFlow()
+            override fun checkNow(): Boolean = onlineFlow.value
+        }
+        val viewModel = createViewModel(networkProvider = toggleNetwork)
+        val initial = runBlocking {
+            withTimeout(5_000L) {
+                viewModel.uiState.first { !it.isLoading && it.currentChallenge != null }
             }
         }
-        assertNotEquals(failingId, recovered.currentChallenge!!.challengeId)
-        assertNotNull(recovered.statusBannerTr)
+        val initialId = initial.currentChallenge!!.challengeId
+        assertFalse(initial.isOnline)
+
+        composeRule.setContent {
+            SceneLineTheme {
+                Box(modifier = Modifier.size(width = 390.dp, height = 820.dp)) {
+                    ComprehensionScreen(
+                        viewModel = viewModel,
+                        onBack = {},
+                        canMountWebView = false,
+                    )
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("comprehension_video_unavailable_text")
+            .assertIsDisplayed()
+            .assertTextEquals("Video oynatılamıyor")
+
+        // When internet returns, Sahne Testi recovers the exact same scene cleanly
+        onlineFlow.value = true
+        val recovered = runBlocking {
+            withTimeout(5_000L) {
+                viewModel.uiState.first { it.isOnline && it.playbackChrome.errorMessage == null }
+            }
+        }
+        assertEquals(initialId, recovered.currentChallenge?.challengeId)
     }
 
     @Test
@@ -474,15 +520,21 @@ class ComprehensionRobolectricTest {
             }
         }
         composeRule.waitForIdle()
+        composeRule.onNodeWithTag("comprehension_video_unavailable_text")
+            .assertIsDisplayed()
+            .assertTextEquals("Video oynatılamıyor")
         composeRule.onNodeWithTag("comprehension_retry_button").assertIsDisplayed()
         composeRule.onNodeWithTag("comprehension_error_skip_button").assertIsDisplayed()
     }
 
-    private fun createViewModel(initialChallengeId: String? = null): ComprehensionViewModel {
+    private fun createViewModel(
+        initialChallengeId: String? = null,
+        networkProvider: NetworkStatusProvider = onlineProvider,
+    ): ComprehensionViewModel {
         val factory = ComprehensionViewModel.factory(
             initialChallengeId = initialChallengeId,
             catalogRepository = comprehensionRepo,
-            networkStatusProvider = onlineProvider,
+            networkStatusProvider = networkProvider,
             preferencesRepository = prefsRepository,
             onOpenExternalUrl = {},
             initialAutoPlay = false,

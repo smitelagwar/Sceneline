@@ -61,6 +61,7 @@ class YouTubeScenePlayer(
     private var pendingVerticalMode: Boolean = false
     private var isPlayerReady: Boolean = false
     private var hasLoadedHtml: Boolean = false
+    private var pendingSwitchAfterReady: Boolean = false
     private var released: Boolean = false
     private val destroyedWebViews: MutableSet<WebView> =
         Collections.newSetFromMap(WeakHashMap())
@@ -157,6 +158,7 @@ class YouTubeScenePlayer(
             attachedWebView = webView
             hasLoadedHtml = false
             isPlayerReady = false
+            pendingSwitchAfterReady = false
             configureHardenedWebView(webView)
             currentSource?.let { loadIntoWebView(webView, it, pendingSpeed, pendingAutoPlay) }
         }
@@ -168,6 +170,7 @@ class YouTubeScenePlayer(
                 attachedWebView = null
                 isPlayerReady = false
                 hasLoadedHtml = false
+                pendingSwitchAfterReady = false
             }
             if (retainedWebView === webView) {
                 retainedWebView = null
@@ -214,6 +217,8 @@ class YouTubeScenePlayer(
     internal fun currentNetworkQualityForTest(): NetworkQualityTier = currentNetworkTier
 
     internal fun isVerticalModeForTest(): Boolean = pendingVerticalMode
+
+    internal fun isDeckWarmForTest(): Boolean = isPlayerReady && hasLoadedHtml
 
     /**
      * Switches `#player-deck` between `16:9` cinema mode (`false`) and full-bleed `9:16` vertical
@@ -289,17 +294,17 @@ class YouTubeScenePlayer(
         _lastError.value = null
 
         if (!YouTubeUrlValidator.isValidVideoId(source.videoId)) {
-            isPlayerReady = false
-            hasLoadedHtml = false
-            reportError(YouTubeErrorMapper.fromIFrameErrorCode(2))
+            reportError(YouTubeErrorMapper.fromIFrameErrorCode(2), invalidateDeck = false)
             return
         }
 
         val segmentDurationMs = ((source.endSeconds - source.startSeconds).coerceAtLeast(1)) * 1000L
         val canSwitchInPlace = isPlayerReady && hasLoadedHtml && attachedWebView != null
+        val isBootInFlight = !isPlayerReady && hasLoadedHtml && attachedWebView != null && _state.value.phase == PlaybackPhase.LOADING
         val isSameVideo = previousVideoId != null && previousVideoId == source.videoId
 
         if (canSwitchInPlace) {
+            pendingSwitchAfterReady = false
             val nextPhase = when {
                 !autoPlay -> PlaybackPhase.READY
                 isSameVideo && _state.value.phase == PlaybackPhase.PLAYING -> PlaybackPhase.PLAYING
@@ -310,6 +315,7 @@ class YouTubeScenePlayer(
                 positionMs = source.startSeconds * 1000L,
                 durationMs = segmentDurationMs,
                 playbackSpeed = clampedSpeed,
+                isMuted = pendingMuted,
                 loopBounds = null,
                 errorMessage = null,
             )
@@ -323,13 +329,27 @@ class YouTubeScenePlayer(
                         "'${source.videoId}', ${source.startSeconds}, ${source.endSeconds}, $autoPlay, '$safeKey');",
                 )
             }
-        } else {
-            isPlayerReady = false
+        } else if (isBootInFlight) {
+            // IFrame API boot is already in-flight; coalesce to latest target without aborting/restarting loadUrl.
+            pendingSwitchAfterReady = true
             _state.value = PlayerState(
                 phase = PlaybackPhase.LOADING,
                 positionMs = source.startSeconds * 1000L,
                 durationMs = segmentDurationMs,
                 playbackSpeed = clampedSpeed,
+                isMuted = pendingMuted,
+                loopBounds = null,
+                errorMessage = null,
+            )
+        } else {
+            isPlayerReady = false
+            pendingSwitchAfterReady = false
+            _state.value = PlayerState(
+                phase = PlaybackPhase.LOADING,
+                positionMs = source.startSeconds * 1000L,
+                durationMs = segmentDurationMs,
+                playbackSpeed = clampedSpeed,
+                isMuted = pendingMuted,
                 loopBounds = null,
                 errorMessage = null,
             )
@@ -387,7 +407,11 @@ class YouTubeScenePlayer(
     fun replaySegmentStart() {
         val source = currentSource ?: return
         if (!YouTubeUrlValidator.isValidVideoId(source.videoId)) return
-        if (isPlayerReady && hasLoadedHtml && attachedWebView != null) {
+        if (_state.value.phase == PlaybackPhase.ERROR || !isPlayerReady || !hasLoadedHtml) {
+            prepare(source, initialSpeed = pendingSpeed, autoPlay = true)
+            return
+        }
+        if (attachedWebView != null) {
             runOnMain {
                 attachedWebView?.onResume()
                 attachedWebView?.resumeTimers()
@@ -458,6 +482,7 @@ class YouTubeScenePlayer(
             retainedContextWrapper = null
             isPlayerReady = false
             hasLoadedHtml = false
+            pendingSwitchAfterReady = false
             if (wv != null) {
                 safelyDestroyWebView(wv, notifyJsDestroy = true)
             }
@@ -498,6 +523,17 @@ class YouTubeScenePlayer(
         val queued = pendingPreloadWindow
         if (queued.isNotEmpty()) {
             pushPreloadWindowToJs(queued)
+        }
+        if (pendingSwitchAfterReady) {
+            pendingSwitchAfterReady = false
+            val target = currentSource
+            if (target != null && YouTubeUrlValidator.isValidVideoId(target.videoId)) {
+                val safeKey = sanitizeSceneKey(target.clipId, target.videoId, target.startSeconds, target.endSeconds)
+                evaluateJs(
+                    "window.sceneLineLoadSegment && window.sceneLineLoadSegment(" +
+                        "'${target.videoId}', ${target.startSeconds}, ${target.endSeconds}, $pendingAutoPlay, '$safeKey');",
+                )
+            }
         }
     }
 
@@ -548,29 +584,36 @@ class YouTubeScenePlayer(
     }
 
     internal fun onBridgeMuteChanged(muted: Boolean) {
+        pendingMuted = muted
         _telemetry.update { it.copy(isMuted = muted) }
+        _state.update { it.copy(isMuted = muted) }
     }
 
     internal fun onBridgeError(errorCode: Int) {
-        reportError(YouTubeErrorMapper.fromIFrameErrorCode(errorCode))
+        // Single-video IFrame error (100/101/150/5/2): keep the warm multi-slot deck alive so
+        // Retry or Next Scene executes in-place (<150ms) without cold-reloading the WebView.
+        reportError(YouTubeErrorMapper.fromIFrameErrorCode(errorCode), invalidateDeck = false)
     }
 
     internal fun onBridgeApiLoadError(reason: String) {
-        reportError(YouTubeErrorMapper.webViewLoadError(detail = reason))
+        reportError(YouTubeErrorMapper.webViewLoadError(detail = reason), invalidateDeck = true)
     }
 
     fun reportConnectivityLost() {
         pause()
-        reportError(YouTubeErrorMapper.connectionLostError())
+        reportError(YouTubeErrorMapper.connectionLostError(), invalidateDeck = !isPlayerReady)
     }
 
     fun reportOfflineBeforeLoad() {
-        reportError(YouTubeErrorMapper.offlineError())
+        reportError(YouTubeErrorMapper.offlineError(), invalidateDeck = !isPlayerReady)
     }
 
-    private fun reportError(error: YouTubePlayerError) {
-        isPlayerReady = false
-        hasLoadedHtml = false
+    private fun reportError(error: YouTubePlayerError, invalidateDeck: Boolean = true) {
+        if (invalidateDeck) {
+            isPlayerReady = false
+            hasLoadedHtml = false
+            pendingSwitchAfterReady = false
+        }
         _state.update {
             it.copy(
                 phase = PlaybackPhase.ERROR,
@@ -784,6 +827,7 @@ class YouTubeScenePlayer(
             }
             isPlayerReady = false
             hasLoadedHtml = false
+            pendingSwitchAfterReady = false
 
             if (released) return@runOnMain
 
@@ -858,6 +902,7 @@ class YouTubeScenePlayer(
             initialPreloadDelayMs = budget.initialPreloadDelayMs,
             standbyStepDelayMs = budget.standbyStepDelayMs,
             initialVerticalMode = pendingVerticalMode,
+            initialMuted = pendingMuted,
         )
         pendingPlayerHtmlBytes = html.toByteArray(Charsets.UTF_8)
         loadSequence += 1L

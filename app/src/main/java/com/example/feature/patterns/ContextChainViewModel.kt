@@ -1550,11 +1550,25 @@ class ContextChainViewModel(
 
     private fun observeConnectivityLoss() {
         viewModelScope.launch {
+            var wasOnline = networkStatusProvider.isOnline.value
             networkStatusProvider.isOnline.collect { online ->
-                if (!online && deckFlow.value.patternDecks.isNotEmpty()) {
+                val previouslyOnline = wasOnline
+                wasOnline = online
+                val deck = deckFlow.value
+                if (!online && deck.patternDecks.isNotEmpty()) {
                     val phase = youTubePlayer.state.value.phase
                     if (phase == PlaybackPhase.PLAYING || phase == PlaybackPhase.BUFFERING || phase == PlaybackPhase.LOADING) {
                         youTubePlayer.reportConnectivityLost()
+                    }
+                } else if (online && !previouslyOnline && deck.patternDecks.isNotEmpty()) {
+                    val errKind = youTubePlayer.lastError.value?.kind
+                    if (errKind == YouTubeErrorKind.OFFLINE || errKind == YouTubeErrorKind.CONNECTION_LOST) {
+                        prepareActivePosition(
+                            decks = deck.patternDecks,
+                            patternIndex = deck.activePatternIndex,
+                            clipIndex = deck.activeClipIndex,
+                            autoPlay = true,
+                        )
                     }
                 }
             }
@@ -1581,7 +1595,7 @@ class ContextChainViewModel(
 
     companion object {
         private const val CANDIDATE_POOL_SIZE = 18
-        private const val MAX_CONSECUTIVE_EMBED_SKIPS = 5
+        private const val MAX_CONSECUTIVE_EMBED_SKIPS = 2
 
         fun factory(
             youtubeCatalogRepository: YouTubeCatalogRepository,

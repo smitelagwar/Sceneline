@@ -1168,3 +1168,14 @@
 - **Doğrulama Çıktıları:**
   - `./gradlew :app:testDebugUnitTest --console=plain` → **BUILD SUCCESSFUL (`125/125` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
   - `./gradlew :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`0` Kotlin uyarısı)**; `compile_applet` → **Build succeeded - the applet is compiled**.
+
+---
+
+## [2026-12-18 00:40 UTC] — Sade `"Video oynatılamıyor"` Çevrimdışı/Hata UX, Otomatik Atlama Kaldırılması ve Oynatıcı Kararlılık/Hız İyileştirmesi (`T-46`)
+- **Değiştirilen Dosyalar:**
+  - **Sade Çevrimdışı/Hata UX & Otomatik Atlama İptali:** `app/src/main/res/values/strings.xml`, `app/src/main/java/com/example/feature/comprehension/ComprehensionComponents.kt`, `ComprehensionViewModel.kt`, `ComprehensionScreen.kt`
+  - **Oynatıcı Motoru & Akış Kararlılığı/Hızı:** `app/src/main/java/com/example/core/media/YouTubeScenePlayer.kt`, `YouTubeIFrameHtmlBuilder.kt`, `app/src/main/java/com/example/feature/patterns/ContextChainViewModel.kt`
+  - **Testler & İkinci Beyin:** `app/src/test/java/com/example/ComprehensionRobolectricTest.kt` (`9/9`), `app/src/test/java/com/example/PerformanceGuardrailRobolectricTest.kt` (`11/11`), `ISTEMEDIKLERIM.md`, `docs/brain/USER_INSTRUCTIONS_ARCHIVE.md`, `docs/brain/WORK_LOG_AND_RATIONALE.md`, `docs/STATUS.md`, `DEGISIKLIK_KAYDI.md`
+- **Doğrulama Çıktıları:**
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`127/127` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.

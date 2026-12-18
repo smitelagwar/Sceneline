@@ -8,6 +8,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.core.db.LexiconDatabase
 import com.example.core.db.SceneCatalogDatabase
 import com.example.core.db.SceneDatabase
+import com.example.core.media.SceneMediaSource
 import com.example.core.media.YouTubeIFrameHtmlBuilder
 import com.example.core.media.YouTubeScenePlayer
 import com.example.core.model.SceneCue
@@ -417,5 +418,57 @@ class PerformanceGuardrailRobolectricTest {
 
         // Expanded RAM poster cache capacity
         assertTrue(YouTubePosterCache.MAX_CACHED_POSTERS >= 72)
+    }
+
+    @Test
+    fun `T-46 YouTubeScenePlayer preserves warm deck on single-video errors and keeps muted state across prepare`() {
+        val player = YouTubeScenePlayer()
+        try {
+            player.onBridgeReady()
+            assertTrue("Deck should be warm after onBridgeReady()", player.isDeckWarmForTest())
+
+            // Single-video IFrame error (150 / 5) must NOT invalidate the warm deck
+            player.onBridgeError(150)
+            assertTrue(
+                "Single-video Error 150 must keep warm deck alive for instant in-place Retry/Next",
+                player.isDeckWarmForTest(),
+            )
+            player.onBridgeError(5)
+            assertTrue(
+                "Single-video Error 5 must keep warm deck alive",
+                player.isDeckWarmForTest(),
+            )
+
+            // Mute state must survive scene switches via prepare()
+            player.setMuted(true)
+            player.prepare(
+                source = SceneMediaSource.YouTubeReference(
+                    clipId = "clip_warm_mute",
+                    videoId = "_cMxraX_5RE",
+                    startSeconds = 12,
+                    endSeconds = 24,
+                    hasLicensedTranscript = true,
+                ),
+                initialSpeed = 1.0f,
+                autoPlay = false,
+            )
+            assertTrue("PlayerState.isMuted must remain true across prepare()", player.state.value.isMuted)
+
+            // API load failure DOES invalidate the deck so next prepare cleanly reloads HTML
+            player.onBridgeApiLoadError("timeout")
+            assertTrue("API load failure must invalidate deck", !player.isDeckWarmForTest())
+
+            val mutedHtml = YouTubeIFrameHtmlBuilder.build(
+                videoId = "_cMxraX_5RE",
+                startSeconds = 12,
+                endSeconds = 24,
+                initialMuted = true,
+            )
+            assertTrue(mutedHtml.contains("var globalMuted = true;"))
+            assertTrue(mutedHtml.contains("mute: 1,"))
+            assertTrue(mutedHtml.contains("slot.errored = true;"))
+        } finally {
+            player.release()
+        }
     }
 }

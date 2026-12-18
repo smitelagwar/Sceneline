@@ -189,6 +189,11 @@ internal fun ComprehensionVideoViewport(
             .background(SceneTheme.colors.videoStageBackdrop)
     }
 
+    var hasEverBeenOnline by remember { mutableStateOf(isOnline) }
+    LaunchedEffect(isOnline) {
+        if (isOnline) hasEverBeenOnline = true
+    }
+
     val effectiveHudVisible = !suppressHud &&
         isOnline &&
         playbackChrome.errorMessage == null &&
@@ -208,7 +213,9 @@ internal fun ComprehensionVideoViewport(
             }
             .testTag("comprehension_video_viewport"),
     ) {
-        if (canMountWebView && isOnline) {
+        // Keep WebView mounted across brief network blips once booted online so reconnecting
+        // never triggers a costly WebView detach/reattach flicker.
+        if (canMountWebView && (isOnline || hasEverBeenOnline)) {
             webViewHost()
         }
 
@@ -240,88 +247,92 @@ internal fun ComprehensionVideoViewport(
         // Offline / Error / Debounced Buffering states
         when {
             !isOnline -> {
-                Column(
+                Text(
+                    text = stringResource(R.string.comprehension_video_unavailable),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(horizontal = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.comprehension_offline_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                    )
-                    Text(
-                        text = stringResource(R.string.comprehension_offline_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.80f),
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                        .padding(horizontal = 24.dp)
+                        .testTag("comprehension_video_unavailable_text"),
+                )
             }
 
             playbackChrome.errorMessage != null -> {
-                FlowRow(
+                Column(
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                        .padding(horizontal = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Surface(
-                        onClick = onRetry,
-                        shape = RoundedCornerShape(999.dp),
-                        color = Color.Black.copy(alpha = 0.78f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("comprehension_retry_button"),
+                    Text(
+                        text = stringResource(R.string.comprehension_video_unavailable),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.testTag("comprehension_video_unavailable_text"),
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        Surface(
+                            onClick = onRetry,
+                            shape = RoundedCornerShape(999.dp),
+                            color = Color.Black.copy(alpha = 0.78f),
+                            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("comprehension_retry_button"),
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Replay,
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Text(
-                                text = stringResource(R.string.comprehension_retry),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = Color.White,
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Replay,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Text(
+                                    text = stringResource(R.string.comprehension_retry),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                )
+                            }
                         }
-                    }
-                    Surface(
-                        onClick = onSkipNext,
-                        shape = RoundedCornerShape(999.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("comprehension_error_skip_button"),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        Surface(
+                            onClick = onSkipNext,
+                            shape = RoundedCornerShape(999.dp),
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("comprehension_error_skip_button"),
                         ) {
-                            Text(
-                                text = stringResource(R.string.comprehension_next_scene),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onPrimary,
-                            )
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.size(16.dp),
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.comprehension_next_scene),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
                         }
                     }
                 }
@@ -340,9 +351,9 @@ internal fun ComprehensionVideoViewport(
             else -> Unit
         }
 
-        // Top HUD (Landscape fullscreen only — portrait uses the clean minimal app bar above the 16:9 box)
+        // Top HUD (Landscape fullscreen only — always stays reachable when offline or on error)
         AnimatedVisibility(
-            visible = isFullscreen && effectiveHudVisible,
+            visible = isFullscreen && (effectiveHudVisible || !isOnline || playbackChrome.errorMessage != null),
             enter = fadeIn(motion.hudEnterSpec()),
             exit = fadeOut(motion.hudExitSpec()),
             modifier = Modifier

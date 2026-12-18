@@ -53,6 +53,7 @@ object YouTubeIFrameHtmlBuilder {
         initialPreloadDelayMs: Int = DEFAULT_INITIAL_PRELOAD_DELAY_MS,
         standbyStepDelayMs: Int = DEFAULT_STANDBY_STEP_DELAY_MS,
         initialVerticalMode: Boolean = false,
+        initialMuted: Boolean = false,
     ): String {
         require(YouTubeUrlValidator.isValidVideoId(videoId)) {
             "Invalid YouTube videoId: $videoId"
@@ -66,6 +67,7 @@ object YouTubeIFrameHtmlBuilder {
         val safeStepDelayMs = standbyStepDelayMs.coerceIn(100, 1200)
         val endParamLine = if (safeEnd > 0) "end: $safeEnd," else ""
         val autoPlayFlag = if (autoPlay) 1 else 0
+        val initialMuteFlag = if (initialMuted) 1 else 0
         val controlsFlag = if (showNativeControls) 1 else 0
         val fsFlag = if (showNativeControls) 1 else 0
         val disableKbFlag = if (showNativeControls) 0 else 1
@@ -191,7 +193,7 @@ object YouTubeIFrameHtmlBuilder {
                   var preloadTimer = null;
                   var thumbnailCache = {};
                   var hostPaused = false;
-                  var globalMuted = false;
+                  var globalMuted = ${if (initialMuted) "true" else "false"};
                   var activePlaybackStarted = false;
 
                   var pollTimer = null;
@@ -427,6 +429,8 @@ object YouTubeIFrameHtmlBuilder {
                       wantsHot: Boolean(wantsHot),
                       warming: false,
                       warmed: false,
+                      hasPlayed: false,
+                      errored: false,
                       warmTimer: null,
                       revealTimer: null,
                       lastUsedAt: 0
@@ -498,12 +502,18 @@ object YouTubeIFrameHtmlBuilder {
                             if (b) b.onPlaybackRateChange(rate);
                           },
                           onError: function(event) {
+                            slot.errored = true;
+                            slot.warmed = false;
+                            slot.hasPlayed = false;
+                            hideSlotReveal(slot);
                             if (slot.id === activeSlotId) {
                               stopPolling();
                               var code = Number(event.data) || -1;
                               var b = bridge();
                               if (b) b.onError(code);
                             } else {
+                              slot.videoId = '';
+                              slot.sceneKey = '';
                               finishSilentWarm(slot, false);
                             }
                           }
@@ -519,6 +529,7 @@ object YouTubeIFrameHtmlBuilder {
                     var state = Number(event.data);
                     if (slot.id !== activeSlotId) {
                       if (slot.warming && state === 1) {
+                        slot.errored = false;
                         finishSilentWarm(slot, true);
                       } else if (state === 1) {
                         // Strict audio/background guard: standby slot must never keep playing
@@ -526,7 +537,7 @@ object YouTubeIFrameHtmlBuilder {
                           if (typeof event.target.mute === 'function') event.target.mute();
                           if (typeof event.target.pauseVideo === 'function') event.target.pauseVideo();
                         } catch (_) {}
-                      } else if (state === 5 && slot.wantsHot && !slot.warmed && !slot.warming && !hostPaused) {
+                      } else if (state === 5 && slot.wantsHot && !slot.warmed && !slot.warming && !slot.errored && !hostPaused) {
                         startSilentWarm(slot);
                       }
                       return;
@@ -538,6 +549,8 @@ object YouTubeIFrameHtmlBuilder {
                     }
                     if (state === 1) {
                       var wasAlreadyWarm = Boolean(slot.warmed);
+                      slot.errored = false;
+                      slot.hasPlayed = true;
                       slot.warmed = true;
                       var isFirstActivePlay = !activePlaybackStarted;
                       activePlaybackStarted = true;
@@ -701,6 +714,8 @@ object YouTubeIFrameHtmlBuilder {
                         victim.endSec = item.endSec;
                         victim.wantsHot = isHot;
                         victim.warmed = false;
+                        victim.hasPlayed = false;
+                        victim.errored = false;
                         victim.warming = false;
                         clearWarmTimer(victim);
                         try {
@@ -735,6 +750,8 @@ object YouTubeIFrameHtmlBuilder {
                       wantsHot: false,
                       warming: false,
                       warmed: false,
+                      hasPlayed: false,
+                      errored: false,
                       warmTimer: null,
                       revealTimer: null,
                       lastUsedAt: Date.now()
@@ -750,6 +767,7 @@ object YouTubeIFrameHtmlBuilder {
                         videoId: '$videoId',
                         playerVars: {
                           autoplay: $autoPlayFlag,
+                          mute: $initialMuteFlag,
                           controls: $controlsFlag,
                           disablekb: $disableKbFlag,
                           cc_load_policy: 0,
@@ -806,12 +824,18 @@ object YouTubeIFrameHtmlBuilder {
                           },
                           onError: function(event) {
                             clearInitTimer();
+                            slot0.errored = true;
+                            slot0.warmed = false;
+                            slot0.hasPlayed = false;
+                            hideSlotReveal(slot0);
                             if (slot0.id === activeSlotId) {
                               stopPolling();
                               var code = Number(event.data) || -1;
                               var b = bridge();
                               if (b) b.onError(code);
                             } else {
+                              slot0.videoId = '';
+                              slot0.sceneKey = '';
                               finishSilentWarm(slot0, false);
                             }
                           }
@@ -992,11 +1016,11 @@ object YouTubeIFrameHtmlBuilder {
 
                     var prevSlot = activeSlot();
 
-                    // Priority 1: Exact pre-buffered / cued standby slot match (instant zero-reload swap!)
+                    // Priority 1: Exact pre-buffered / cued healthy standby slot match (instant zero-reload swap!)
                     var exactSlot = null;
                     for (var i = 0; i < slots.length; i++) {
                       var sl = slots[i];
-                      if (sl.ready && sl.player && sl.videoId === videoId && sl.startSec === s) {
+                      if (sl.ready && !sl.errored && sl.player && sl.videoId === videoId && sl.startSec === s) {
                         if (sl.id !== activeSlotId || exactSlot === null) {
                           exactSlot = sl;
                           if (sl.warmed) break;
@@ -1004,12 +1028,12 @@ object YouTubeIFrameHtmlBuilder {
                       }
                     }
 
-                    // Priority 2: Any ready slot already holding this videoId (instant in-buffer seekTo!)
+                    // Priority 2: Any ready healthy slot already holding this videoId (instant in-buffer seekTo!)
                     var sameVidSlot = null;
                     if (!exactSlot) {
                       for (var j = 0; j < slots.length; j++) {
                         var sv = slots[j];
-                        if (sv.ready && sv.player && sv.videoId === videoId) {
+                        if (sv.ready && !sv.errored && sv.player && sv.videoId === videoId) {
                           sameVidSlot = sv;
                           if (sv.id === activeSlotId) break;
                         }
@@ -1028,7 +1052,9 @@ object YouTubeIFrameHtmlBuilder {
                         }
                         hideSlotReveal(prevSlot);
                         if (prevSlot.el) prevSlot.el.classList.remove('active');
-                        prevSlot.warmed = true; // Keep previous scene hot for instant "Önceki"!
+                        if (!prevSlot.errored && (prevSlot.warmed || prevSlot.hasPlayed)) {
+                          prevSlot.warmed = true; // Keep genuinely played previous scene hot for instant "Önceki"!
+                        }
                         prevSlot.lastUsedAt = Date.now();
                       } catch (_) {}
 
@@ -1042,7 +1068,8 @@ object YouTubeIFrameHtmlBuilder {
                       if (targetSlot.el) targetSlot.el.classList.add('active');
                     }
 
-                    var isSameVideo = playerReady && (
+                    var targetHealthy = Boolean(!targetSlot || !targetSlot.errored);
+                    var isSameVideo = playerReady && targetHealthy && (
                       (targetSlot && targetSlot.ready && targetSlot.videoId === videoId) ||
                       currentVideoId === videoId
                     ) && typeof ytPlayer.seekTo === 'function';
@@ -1130,6 +1157,8 @@ object YouTubeIFrameHtmlBuilder {
                         targetSlot.startSec = s;
                         targetSlot.endSec = segEndSec;
                         targetSlot.warmed = false;
+                        targetSlot.hasPlayed = false;
+                        targetSlot.errored = false;
                       }
                       var payload = { videoId: videoId, startSeconds: s };
                       if (e > s) payload.endSeconds = e;
@@ -1168,10 +1197,10 @@ object YouTubeIFrameHtmlBuilder {
                     if (!playerReady) {
                       var b = bridge();
                       if (b && typeof b.onApiLoadError === 'function') {
-                        b.onApiLoadError('YouTube IFrame API 15 saniye içinde yanıt vermedi');
+                        b.onApiLoadError('YouTube IFrame API 10 saniye içinde yanıt vermedi');
                       }
                     }
-                  }, 15000);
+                  }, 10000);
 
                   if (window.YT && window.YT.Player) {
                     createPlayer();

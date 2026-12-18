@@ -58,11 +58,10 @@ class ComprehensionViewModel(
     private val _playbackPositionMs = MutableStateFlow(0L)
     val playbackPositionMs: StateFlow<Long> = _playbackPositionMs.asStateFlow()
 
-    private val failedChallengeIds = mutableSetOf<String>()
-    private var consecutiveErrorSkips = 0
     private var shuffleSeed: Long = Random.nextLong()
     private var catalogLoaded = false
     private var pendingOpenRequest: Pair<String?, Boolean>? = null
+    private var wasOnline: Boolean = networkStatusProvider.isOnline.value
 
     init {
         observePlayback()
@@ -111,27 +110,23 @@ class ComprehensionViewModel(
                 _uiState.update { it.copy(webViewEpoch = epoch) }
             }
         }
-        viewModelScope.launch {
-            player.lastError.collect { err ->
-                if (err == null) return@collect
-                val errorCode = err.code
-                val isUnembeddable = errorCode == 100 || errorCode == 101 || errorCode == 150
-                if (isUnembeddable && consecutiveErrorSkips < MAX_ERROR_SKIPS) {
-                    val badId = _uiState.value.currentChallenge?.challengeId
-                    if (badId != null) failedChallengeIds.add(badId)
-                    consecutiveErrorSkips += 1
-                    skipToNextHealthyChallenge(bannerTr = "Bu sahne oynatılamadı, sonraki sahneye geçildi.")
-                }
-            }
-        }
     }
 
     private fun observeNetwork() {
         viewModelScope.launch {
             networkStatusProvider.isOnline.collect { online ->
+                val previouslyOnline = wasOnline
+                wasOnline = online
                 _uiState.update { it.copy(isOnline = online) }
                 if (!online) {
-                    player.reportConnectivityLost()
+                    if (previouslyOnline || player.state.value.phase != PlaybackPhase.ERROR) {
+                        player.reportConnectivityLost()
+                    }
+                } else if (!previouslyOnline && catalogLoaded && _uiState.value.currentChallenge != null) {
+                    val phase = player.state.value.phase
+                    if (phase == PlaybackPhase.ERROR || phase == PlaybackPhase.IDLE) {
+                        activateChallengeAt(index = _uiState.value.currentIndex, autoPlay = true)
+                    }
                 }
             }
         }
@@ -204,7 +199,7 @@ class ComprehensionViewModel(
         }
         val current = state.currentChallenge
         if (current != null && !state.isAnswered) {
-            if (autoPlay && !player.state.value.isPlaying && !state.hasClipEnded) {
+            if (autoPlay && state.isOnline && !player.state.value.isPlaying && !state.hasClipEnded) {
                 if (player.state.value.phase == PlaybackPhase.READY) {
                     player.play()
                 } else {
@@ -269,7 +264,6 @@ class ComprehensionViewModel(
             val seenKeys = mutableSetOf<String>()
             for (delta in offsets) {
                 val target = list.getOrNull(currentIndex + delta) ?: continue
-                if (target.challengeId in failedChallengeIds) continue
                 if (seenKeys.add(target.challengeId)) {
                     add(
                         YouTubePreloadSpec(
@@ -290,20 +284,6 @@ class ComprehensionViewModel(
         YouTubePosterCache.prefetch(posterIds, maxCount = 6)
     }
 
-    private fun skipToNextHealthyChallenge(bannerTr: String) {
-        val state = _uiState.value
-        val list = state.filteredChallenges
-        if (list.size <= 1) return
-        for (step in 1 until list.size) {
-            val candidateIdx = (state.currentIndex + step) % list.size
-            if (list[candidateIdx].challengeId !in failedChallengeIds) {
-                _uiState.update { it.copy(statusBannerTr = bannerTr) }
-                activateChallengeAt(index = candidateIdx, autoPlay = true, keepBanner = true)
-                return
-            }
-        }
-    }
-
     // -------------------------------------------------------------------------
     // Public User Actions (Strictly Untimed / Süresiz)
     // -------------------------------------------------------------------------
@@ -314,7 +294,6 @@ class ComprehensionViewModel(
         val challenge = state.currentChallenge ?: return
         if (state.presentedOptions.none { it.optionId == optionId }) return
 
-        consecutiveErrorSkips = 0
         val isCorrect = optionId == challenge.correctOptionId
         _uiState.update {
             it.copy(
@@ -334,7 +313,6 @@ class ComprehensionViewModel(
         val state = _uiState.value
         val list = state.filteredChallenges
         if (list.isEmpty()) return
-        consecutiveErrorSkips = 0
         val nextIdx = (state.currentIndex + 1) % list.size
         activateChallengeAt(index = nextIdx, autoPlay = true)
     }
@@ -343,7 +321,6 @@ class ComprehensionViewModel(
         val state = _uiState.value
         val list = state.filteredChallenges
         if (list.isEmpty()) return
-        consecutiveErrorSkips = 0
         val prevIdx = if (state.currentIndex <= 0) list.lastIndex else state.currentIndex - 1
         activateChallengeAt(index = prevIdx, autoPlay = true)
     }
@@ -352,13 +329,11 @@ class ComprehensionViewModel(
         val state = _uiState.value
         val idxInFiltered = state.filteredChallenges.indexOfFirst { it.challengeId == challengeId }
         if (idxInFiltered >= 0) {
-            consecutiveErrorSkips = 0
             activateChallengeAt(index = idxInFiltered, autoPlay = autoPlay)
             return
         }
         val idxInAll = state.allChallenges.indexOfFirst { it.challengeId == challengeId }
         if (idxInAll >= 0) {
-            consecutiveErrorSkips = 0
             _uiState.update {
                 it.copy(
                     selectedCategory = ComprehensionCategory.ALL,
@@ -470,11 +445,22 @@ class ComprehensionViewModel(
         }
     }
 
+    fun pausePlayback() {
+        player.pause()
+    }
+
     fun replayClip() {
-        val challenge = _uiState.value.currentChallenge ?: return
+        val state = _uiState.value
+        val challenge = state.currentChallenge ?: return
+        if (!state.isOnline) return
         _playbackPositionMs.value = challenge.startMs
         _uiState.update { it.copy(hasClipEnded = false) }
-        player.replaySegmentStart()
+        val phase = player.state.value.phase
+        if (phase == PlaybackPhase.ERROR || phase == PlaybackPhase.IDLE) {
+            activateChallengeAt(index = state.currentIndex, autoPlay = true)
+        } else {
+            player.replaySegmentStart()
+        }
     }
 
     fun seekToAbsoluteMs(positionMs: Long) {
@@ -536,7 +522,6 @@ class ComprehensionViewModel(
 
     companion object {
         private const val SEGMENT_END_GRACE_MS = 350L
-        private const val MAX_ERROR_SKIPS = 4
 
         internal fun shuffleOptionsFor(
             challenge: ComprehensionChallenge,

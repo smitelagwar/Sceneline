@@ -424,7 +424,6 @@
     <string name="comprehension_streak_summary">%1$d seri</string>
     <string name="comprehension_sentence_count">%1$d cümle</string>
     <string name="comprehension_duration_seconds">%1$d sn</string>
-    <string name="comprehension_offline_title">İnternet bağlantısı gerekli</string>
-    <string name="comprehension_offline_desc">Sahne Testi videoları çevrimiçi oynatılır. Bağlantı sağlandığında tekrar dene.</string>
+    <string name="comprehension_video_unavailable">Video oynatılamıyor</string>
     <string name="comprehension_retry">Tekrar Dene</string>
 </resources>

@@ -74,6 +74,9 @@
     - Seçenekler (`A`, `B`, `C`) Türkçe özet değil, her zaman **doğal İngilizce diyalog cümleleri (`textEn`)** olacak.
     - Sistem **süresiz** çalışacak (geri sayım, süre sınırı veya cevap sonrası zorunlu otomatik geçiş **ASLA olmayacak**).
     - Tüm ikincil ayarlar (Hız, Ses, Karıştır, Sahne Listesi/Filtre, İlerleme özeti) YouTube gibi tek bir **`⋮` üç nokta menüsüne** toplanacak; **yatay tam ekranda** video saf tam ekran oynayıp **bittikten sonra** 3 İngilizce seçenek süresiz olarak ekrana gelecek (`Tekrar İzle` + `Sonraki Sahne`).
+18. **`Sahne Testi`'nde Uzun Çevrimdışı Açıklaması ve Oynatılamayan Sahnede Sürekli Otomatik Sahne Değiştirme (`T-46`):**
+    - İnternet yokken veya bir sahne oynatılamadığında uzun açıklamalar yazılmayacak; yalnızca sade bir **`"Video oynatılamıyor"`** ifadesi yeterli olacak (hata durumunda kullanıcının seçebileceği sade `Tekrar Dene` / `Sonraki Sahne` seçenekleriyle).
+    - Bir sahne oynatılamadığında uygulama kullanıcının kontrolü dışında sürekli art arda sahne değiştirmeyecek; aynı sahnede sakin ve kararlı kalacak, internet geri geldiğinde otomatik toparlayacak ve tekil video hataları sıcak oynatıcı destesini sıfırlamayacak.
 
 ---
 

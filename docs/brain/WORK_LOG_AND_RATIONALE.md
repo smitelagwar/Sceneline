@@ -688,3 +688,20 @@ Her kayıt şu 4 soruyu yanıtlar: **Ne istendi? → Neden istendi? → Ne yapı
   - `ComprehensionRobolectricTest.kt` (`8/8`): 42 sahnenin İngilizce şık + uzunluk dengesi + sıfır Türkçe karakter doğrulaması, dikeyde sıfır altyazı/ipucu/`Kilit İfade` + `⋮` menü açılışı ve yatay (`w840dp-h390dp-land`) modda saf video → bitişte süresiz seçenek katmanı → `Tekrar İzle` → cevap → `Sonraki Sahne` akışı test edildi.
   - `./gradlew :app:testDebugUnitTest --console=plain` → **BUILD SUCCESSFUL (`125/125` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` Kotlin uyarısı)**.
   - `./gradlew :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`0` Kotlin uyarısı)**; `compile_applet` → **Build succeeded - the applet is compiled**.
+
+## [2026-12-18 00:40 UTC] Sade Çevrimdışı/Hata Davranışı, Otomatik Atlama Kaldırılması ve Oynatıcı Kararlılık/Hız İyileştirmesi (`T-46`)
+- **Ne İstendi / Neden?** Kullanıcı, internet yokken `Sahne Testi`'nde yalnızca basit `"Video oynatılamıyor"` yazmasının yeterli olduğunu, oynatılamayan sahnede uygulamanın sürekli sahne değiştirmemesini ve tüm akışın çok stabil ve hızlı çalışmasını istedi.
+- **Ne Yapıldı?**
+  1. **Sade Çevrimdışı/Hata Ekranı & Otomatik Atlama İptali (`strings.xml`, `ComprehensionComponents.kt`, `ComprehensionViewModel.kt`, `ComprehensionScreen.kt`):**
+     - Uzun çevrimdışı başlık/açıklama metinleri kaldırılıp tek satırlık `"Video oynatılamıyor"` gösterildi; hata durumunda da aynı sade mesaj + `Tekrar Dene` / `Sonraki Sahne` sunulup otomatik sahne atlama döngüsü (`MAX_ERROR_SKIPS` / `skipToNextHealthyChallenge`) tamamen kaldırıldı.
+     - Kısa bağlantı kesintisinde `WebView` sökülmez (`hasEverBeenOnline`), bağlantı geri geldiğinde mevcut sahne otomatik toparlar; yatay tam ekranda çevrimdışı/hata anında üst geri çubuğu görünür kalır; yatayda seçenekleri açmak `pausePlayback()` ile yalnızca oynatımı duraklatır (ön-yükleme donmaz).
+  2. **Sıcak Deste & Oynatıcı Kararlılık/Hız Kök Düzeltmeleri (`YouTubeScenePlayer.kt`, `YouTubeIFrameHtmlBuilder.kt`, `ContextChainViewModel.kt`):**
+     - `YouTubeScenePlayer.reportError(..., invalidateDeck)` ayrımıyla tekil video hataları (`onBridgeError`) sıcak `#player-deck`'i sıfırlamaz (`isPlayerReady`/`hasLoadedHtml` korunur), böylece `Tekrar Dene` ve `Sonraki Sahne` soğuk WebView yüklemesine düşmeden yerinde çalışır.
+     - İlk `iframe_api` yüklemesi sürerken gelen hızlı `prepare()` çağrıları `pendingSwitchAfterReady` ile birleştirilerek çift `loadUrl` gecikmesi önlendi; `isMuted` tüm `prepare()` geçişlerine ve soğuk HTML açılışına (`initialMuted`) taşındı; `replaySegmentStart()` hata/boş durumdan güvenle yeniden başlatır.
+     - `YouTubeIFrameHtmlBuilder` JS slotlarına `errored` ve `hasPlayed` izlemesi eklendi (hatalı slotta `Tekrar Dene` daima taze `loadVideoById` çalıştırır; oynatılmamış/hatalı slot yanlışlıkla sıcak sayılmaz); API başlangıç zaman aşımı `15 sn → 10 sn` düşürüldü.
+     - `ContextChainViewModel.observeConnectivityLoss()` bağlantı geri geldiğinde otomatik toparlama kazandı ve `MAX_CONSECUTIVE_EMBED_SKIPS` `5 → 2` olarak sıkılaştırıldı.
+- **Nasıl Doğrulandı?**
+  - `ComprehensionRobolectricTest.kt` (`9/9`): Hata 150'de sahne değişmediği, çevrimdışında sade `"Video oynatılamıyor"` göründüğü ve bağlantı geri geldiğinde aynı sahnenin otomatik toparlandığı doğrulandı.
+  - `PerformanceGuardrailRobolectricTest.kt` (`11/11`): `T-46` bekçi testi eklendi (`onBridgeError` sonrası sıcak deste korunumu, `prepare()` boyunca `isMuted` korunumu, `onBridgeApiLoadError` deste sıfırlaması ve `initialMuted`/`slot.errored` HTML doğrulaması).
+  - `./gradlew :app:testDebugUnitTest :app:compileReleaseKotlin --console=plain` → **BUILD SUCCESSFUL (`127/127` test yeşil, `23` paket, `0` başarısız, `0` hata, `0` atlanan, `0` Kotlin uyarısı)**.
+  - `compile_applet` → **Build succeeded - the applet is compiled**.

@@ -407,3 +407,17 @@ Bu dosya, kullanıcının proje boyunca verdiği tüm ana talimatları kronoloji
     - Hız (`0.5×–1.5×`), Ses, Karıştır, Sahne Listesi/Filtre ve ilerleme özeti YouTube tarzı tek **`⋮`** (`ComprehensionMoreSheet`) alt sayfasında toplandı.
     - Hem manuel **Tam Ekran** tuşu hem de doğal yatay döndürme ile tek taşınabilir `WebView` (`movableContentOf`, sıfır yeniden yükleme) tam ekran sinemaya geçer; video bittiğinde (`hasClipEnded`) 3 İngilizce seçenek **süresiz** olarak karanlık cam katmanıyla açılır (`Tekrar İzle`, `⋮`, `Sonraki Sahne`).
 - **Durum:** Tamamlandı (`125/125` test [23 paket — yeni `ComprehensionRobolectricTest` `8/8` dâhil], `0` Kotlin uyarısı, Release Kotlin + `compile_applet` yeşil; canlı yatay tam ekran oynatma ve geçiş akıcılığı önizlemede/cihazda doğrulanacaktır).
+
+### `T-46` — Sade `"Video oynatılamıyor"` Çevrimdışı/Hata Davranışı, Otomatik Sahne Atlama İptali ve Oynatıcı Kararlılık/Hız İyileştirmesi (`2026-12-18`)
+- **Kullanıcı Talebi (Özet):**
+  - İnternet yoksa `Sahne Testi`'nde yalnızca basit bir `"Video oynatılamıyor"` mesajı verilmesi.
+  - Bir sahne oynatılamadığında uygulamanın sürekli sahne değiştirmemesi.
+  - Tüm oynatma akışının çok stabil ve hızlı çalışması.
+- **Kalıcı Kural & Uygulanan Çözüm:**
+  - **Sade Çevrimdışı/Hata UX & Otomatik Atlama Kaldırılması (`strings.xml`, `ComprehensionComponents.kt`, `ComprehensionViewModel.kt`, `ComprehensionScreen.kt`):**
+    - Uzun çevrimdışı başlık/açıklaması tek satırlık sade **`"Video oynatılamıyor"`** metnine indirildi; oynatma hatasında da aynı yalın mesaj + kullanıcı kontrollü `Tekrar Dene` / `Sonraki Sahne` gösterilir, otomatik sahne atlama döngüsü tamamen kaldırıldı.
+    - Kısa ağ kopmalarında `WebView` sökülmeden sıcak kalır; bağlantı geri geldiğinde mevcut sahne otomatik toparlar; yatay tam ekranda çevrimdışı/hata anında üst geri tuşu daima görünür kalır; yatayda seçenekleri erken açmak `onHostPaused()` yerine `pausePlayback()` kullanarak ön-yüklemeyi bozmaz.
+  - **Sıcak Deste Korunumu & Oynatıcı Motoru Hız/Kararlılık (`YouTubeScenePlayer.kt`, `YouTubeIFrameHtmlBuilder.kt`, `ContextChainViewModel.kt`):**
+    - Tekil video IFrame hataları (`100/101/150/5/2`) artık sıcak çok-slotlu `#player-deck`'i (`isPlayerReady`/`hasLoadedHtml`) sıfırlamaz — `Tekrar Dene` ve `Sonraki Sahne` soğuk WebView yenilemesi olmadan `<150 ms` yerinde çalışır.
+    - JS slotlarında `errored` / `hasPlayed` ayrımı ile hatalı slotta `Tekrar Dene` daima taze `loadVideoById` çağırır, oynatılmamış/hatalı slot yanlışlıkla sıcak işaretlenmez; ilk API açılışı sürerken hızlı sahne seçimleri cold-reload başlatmadan tek açılışta birleştirilir; `isMuted` tüm `prepare()` geçişleri ve soğuk açılışta korunur; API başlangıç zaman aşımı `15 sn → 10 sn` indirildi; `ContextChainViewModel` bağlantı dönüşünde otomatik toparlar ve ardışık atlama tavanı `5 → 2` ile sınırlandı.
+- **Durum:** Tamamlandı (`127/127` test [23 paket — `ComprehensionRobolectricTest` `9/9`, `PerformanceGuardrailRobolectricTest` `11/11`], `0` Kotlin uyarısı, Release Kotlin + `compile_applet` yeşil; canlı ağ/oynatma akıcılığı önizlemede/cihazda doğrulanacaktır).
